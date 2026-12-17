@@ -1,0 +1,379 @@
+{
+  "datasets": [
+    {
+      "name": "UniSumEval",
+      "paths": [
+        "data/repos/DISL-Lab__UniSumEval-v1.0/data/unisumeval_faithfulness.jsonl"
+      ],
+      "verification": "commit `baed9de4c2bc`，审计 SHA 一致 1 个文件",
+      "note": "2,025 行；有效标注 1,828（summary_success_state=success 且标签非空）；225 来源组；句级标签",
+      "license": "仓库无许可证文件"
+    },
+    {
+      "name": "RAGTruth-Summary",
+      "paths": [
+        "data/repos/ParticleMedia__RAGTruth/dataset/response.jsonl",
+        "data/repos/ParticleMedia__RAGTruth/dataset/source_info.jsonl"
+      ],
+      "verification": "commit `c103204b9ce2`，审计 SHA 一致 2 个文件",
+      "note": "按 source_info.task_type==Summary 过滤得 5,658 条；首版用官方 test 900 条／150 原文（train 4,758 可作开发）；labels 非空即含幻觉 span（test 204 条）；3 条 quality 异常",
+      "license": "MIT"
+    },
+    {
+      "name": "DiverseSumm–LongFormFact",
+      "paths": [
+        "data/repos/meetdavidwan__longformfact/data/metric_benchmark/diversesumm.jsonl",
+        "data/repos/salesforce__DiverseSumm/"
+      ],
+      "verification": "commit `0525fb638db4`，审计 SHA 一致 1 个文件",
+      "note": "377 摘要／100 来源组×10 文档／2,852 句标签；faithfulness 字段是句标签均值；salesforce/DiverseSumm 为原始标注出处",
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "DiverSumm",
+      "paths": [
+        "data/repos/HJZnlp__Infuse/DiverSumm.csv"
+      ],
+      "verification": "commit `fa176ba801fc`，审计 SHA 一致 1 个文件",
+      "note": "563 摘要／124 输入组；5 子集 ChemSum 90、MultiNews 90、QMSum 90、arXiv 146、GovReport 147；整篇二值（多名标注者多数票），label 1=忠实、0=不忠实（366 条为 0）；MultiNews 原文以 ||||| 分隔；ChemSum 有 3 条参考 token >32K，不在首版范围",
+      "license": "MIT"
+    },
+    {
+      "name": "ScreenEval",
+      "paths": [
+        "data/files/screeneval/screen_eval.json"
+      ],
+      "verification": "HF revision e813267513，2/2 个文件与锁定 SHA 一致",
+      "note": "153 摘要（human／Longformer／GPT-4 各 51）／51 篇剧本对话，614 个句子；句级 agg_label（true=一致）由多名标注者聚合；任一句不一致即不忠实 82 条；原文 3.2K–7.5K 参考 token；JSON 为按列存储的 dict",
+      "license": "MIT"
+    },
+    {
+      "name": "LongEval",
+      "paths": [
+        "data/repos/martiansideofthemoon__longeval-summarization/",
+        "data/files/longeval/drive/pubmed_annotations/",
+        "data/files/longeval/drive/squality_annotations/"
+      ],
+      "verification": "commit `b52bbb1c921d`，审计 SHA 一致 3 个文件；Drive 文件 93/93 与本地审计 SHA 一致",
+      "note": "120 摘要（PubMed 30 + 屏蔽 ngram 30 + SQuALITY 60）／40 原文／2,756 FINE 单元；PubMed 原文在 coarse JSON 的 original_source_doc；SQuALITY 原文在 squality_coarse/test.jsonl（HTML）；读取逻辑见 longeval/results_utils.py（含标注者过滤）",
+      "license": "Apache-2.0；Drive 文件无单独许可"
+    },
+    {
+      "name": "BUMP",
+      "paths": [
+        "data/repos/dataminr-ai__BUMP/data/task1_dataset.json",
+        "data/repos/dataminr-ai__BUMP/data/task2_dataset.json"
+      ],
+      "verification": "commit `86327f14b9e0`，审计 SHA 一致 2 个文件",
+      "note": "693+196 对；198 篇不同原文（两 task 共用 95 篇）；原文随数据发布",
+      "license": "MIT"
+    },
+    {
+      "name": "SummEval",
+      "paths": [
+        "data/files/summeval/model_annotations.aligned.jsonl",
+        "data/files/cnn_dailymail/3.0.0/test-00000-of-00001.parquet",
+        "data/repos/Yale-LILY__SummEval/"
+      ],
+      "verification": "commit `81b59ad53d63`，审计 SHA 一致 1 个文件；GCS 标注与 CNN/DM parquet 2/2 与审计 SHA 一致",
+      "note": "1,600 摘要／100 原文（16 系统，含 4 个抽取式系统 400 条）；原文不随发布：按 id 中的 hash 关联 CNN/DM 3.0.0 test（本地已校验 100/100）；官方 pair_data.py 需原始 story 文件（未下载）",
+      "license": "MIT；CNN/DM 卡片 apache-2.0"
+    }
+  ],
+  "models": [
+    {
+      "id": "MiniCheck-FT5",
+      "repo_id": "lytang/MiniCheck-Flan-T5-Large",
+      "revision": "96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/lytang__MiniCheck-Flan-T5-Large/96eafd01cee2d16cf81aaa2fb226b14f422a37b3",
+      "bytes": 3136031750,
+      "files": 9,
+      "status": "verified",
+      "use": "Specialized",
+      "note": "MiniCheck 官方 max_model_len 2048"
+    },
+    {
+      "id": "FactCG",
+      "repo_id": "yaxili96/FactCG-DeBERTa-v3-Large",
+      "revision": "0430e3509dbd28d2dff7a117c0eae25359ff3e80",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/yaxili96__FactCG-DeBERTa-v3-Large/0430e3509dbd28d2dff7a117c0eae25359ff3e80",
+      "bytes": 1751429687,
+      "files": 8,
+      "status": "verified",
+      "use": "Specialized",
+      "note": ""
+    },
+    {
+      "id": "AlignScore-large",
+      "repo_id": "yzha/AlignScore",
+      "revision": "8509e78d25bb914939fc585c626500c9b2944249",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/yzha__AlignScore/8509e78d25bb914939fc585c626500c9b2944249",
+      "bytes": 4895683323,
+      "files": 2,
+      "status": "verified",
+      "use": "Specialized",
+      "note": "ckpt + roberta-large backbone"
+    },
+    {
+      "id": "HHEM-2.1-Open",
+      "repo_id": "vectara/hallucination_evaluation_model",
+      "revision": "8e4a2e6e96c708cc76c2344f7e4757df2515292c",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/vectara__hallucination_evaluation_model/8e4a2e6e96c708cc76c2344f7e4757df2515292c",
+      "bytes": 438554509,
+      "files": 5,
+      "status": "verified",
+      "use": "Specialized（框架未列入首版，v1 已有）",
+      "note": "仅英文"
+    },
+    {
+      "id": "FENICE-claim-extractor",
+      "repo_id": "Babelscape/t5-base-summarization-claim-extractor",
+      "revision": "94775fb1c8dc2c3ef1bfec413f9f961e6ba5a1c8",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Babelscape__t5-base-summarization-claim-extractor/94775fb1c8dc2c3ef1bfec413f9f961e6ba5a1c8",
+      "bytes": 892469744,
+      "files": 8,
+      "status": "verified",
+      "use": "混合流程",
+      "note": "CC-BY-NC-SA-4.0"
+    },
+    {
+      "id": "FENICE-NLI",
+      "repo_id": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+      "revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/MoritzLaurer__DeBERTa-v3-large-mnli-fever-anli-ling-wanli/b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+      "bytes": 881305316,
+      "files": 8,
+      "status": "verified",
+      "use": "混合流程",
+      "note": ""
+    },
+    {
+      "id": "FENICE-coreference",
+      "repo_id": "biu-nlp/f-coref",
+      "revision": "e91dfff12879495d882ba9460d0c5d5dd44ade59",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/biu-nlp__f-coref/e91dfff12879495d882ba9460d0c5d5dd44ade59",
+      "bytes": 364776405,
+      "files": 8,
+      "status": "verified",
+      "use": "混合流程",
+      "note": "仅 coreference 配置使用"
+    },
+    {
+      "id": "AlignScore-backbone",
+      "repo_id": "FacebookAI/roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/FacebookAI__roberta-large/722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "bytes": 1424421285,
+      "files": 7,
+      "status": "verified",
+      "use": "Specialized 组件",
+      "note": ""
+    },
+    {
+      "id": "HHEM-tokenizer",
+      "repo_id": "google/flan-t5-base",
+      "revision": "7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/google__flan-t5-base/7bcac572ce56db69c1ea7c8af255c5d7c9672fc2",
+      "bytes": 3235386,
+      "files": 7,
+      "status": "verified",
+      "use": "HHEM 组件",
+      "note": ""
+    },
+    {
+      "id": "spaCy-en_core_web_sm",
+      "repo_id": "spacy/en_core_web_sm",
+      "revision": "8fb6f8155286360bf5486fe399e2738d1df7ded2",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/spacy__en_core_web_sm/8fb6f8155286360bf5486fe399e2738d1df7ded2",
+      "bytes": 12826044,
+      "files": 6,
+      "status": "verified",
+      "use": "共用工具",
+      "note": ""
+    },
+    {
+      "id": "LLM-judge-Qwen3-8B",
+      "repo_id": "Qwen/Qwen3-8B",
+      "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3-8B/b968826d9c46dd6066d109eabc6255188de91218",
+      "bytes": 16397459696,
+      "files": 14,
+      "status": "verified",
+      "use": "LLM（原短名单）",
+      "note": "保留以便与原短名单衔接"
+    },
+    {
+      "id": "Bespoke-MiniCheck-7B",
+      "repo_id": "bespokelabs/Bespoke-MiniCheck-7B",
+      "revision": "1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/bespokelabs__Bespoke-MiniCheck-7B/1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8",
+      "bytes": 15482981775,
+      "files": 19,
+      "status": "verified",
+      "use": "Specialized",
+      "note": "InternLM2 结构，需 trust_remote_code；官方建议 vLLM；CC-BY-NC-4.0"
+    },
+    {
+      "id": "SummaC-NLI-vitc",
+      "repo_id": "tals/albert-xlarge-vitaminc-mnli",
+      "revision": "3082ba54344bd9ddada2be1c5e9b4131721d2a5d",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/tals__albert-xlarge-vitaminc-mnli/3082ba54344bd9ddada2be1c5e9b4131721d2a5d",
+      "bytes": 470636003,
+      "files": 8,
+      "status": "verified",
+      "use": "NLI",
+      "note": "SummaC-ZS/Conv 的 vitc 模型；Conv checkpoint 在 summac 仓库内（1.8KB torch zip）"
+    },
+    {
+      "id": "LLM-Qwen3.5-2B",
+      "repo_id": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3.5-2B/15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "bytes": 4571274023,
+      "files": 13,
+      "status": "verified",
+      "use": "LLM scaling（可选最小端）",
+      "note": "Qwen3.5 为图文模型，只用文本"
+    },
+    {
+      "id": "LLM-Qwen3.5-4B",
+      "repo_id": "Qwen/Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3.5-4B/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "bytes": 9342907469,
+      "files": 14,
+      "status": "verified",
+      "use": "LLM scaling",
+      "note": ""
+    },
+    {
+      "id": "LLM-Qwen3.5-9B",
+      "repo_id": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "bytes": 19329393661,
+      "files": 16,
+      "status": "verified",
+      "use": "LLM scaling + 流程消融",
+      "note": ""
+    },
+    {
+      "id": "LLM-Qwen3.5-27B",
+      "repo_id": "Qwen/Qwen3.5-27B",
+      "revision": "fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3.5-27B/fc05daec18b0a78c049392ed2e771dde82bdf654",
+      "bytes": 55586167982,
+      "files": 24,
+      "status": "verified",
+      "use": "LLM scaling",
+      "note": "bf16 约 56GB"
+    },
+    {
+      "id": "LLM-Gemma-4-12B-it-optional",
+      "repo_id": "google/gemma-4-12B-it",
+      "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/google__gemma-4-12B-it/707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+      "bytes": 23951776979,
+      "files": 9,
+      "status": "verified",
+      "use": "LLM 跨家族检查（可选）",
+      "note": "Apache-2.0，未 gated"
+    },
+    {
+      "id": "RefChecker-claim-extractor",
+      "repo_id": "dongyru/Mistral-7B-Claim-Extractor",
+      "revision": "fbc414ebe8a3aef8af1793b2b3d8f3f91dd29827",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/dongyru__Mistral-7B-Claim-Extractor/fbc414ebe8a3aef8af1793b2b3d8f3f91dd29827",
+      "bytes": 14485321815,
+      "files": 11,
+      "status": "verified",
+      "use": "扩展：RefChecker",
+      "note": "论文发布的 Mistral-7B 提取器"
+    },
+    {
+      "id": "RefChecker-NLI-checker",
+      "repo_id": "ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli",
+      "revision": "5b605abab9b75bc87ab66cfc049ef58d9d64b8ed",
+      "path": "~/projects/summary-verification-benchmark/models/prepared/ynie__roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli/5b605abab9b75bc87ab66cfc049ef58d9d64b8ed",
+      "bytes": 1427175274,
+      "files": 8,
+      "status": "verified",
+      "use": "扩展：RefChecker",
+      "note": "NLIChecker 默认模型；也是 SummaC 的 anli 选项"
+    }
+  ],
+  "code": [
+    {
+      "id": "SummaC",
+      "family": "NLI",
+      "path": "~/projects/summary-verification-benchmark/code/methods/tingofurro__summac",
+      "commit": "c1f3da93cd074c24d8033eb27a88b5a7cc5c08fa",
+      "license": "MIT（GitHub）；setup.py 写 Apache",
+      "note": "需要 SummaC-NLI-vitc；requirements 限制 huggingface-hub<=0.28.0"
+    },
+    {
+      "id": "MiniCheck",
+      "family": "Specialized",
+      "path": "~/projects/summary-verification-benchmark/code/methods/Liyan06__MiniCheck",
+      "commit": "b58b9fa69acbd1015ec970fa65dd752413a053d2",
+      "license": "Apache-2.0",
+      "note": "FT5 + Bespoke-7B 共用；Bespoke 走 vLLM；需要 NLTK punkt 数据（未下载）"
+    },
+    {
+      "id": "FactCG",
+      "family": "Specialized",
+      "path": "~/projects/summary-verification-benchmark/code/methods/derenlei__FactCG",
+      "commit": "41f185413312ed9b3904ec03963fe899693498e0",
+      "license": "MIT",
+      "note": "pyproject 固定 torch==2.2.1，与现有环境不同"
+    },
+    {
+      "id": "AlignScore",
+      "family": "Specialized",
+      "path": "~/projects/summary-verification-benchmark/code/methods/yuh-zha__AlignScore",
+      "commit": "a0936d5afee642a46b22f6c02a163478447aa493",
+      "license": "MIT",
+      "note": "pyproject 限 torch<2；服务器已有 ~/venvs/alignscore-venv"
+    },
+    {
+      "id": "QAFactEval",
+      "family": "QA",
+      "path": "~/projects/summary-verification-benchmark/code/methods/salesforce__QAFactEval",
+      "commit": "01177f11cc05f8b3e75511a0cfa54bac19324d09",
+      "license": "BSD-3-Clause",
+      "note": "官方组件已下载并按 download_models.sh 布局解包到 models/external/qafacteval/models；依赖 qaeval/allennlp 旧栈，ARM+py3.12 环境风险最高"
+    },
+    {
+      "id": "FENICE",
+      "family": "混合流程",
+      "path": "~/projects/summary-verification-benchmark/code/methods/Babelscape__FENICE",
+      "commit": "9741ec41996f1bf75825d7cdf29e931a066ce4f0",
+      "license": "GitHub NOASSERTION；setup.py 写 CC-BY-NC-SA-4.0",
+      "note": "固定 transformers~=4.38.2、spacy==3.7.4；需把 HF 模型名映射到本地 prepared 路径"
+    },
+    {
+      "id": "FineSurE",
+      "family": "扩展：LLM 流程",
+      "path": "~/projects/summary-verification-benchmark/code/methods/DISL-Lab__FineSurE-ACL24",
+      "commit": "a914583e3fa3941820a3b60531e178b5b6599903",
+      "license": "Apache-2.0",
+      "note": "源码直接用 openai.OpenAI(api_key=...)；需改 base_url 指向本机 vLLM（底座替换适配）"
+    },
+    {
+      "id": "RefChecker",
+      "family": "扩展：claim-triplet",
+      "path": "~/projects/summary-verification-benchmark/code/methods/amazon-science__RefChecker",
+      "commit": "1df1b25cee792ba2b171302e31ca4f768bd67703",
+      "license": "Apache-2.0（已归档）",
+      "note": "仓库已归档；通过 litellm/vLLM 调本地模型；AlignScoreChecker 可复用已准备的 AlignScore"
+    },
+    {
+      "id": "Newsroom-coverage-density",
+      "family": "Lexical",
+      "path": "~/projects/summary-verification-benchmark/code/methods/lil-lab__newsroom",
+      "commit": "545391bb1f164c115e2df4c2977adda70db1b463",
+      "license": "GitHub NOASSERTION（自定义）",
+      "note": "coverage/density 公式参考实现；ROUGE-L 用 rouge-score 包（未安装）"
+    }
+  ]
+}

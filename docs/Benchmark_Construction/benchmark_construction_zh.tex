@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[scheme=plain]{ctex}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{booktabs,tabularx,multirow,amsmath}
+\setlength{\parskip}{3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\bfseries 基准构建}
+\author{匿名}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{基准构建}
+\label{sec:construction}
+
+基准把十二个已有的忠实性数据集统一成一个句子级核验任务，以便在不同来源体裁之间比较核验器。下面依次给出任务定义（第~\ref{sec:task}~节）、数据与标签（第~\ref{sec:data}~节）、体裁（第~\ref{sec:genres}~节）、我们的来源信息标注（第~\ref{sec:tracing}~节）、核验器（第~\ref{sec:verifiers}~节）和评估指标（第~\ref{sec:eval}~节）。
+
+% ---------------------------------------------------------------------
+\subsection{任务定义}
+\label{sec:task}
+
+所有数据集都统一成同一种形式：一个“来源文档—目标句”核验对，加上标在这个句子上的二值标签。目标句是模型生成的摘要或回答中的一个句子。来源文档是目标句应当依据的文本；数据集给出多篇文档时，用空行拼接成一篇。原本标在片段、claim、句子或整篇输出上的标签，都统一转换为句子标签“支持”或“不支持”（附录~\ref{app:labels}）。所有核验器拿到同样的核验对，输出一个分数，分数越高表示越受支持。
+
+% ---------------------------------------------------------------------
+\subsection{数据与标签}
+\label{sec:data}
+
+数据来自十二个数据集，它们为模型生成的摘要或有依据回答提供了人工忠实性标签（表~\ref{tab:datasets}），其许可证见附录~\ref{app:licenses}。所有结果都以自然分布下的分析集为准：去掉 1{,}020 条没有可核验内容的目标句（第~\ref{sec:tracing}~节）后，共 42{,}141 条，其中不支持 6{,}254 条。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{数据集} & \textbf{条数} & \textbf{文档长度} & \textbf{目标句长度} & \textbf{不支持比例} \\
+\midrule
+RAGTruth 测试集 \citep{niu-etal-2024-ragtruth} & 9{,}198 & 439 & 20.7 & 6.5\% \\
+UniSumEval \citep{lee-etal-2024-unisumeval} & 7{,}464 & 2{,}485 & 19.7 & 7.5\% \\
+ExpertQA \citep{malaviya-etal-2024-expertqa} & 7{,}450 & 143 & 25.9 & 26.4\% \\
+MSumBench \citep{min-etal-2025-towards} & 5{,}378 & 1{,}598 & 20.0 & 16.2\% \\
+TofuEval \citep{tang-etal-2024-tofueval} & 4{,}925 & 802 & 19.6 & 19.6\% \\
+DiverseSumm \citep{huang-etal-2024-embrace} & 2{,}667 & 6{,}718 & 24.0 & 3.3\% \\
+Circumstantial inference \citep{ramprasad2024analyzing} & 2{,}001 & 117 & 15.1 & 15.4\% \\
+DiaSumFact \citep{zhu-etal-2023-annotating} & 1{,}230 & 214 & 16.1 & 38.8\% \\
+StorySumm \citep{subbiah-etal-2024-storysumm} & 580 & 659 & 20.4 & 15.2\% \\
+LongSum faithfulness \citep{koh-etal-2022-far} & 524 & 5{,}231 & 27.4 & 43.7\% \\
+ScreenEval \citep{lattimer-etal-2023-fast} & 424 & 3{,}693 & 17.7 & 25.0\% \\
+Zero-shot factuality \citep{ramprasad-etal-2024-evaluating} & 300 & 1{,}655 & 24.0 & 0.7\% \\
+\midrule
+合计 & 42{,}141 & 1{,}419 & 21.1 & 14.8\% \\
+\bottomrule
+\end{tabular}
+\caption{分析集中各数据集的统计：目标句条数、来源文档和目标句的平均长度（词），以及不支持目标句的比例。}
+\label{tab:datasets}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{体裁}
+\label{sec:genres}
+
+每个数据集都记录了来源所属的语料，例如 CNN/DailyMail、PubMed、MeetingBank；我们把这些语料映射到三大类下的八个体裁 \citep{biber1988variation}：书面信息类、口语交互类和叙事类。表~\ref{tab:genres}~列出各体裁的来源语料及其在分析集中的统计。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{2.2cm} l Y r r r r@{}}
+\toprule
+\textbf{大类} & \textbf{体裁} & \textbf{来源语料} & \textbf{条数} & \textbf{文档长度} & \textbf{目标句长度} & \textbf{不支持比例} \\
+\midrule
+\multirow{4}{*}{书面信息类} & 新闻 & CNN/DailyMail、近期新闻、DiverseSumm 新闻 & 9{,}180 & 2{,}385 & 21.7 & 5.4\% \\
+ & 论文 & PubMed、arXiv & 2{,}967 & 2{,}938 & 21.4 & 9.4\% \\
+ & 报告 & GovReport & 2{,}444 & 4{,}641 & 23.3 & 16.0\% \\
+ & 网页 & MS MARCO 段落、ExpertQA 引用的网页 & 11{,}956 & 181 & 23.8 & 19.3\% \\
+\midrule
+\multirow{3}{*}{口语交互类} & 会议 & MeetingBank、QMSum & 4{,}441 & 722 & 20.6 & 22.6\% \\
+ & 访谈 & MediaSum & 4{,}352 & 1{,}025 & 19.4 & 17.1\% \\
+ & 对话 & DialogSum、SAMSum、MultiWOZ、FacEval & 4{,}714 & 159 & 14.6 & 16.0\% \\
+\midrule
+叙事类 & 叙事 & SQuALITY 科幻小说、StorySumm 短篇小说、电视剧本 & 2{,}087 & 3{,}480 & 19.3 & 13.7\% \\
+\midrule
+\multicolumn{3}{@{}l}{合计} & 42{,}141 & 1{,}419 & 21.1 & 14.8\% \\
+\bottomrule
+\end{tabularx}
+\caption{八个体裁：来源语料，以及分析集中的目标句条数、来源文档和目标句的平均长度（词）和不支持目标句的比例。有依据问答的目标句都在网页中，其他体裁都是摘要。附录~\ref{app:genres}~按数据集和来源长度给出各体裁的分布。}
+\label{tab:genres}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{来源信息标注}
+\label{sec:tracing}
+
+我们为每条目标句标注其信息来自哪些来源单元 \citep{suhara-alikaniotis-2024-source,zhu-etal-2025-trove}，各数据集都没有提供这一信息。这层标注说明目标句的信息落在来源的什么位置，供后续各节分析使用，同时识别出没有可核验内容的目标句。程序把来源切成单元并把引文匹配回单元；一个 LLM（Claude Haiku 5.5）把目标句拆成事实并定位每个事实的单元（表~\ref{tab:pipeline}）。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y Y@{}}
+\toprule
+\textbf{步骤} & \textbf{执行者} & \textbf{输入} & \textbf{输出} \\
+\midrule
+1 来源单元 & 程序 & 来源文档 & 句子级单元，附文档序号、位置、轮次和说话人 \\
+2 原子事实 & 大模型 & 目标句；问题或主题（如有） & 至多 12 个原子事实；指代不明的词 \\
+3 全部找出 & 大模型 & 目标句、问题或主题、事实、全部来源单元 & 每个事实：携带其信息的每一个单元，附引文、关系和覆盖标签；上下文单元 \\
+4 遗漏检查 & 大模型 & 同上，另加已列出的单元 & 第 3 步遗漏的单元 \\
+5 匹配与合并 & 程序 & 模型回复 & 定位后的单元、来源集 $\mathrm{Src}(t)$、目标句状态 \\
+\bottomrule
+\end{tabularx}
+\caption{来源标注流程。模型始终看不到人工标签、数据集名称，也看不到同一输出中的其他句子。}
+\label{tab:pipeline}
+\end{table}
+
+\paragraph{步骤。}（1）来源按段落切分，对话记录按轮次切分并保留说话人，再用 Punkt 分句器 \citep{kiss-strunk-2006-unsupervised} 切成句子，每句是一个单元。（2）模型把目标句拆成至多 12 个原子事实 \citep{min-etal-2023-factscore}；没有可核验内容的句子不产生事实。（3）对每个事实，模型列出承载其部分信息的所有单元，包括其他文档中的重复提及 \citep{ernst-etal-2024-power}，并给出逐字引文、关系标签（引用、压缩、推断或冲突；\citealp{zhu-etal-2025-trove}）和覆盖标签（完整或部分）。（4）第二次调用补出第 3 步遗漏的单元。（5）程序把引文匹配到单元，匹配不上的丢弃。来源集合 $\mathrm{Src}(t)$ 是所有事实已定位单元的并集。
+
+% ---------------------------------------------------------------------
+\subsection{信息维度}
+\label{sec:dimensions}
+
+核验一个目标句需要两步：先在来源中找到证据，再判断证据是否支持目标句 \citep{thorne-etal-2018-fever}。相应地，五个维度分两组描述每条目标句（表~\ref{tab:dimensions}）。\emph{证据分布}描述证据在来源中有多稀、有多散，包括证据密度（L1）和证据跨度（L2）。\emph{内容推理}描述目标句与证据之间需要弥合的差距，包括覆盖度（I1）、上下文依赖（I2）和数字推理（I3）。证据分布只改变证据的位置而不改变内容，可以在不影响标签的前提下单独操纵；内容推理是目标句与证据之间的关系，只能测量。每个维度怎么计算、怎么分析，在 RQ2 中给出（第~\ref{sec:rq2}~节）。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{2.6cm} Y L{4.6cm}@{}}
+\toprule
+\textbf{维度} & \textbf{衡量什么} & \textbf{依据} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{证据分布：证据在来源中有多稀、有多散？}} \\
+L1 证据密度 & 目标句的证据只占来源的多小一部分 & \citep{lee-etal-2024-unisumeval,cuconasu2024the} \\
+L2 证据跨度 & 证据的各部分在来源中相隔多远 & \citep{zhang-etal-2024-fine,lattimer-etal-2023-fast} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{内容推理：目标句与证据之间需要弥合什么差距？}} \\
+I1 覆盖度 & 目标句的用词有多少照搬自证据；覆盖度低意味着改写、概括或从口语转为叙述 & \citep{grusky-etal-2018-newsroom,godbole-jia-2025-verify} \\
+I2 上下文依赖 & 目标句或其证据是否要靠周围文本才能确定所指 & \citep{yin-etal-2026-contextcheck,choi-etal-2021-decontextualization} \\
+I3 数字推理 & 目标句中的数字是否需要从证据计算、换算或对齐得到 & \citep{chungkham2025think,kamoi-etal-2023-wice} \\
+\bottomrule
+\end{tabularx}
+\caption{信息维度。}
+\label{tab:dimensions}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{核验器}
+\label{sec:verifiers}
+
+表~\ref{tab:verifiers}~列出在自然分布上运行的全部配置：19 个本地配置和 1 个 API 参照。RQ1 每种方法取 BAcc 最高的一个配置（$^\dagger$），其他配置用于后续分析。
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{配置} & \textbf{骨干模型，参数量} & \textbf{读取来源的方式} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{微调核验器}} \\
+SummaC-ZS \citep{laban-etal-2022-summac} & ALBERT-xlarge，59M & 每个来源句 \\
+SummaC-Conv$^\dagger$ & ALBERT-xlarge，59M & 前 100 个来源句 \\
+InFusE$^\dagger$ \citep{zhang-etal-2024-fine} & ALBERT-xlarge，59M & 逐步选取的来源句 \\
+AlignScore-base \citep{zha-etal-2023-alignscore} & RoBERTa-base，164M & 350 词的块 \\
+AlignScore-large$^\dagger$ & RoBERTa-large，408M & 350 词的块 \\
+MiniCheck-RoBERTa \citep{tang-etal-2024-minicheck} & RoBERTa-large，355M & 400 token 的块 \\
+MiniCheck-DeBERTa & DeBERTa-v3-large，435M & 400 token 的块 \\
+MiniCheck-Flan-T5 & Flan-T5-large，783M & 500 token 的块 \\
+Bespoke-MiniCheck-7B$^\dagger$ & 7B & 32K token 的块 \\
+FactCG$^\dagger$ \citep{lei-etal-2025-factcg} & DeBERTa-v3-large，435M & 550 词的块 \\
+FactCC 官方版 \citep{kryscinski-etal-2020-evaluating} & BERT-base，109M & 一个 512 token 窗口，超出部分截断 \\
+FactCC 切块版$^\dagger$ & BERT-base，109M & 512 token 的块 \\
+HHEM-1.0-Open \citep{vectara2024hhem} & DeBERTa-v3-base，184M & 一个 512 token 窗口，超出部分截断 \\
+HHEM-2.1-Open$^\dagger$ & Flan-T5-base，110M & 整篇来源 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{提示式 LLM 判断器}} \\
+Qwen3.5-0.8B \citep{qwen2026qwen35} & 0.8B & 整篇来源 \\
+Qwen3.5-2B & 2B & 整篇来源 \\
+Qwen3.5-4B & 4B & 整篇来源 \\
+Qwen3.5-9B$^\dagger$ & 9B & 整篇来源 \\
+Claude Sonnet 5.5（参照）$^\dagger$ & API & 整篇来源 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{词汇基线}} \\
+ROUGE-L 精确率$^\dagger$ \citep{lin-2004-rouge} & -- & 整篇来源 \\
+\bottomrule
+\end{tabular}
+\caption{核验器配置。$^\dagger$：RQ1 使用的配置。切块的核验器取各块分数的最大值。所有分数都是越高表示越受支持；出错的目标句没有分数，记为失败，其输入不做任何改动。}
+\label{tab:verifiers}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+\subsection{评估设置}
+\label{sec:eval}
+
+正类为“支持”。核验器的分数用一个阈值转为判断，该阈值在整个分析集上使 BAcc 最大，用五折交叉验证拟合，并原样用于每个体裁（二值核验器直接使用其自身的判断）；判断再与人工标签比较。\emph{假阴性}（FN）指支持句被判为不支持；\emph{假阳性}（FP）指不支持句被判为支持。各指标及其评估的内容如下：
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{AUROC}，主指标。\emph{评估}分数在不设阈值时区分支持句与不支持句的能力。
+\item \textbf{BAcc} $= \tfrac{1}{2}(\text{TPR} + \text{TNR})$，主指标。\emph{评估}用共享阈值做出的判断，两类同等加权，因此不受不支持句比例影响，可以跨体裁比较。两个主指标合起来读：二者都下降，说明分数区分两类的能力变差；只有 BAcc 下降，说明共享阈值不再适合该体裁。
+\item \textbf{FNR} $= 1-\text{TPR}$ 和 \textbf{FPR} $= 1-\text{TNR}$，用于分析出错方向。\emph{评估}支持句被错误拒绝（过严）和不支持句被放过（过松）的频率。由于 $\text{BAcc} = 1 - \tfrac{1}{2}(\text{FNR} + \text{FPR})$，二者说明 BAcc 的变化来自哪一侧。
+\item \textbf{时延} $L$，每条目标句的平均毫秒数，所有本地核验器在相同条件下测量（模型加载不计时；Claude 的 API 时延不参与比较）。\emph{评估}计算开销。
+\item \textbf{效率}，不用合成分数，而用质量--时延帕累托前沿来判定 \citep{treviso-etal-2023-efficient,dehghani2022efficiency}。在给定的一组目标句上（全部体裁，或一个体裁），每个本地核验器是一个点，坐标是它在这组目标句上的时延和质量。某一时延处的前沿，是所有不比它慢的核验器所能达到的最高质量。核验器落在前沿上，即没有别的核验器不比它慢而质量更高时，称它\emph{高效}。它与前沿的\emph{差距}是它自身时延处的前沿减去它的质量，沿用 \citet{liu-etal-2022-towards-efficient} 的分数，只是以前沿作为参照曲线：在前沿上为零，否则表示它比一个不比它慢的核验器少多少个 AUROC 或 BAcc 点。\emph{衡量}效率：核验器是否以它的开销给出了能达到的最好质量，单位就是质量指标的点数。前沿在每组目标句内部分别构建，所以所有核验器共同变慢不会让某个核验器进入或离开前沿。
+\end{itemize}
+
+\paragraph{主结果。}每个核验器每种方法取一个配置（表~\ref{tab:verifiers}~中标出），在自然分布的分析集上用上述指标评估。这是基准的主结果，也是下面各研究问题的参照。
+
+
+% =====================================================================
+\section{RQ1：核验器效率能否跨体裁迁移？}
+\label{sec:rq1}
+
+RQ1 问：一个核验器在整个基准上表现出的质量和效率，在每个体裁上是否仍然成立，也就是把基准的结果拿到某一个体裁上用的人会看到什么。因此，每个体裁在自然分布下的全部目标句都与全部体裁合在一起相比。这里不控制来源长度和任务；它们解释了每个差距的多少，由 RQ2（第~\ref{sec:rq2}~节）检验。若在某个体裁上以下三点都成立，则效率迁移到该体裁：
+\begin{itemize}
+  \item \emph{质量}：核验器的 AUROC 和 BAcc 不下降。
+  \item \emph{效率}：核验器相对质量--时延前沿（第~\ref{sec:eval}~节）的位置不变：在全部体裁的前沿上的核验器仍在该体裁的前沿上，其他核验器与前沿的差距不增大。
+  \item \emph{排名}：核验器之间的顺序不反转。
+\end{itemize}
+
+\paragraph{分析。}用五项分析回答 RQ1。\emph{体裁差距}：对每个核验器，它在该体裁上的 AUROC 和 BAcc 减去在全部体裁上的值。跨核验器，参照 \citet{miller2021accuracy}，把体裁上的值对全部体裁上的值作图：平均平移说明是否所有核验器在该体裁上都下降，穿过各核验器拟合的直线的斜率说明更强的核验器在该体裁上是否保持领先（小于 1 领先缩小，大于 1 领先扩大）。\emph{错误方向}：BAcc 变化时，FNR 和 FPR 说明共用阈值对该体裁判得过严还是过松。\emph{时延}：每个核验器在该体裁上每条目标句的时延，与全部体裁相比。\emph{排名}：按 AUROC 和 BAcc 分别在全部体裁上和每个体裁上给核验器排名，检验顺序是否保持，特别是排第一的核验器是否仍排第一。\emph{效率}：每个体裁上本地核验器的质量--时延前沿，以及每个核验器与它的差距，与全部体裁上的相比。
+
+\paragraph{实验。}所有核验器配置在自然分布的分析集上各运行一次；每个配置得到一个决策阈值，在整个分析集上设定，在每个体裁上原样使用。各项分析使用这些分数，按表~\ref{tab:rq1-exp}~中的评估进行；不重新运行任何核验器。细节见附录~\ref{app:rq1}。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{3.2cm}@{}}
+\toprule
+\textbf{实验} & \textbf{做什么} & \textbf{用于} \\
+\midrule
+自然分布运行 & 每个核验器在整个分析集上 & 主要结果；所有分析的分数 \\
+体裁对全部体裁 & 每个核验器在每个体裁全部目标句上的指标和时延，与全部体裁上的相比 & 体裁差距；错误方向；时延 \\
+各体裁的排名 & 在全部体裁上和每个体裁上给核验器排名 & 排名 \\
+各体裁的前沿 & 全部体裁上和每个体裁上本地核验器的质量--时延前沿 & 效率 \\
+\bottomrule
+\end{tabularx}
+\caption{RQ1 的实验。}
+\label{tab:rq1-exp}
+\end{table}
+
+\paragraph{回答 RQ1。}差距的 95\% 置信区间（对来源重采样得到）不含 0 时才计入。若一个核验器在某体裁上的 AUROC 或 BAcc 显著下降，或显著低于一个在全部体裁上不如它的核验器，或离开前沿、与前沿的差距显著增大，则它的效率不能迁移到该体裁。一个体裁的平均平移和斜率说明失效是所有核验器共有的，还是改变了更强的核验器能多得多少。由于不控制长度和任务，RQ1 只说明效率在哪里不能迁移，不说明原因；原因由 RQ2 检验。
+
+% =====================================================================
+\section{RQ2：核验器效率为什么不能跨体裁迁移？}
+\label{sec:rq2}
+
+RQ2 问：效率为什么不能迁移到 RQ1 找出的那些体裁。我们把一个体裁看作第~\ref{sec:dimensions}~节各信息维度的组合；若一个体裁在某个维度上与其他体裁不同，且在相同来源长度下质量随这个维度变化，则这个维度解释了该体裁的失效。一个维度要满足四个条件才保留：（1）已有研究表明它会使核验变难（表~\ref{tab:dimensions}）；（2）它会因体裁的写法不同而在体裁之间不同；（3）它对每条目标句都有定义，由来源标注或已发表的流程得到；（4）它描述的是证据的难度而不是错误本身，因为只在不受支持的目标句上才存在的性质等于把标签重新说一遍。目标句组合的事实数（多跳）在体裁之间几乎没有差别，不予保留；支持类型（引用、压缩或推断）也不保留，因为它是标注模型的判断而不是可观察的性质，并且与覆盖度（I1）重叠；把话归到错误的说话人或来源属于一种错误，放到错误分析中。来源长度和任务不作为维度。RQ2 先检验它们解释了 RQ1 每个差距的多少：在相同来源长度下比较各体裁，并在相同长度下比较两类任务；剩下的部分才需要各维度来解释，此后的每项分析都把长度和任务固定住。各维度分两个层次研究：
+\begin{itemize}
+  \item \emph{测量并做控制变量实验}（证据分布：L1、L2）：加入无关文本或移动段落，改变的是信息在来源中的位置，而不改变目标句说了什么、来源说了什么，因此可以单独改变它们，同时人工标签仍然有效。
+  \item \emph{只测量}（内容推理：I1--I3）：它们描述的是目标句与其证据之间的关系。改变它们就要改写目标句或证据，这会改变所陈述的内容，需要重新标注标签，改写模型还会带入自己的文风，成为第二个差异。
+\end{itemize}
+
+\paragraph{分析。}用五项分析回答 RQ2。\emph{长度与任务}：把每个体裁与同样来源长度档中其他体裁的组合比较，并在相同长度下比较摘要与有依据的问答，看质量、时延和排名；RQ1 差距中消失的部分归于长度或任务。\emph{体裁画像}：每个体裁在每个维度上的分布，在相同来源长度下比较。\emph{维度效应}：在每个来源长度档内，按某个维度把目标句分层，比较每个核验器在各层上的质量和时延；由于有些维度与标签相关，质量分别看 TPR 和 TNR。\emph{体裁差距的分解}：把 RQ1 中在相同长度下仍然存在的每个差距分解为两部分：难的情况在该体裁出现得多少，以及同样的难度在该体裁使质量下降多少；所有维度同时放入，使相互关联的维度共有的部分不被重复计算，再把每部分分到各维度上 \citep{oaxaca1973male,blinder1973wage}；剩余部分是这些维度解释不了的。\emph{控制变量实验}：自然数据中各维度相互关联，因此对 L1 和 L2 分别单独改变，每个体裁使用同样的编辑，比较每个编辑后的条目与它未编辑的版本在质量和时延上的差别。
+
+\paragraph{实验。}自然数据上的分析复用 RQ1 的核验器分数，限定在所有维度都有定义的共同集合上；两个控制变量实验在新的编辑条目上运行核验器（表~\ref{tab:rq2-exp}）。细节见附录~\ref{app:rq2}。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{3.2cm}@{}}
+\toprule
+\textbf{实验} & \textbf{做什么} & \textbf{用于} \\
+\midrule
+相同长度下的体裁 & 每个体裁与同样来源长度档中的其他体裁相比 & RQ1 差距中归于长度的部分 \\
+相同长度下的任务 & 在最短长度档中比较摘要与有依据的问答 & RQ1 差距中归于任务的部分 \\
+维度测量 & 为共同集合中的每条目标句计算每个维度 & 画像；效应；分解 \\
+自然分布运行 & RQ1 的核验器分数，限定在共同集合上 & 效应；分解 \\
+E1：填充（L1） & 用同体裁的无关文本把来源填充到固定总长度 & 内容不变时证据密度变低的效应 \\
+E2：移动（L2） & 把含所需信息的段落改写成能独立理解，再集中或分散 & 内容不变时证据跨度变大的效应 \\
+\bottomrule
+\end{tabularx}
+\caption{RQ2 的实验。}
+\label{tab:rq2-exp}
+\end{table}
+
+\paragraph{回答 RQ2。}若 RQ1 的某个差距在相同长度下或在同一任务内不再显著，则它归于长度或任务。对剩下的失效，若在相同来源长度下，一个体裁在某个维度上与其他体裁不同，质量随这个维度变化，且分解把差距中显著的一部分归于它，则这个维度解释了 RQ1 找出的该体裁的失效；差别的 95\% 置信区间（对来源或基础条目重采样得到）不含 0 时才计入。结论的强度取决于维度所在的层次。对 L1 和 L2，若控制变量实验使质量朝同一方向变化，则说该维度\emph{造成}了差距的一部分；两者不一致时，自然数据中的效应报告为受混杂影响。对 I1--I3，只说该维度\emph{解释了}差距的一部分，因为一个未测量、随该维度变化的性质也可能产生同样的模式。若某个维度会改变质量，但该体裁在这个维度上与其他体裁没有差别，则它对核验有影响，但不能解释这个体裁的差距。没有任何维度能解释的失效，作为未解释部分报告。
+
+% =====================================================================
+\section{RQ3：核验器效率在哪些体裁之间可以迁移？}
+\label{sec:rq3}
+
+RQ3 问：效率在哪些体裁对之间可以迁移，以及由什么决定：体裁的表面大类（表~\ref{tab:genres}），它们的信息画像（第~\ref{sec:dimensions}~节），还是来源长度与任务的差异。背后的实际问题是：一个新体裁没有标注时，能否借用某个已标注体裁上的结果。与 RQ1 把每个体裁同整个基准比较不同，从体裁 $A$ 到体裁 $B$ 的迁移，用“在 $A$ 上做出的决定拿到 $B$ 上还成立多少”来衡量：
+\begin{itemize}
+  \item \emph{选择损失}（主指标）：$B$ 上最好的核验器在 $B$ 上的 BAcc（或 AUROC），减去在 $A$ 上最好的核验器在 $B$ 上的 BAcc（或 AUROC）。
+  \item \emph{排名一致性}：核验器在 $A$ 上和 $B$ 上排名的 Kendall $\tau$ \citep{kendall1938new}。
+  \item \emph{阈值损失}：在 $B$ 上用 $B$ 自己的阈值得到的 BAcc，减去用 $A$ 上确定的阈值得到的 BAcc。
+\end{itemize}
+三个量都有方向：$A \rightarrow B$ 和 $B \rightarrow A$ 可以不同。
+
+\paragraph{分析。}用三项分析回答 RQ3。\emph{迁移矩阵}：对每一对有序体裁，在两个体裁共有的来源长度档内计算上述三个量。矩阵显示哪些方向可以迁移、迁移是否对称，以及哪些体裁是好的来源体裁、哪些是难以迁入的目标体裁。没有共有长度档的体裁对（如对话与报告）无法在相同长度下比较，单独标出。\emph{迁移组}：在对称化后的矩阵上对体裁聚类，只保留在重采样下稳定的分组；同一组内的体裁可以互相替代。\emph{由什么决定迁移}：把迁移矩阵与体裁之间的四种距离比较：表面大类是否相同、信息画像的距离、来源长度分布的距离、任务是否相同。体裁对之间共享体裁、并不独立，因此用 Mantel 检验 \citep{mantel1967detection} 比较，并用偏 Mantel 检验 \citep{smouse1986multiple} 在控制长度距离和任务距离之后检验画像距离。另有两项检验超出相关性。\emph{画像匹配}：对 $A$ 的目标句重新加权，使其维度分布与 $B$ 一致 \citep{dinardo1996labor}，再计算 $A \rightarrow B$；若选择损失缩小，说明画像差异造成了迁移失败。\emph{留一体裁预测}：留出一个体裁，只用它的画像预测它能与哪些体裁迁移；只有八个体裁，这一步只作示例，不作检验。
+
+\paragraph{实验。}RQ3 不重新运行核验器，使用 RQ1 的自然分布分数和 RQ2 的维度测量（表~\ref{tab:rq3-exp}）。在 $A$ 上选出的核验器从主结果的核验器中选；排名使用除 Qwen3.5-0.8B 以外的 18 个本地配置（Qwen3.5-0.8B 常常生成不止、给不出可用分数），因为只有十个核验器时秩相关不稳定。细节见附录~\ref{app:rq3}。阈值损失所用的阈值在每个体裁上分别确定。只有一方是问答体裁（网页）的体裁对同时存在任务差异，单独标出。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{3.2cm}@{}}
+\toprule
+\textbf{实验} & \textbf{做什么} & \textbf{用于} \\
+\midrule
+成对迁移 & 对每一对有序体裁，在共有长度档内计算选择损失、排名一致性和阈值损失 & 迁移矩阵；迁移组 \\
+不控制长度的成对迁移 & 在两个体裁的全部目标句上计算同样的量 & 没有共有长度档的体裁对 \\
+体裁间距离 & 每一对体裁的表面大类、画像、来源长度和任务距离 & 由什么决定迁移 \\
+画像匹配 & 把 $A$ 的目标句重新加权到 $B$ 的维度分布，重算 $A \rightarrow B$ & 画像是否造成损失 \\
+留一体裁 & 只用画像预测留出体裁的迁移伙伴 & 用于新体裁 \\
+\bottomrule
+\end{tabularx}
+\caption{RQ3 的实验。}
+\label{tab:rq3-exp}
+\end{table}
+
+\paragraph{回答 RQ3。}若选择损失的 95\% 置信区间（对来源重采样得到）上界低于事先确定的容忍值（2 个 BAcc 点），且排名一致性显著为正，则效率可以从 $A$ 迁移到 $B$。迁移组是稳定的聚类，组内体裁两两双向可迁移。若某种距离在控制长度和任务距离之后仍与迁移矩阵显著相关，则它决定迁移；若画像匹配还显著减小了选择损失，则说信息画像决定迁移。
+
+% =====================================================================
+\section{RQ4：能否组合现有核验器，使其在每个体裁上都高效？}
+\label{sec:rq4}
+
+RQ4 问：不训练新的核验器，只组合现有核验器，能否在每个体裁上都高效；也就是说，RQ1 的差距是来自只依赖一个核验器，还是所有核验器共有的。用主结果中的本地核验器构建三类组合：
+\begin{itemize}
+  \item \emph{选择}：每个体裁、或 RQ3 的每个迁移组用一个核验器；文档的体裁在测试时是已知的。
+  \item \emph{路由}：按不需要标签的特征把每条目标句交给一个核验器，例如体裁、来源长度以及在核验前就能计算的维度；计算特征的开销计入时延。
+  \item \emph{级联} \citep{varshney-baral-2022-model}：快速核验器判定它有把握的目标句，其余交给更强的核验器；\citet{rosario2026jevasajudge} 在声明核验中提出了这种做法。
+\end{itemize}
+每种组合都与\emph{全局选择}比较，即在整个基准上最好的单个核验器，这是没有体裁信息时用户的做法；也与用各体裁自己的标签选出的该体裁最好核验器比较。
+
+\paragraph{分析。}用三项分析回答 RQ4。\emph{互补性}：各核验器是否在不同的目标句上失败。对每个体裁和每个维度层，把最好的单个核验器的质量，与一个把每条目标句交给能判对它的核验器的预言机比较。预言机是上界，不是方法；差距小说明各核验器的失败是共有的，任何组合都帮不上忙。\emph{可实现的组合}：每种组合在每个体裁上的质量和时延，放到该体裁单个核验器的质量--时延前沿上看。目标是在每个体裁上都高效，因此主要看最差的体裁，而不是平均值。\emph{剩余失败}：所有组合乃至预言机都仍然偏低的体裁和维度层。在现有核验器之间做选择解决不了这些失败，需要新的核验器。
+
+\paragraph{实验。}RQ4 不重新运行核验器，用 RQ1 的自然分布分数和测得的时延评估各组合（表~\ref{tab:rq4-exp}）。组合所做的每个选择（每个体裁用哪个核验器、路由器、级联的置信度阈值）都在一部分来源上确定，在其余来源上评估，采用按来源划分的五折交叉验证，使任何组合都不使用它被评估时的标签。级联的时延是每条目标句经过的各核验器时延之和。API 参照只作比较，不参与组合，因为它的时延不是在同一硬件上测得的。细节见附录~\ref{app:rq4}。
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{3.2cm}@{}}
+\toprule
+\textbf{实验} & \textbf{做什么} & \textbf{用于} \\
+\midrule
+按目标句的预言机 & 每条目标句交给能判对它的核验器 & 互补性（上界） \\
+选择 & 每个体裁或每个迁移组一个核验器，在训练折上选出 & 可实现的组合 \\
+路由 & 按无需标签的特征路由目标句；路由器在训练折上拟合 & 可实现的组合 \\
+级联 & 先用快速核验器，不确定的目标句交给更强的核验器；阈值在训练折上确定 & 可实现的组合 \\
+新体裁 & 留出的体裁不用自己的标签，使用为其迁移组选出的核验器 & 无标签时的使用 \\
+\bottomrule
+\end{tabularx}
+\caption{RQ4 的实验。}
+\label{tab:rq4-exp}
+\end{table}
+
+\paragraph{回答 RQ4。}若一种组合在最差体裁上的 BAcc 显著高于全局选择，落在单个核验器前沿上或超出前沿的体裁不少于全局选择，且没有任何体裁显著变差，则它优于全局选择。若在每个体裁上，它的 BAcc 都在该体裁最好核验器的 RQ3 容忍范围内（2 个 BAcc 点，按 95\% 置信区间上界），且时延不更高，则它在每个体裁上都高效。若在某个体裁上连预言机都达不到这一水平，则该体裁对所有现有核验器都失效；这种失效是共有的，不是选错了核验器。
+
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+
+\appendix
+\section{体裁补充表}
+\label{app:genres}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}Y r r r r r r r r r@{}}
+\toprule
+\textbf{数据集} & \textbf{新闻} & \textbf{论文} & \textbf{报告} & \textbf{网页} & \textbf{会议} & \textbf{访谈} & \textbf{对话} & \textbf{叙事} & \textbf{合计} \\
+\midrule
+RAGTruth（测试集） & 4{,}782 & & & 5{,}326 & & & & & 10{,}108 \\
+ExpertQA & & & & 7{,}501 & & & & & 7{,}501 \\
+UniSumEval & 1{,}004 & 1{,}320 & 1{,}054 & & 755 & 950 & 1{,}316 & 1{,}093 & 7{,}492 \\
+MSumBench & 819 & 1{,}067 & 1{,}158 & & 729 & 870 & 737 & & 5{,}380 \\
+TofuEval & & & & & 2{,}393 & 2{,}535 & & & 4{,}928 \\
+DiverseSumm & 2{,}685 & & & & & & & & 2{,}685 \\
+Circumstantial inference & & & & & & & 2{,}003 & & 2{,}003 \\
+DiaSumFact & & & & & 569 & & 661 & & 1{,}230 \\
+StorySumm & & & & & & & & 580 & 580 \\
+LongSum faithfulness & & 289 & 241 & & & & & & 530 \\
+ScreenEval & & & & & & & & 424 & 424 \\
+Zero-shot factuality & & 300 & & & & & & & 300 \\
+\midrule
+合计 & 9{,}290 & 2{,}976 & 2{,}453 & 12{,}827 & 4{,}446 & 4{,}355 & 4{,}717 & 2{,}097 & 43{,}161 \\
+\bottomrule
+\end{tabularx}
+\caption{各数据集在各体裁中的目标句数。}
+\label{tab:genre-dataset}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{体裁} & \textbf{$\le$512} & \textbf{0.5--1K} & \textbf{1--2K} & \textbf{2--4K} & \textbf{4--8K} & \textbf{$>$8K} \\
+\midrule
+新闻 & 2{,}270 & 2{,}608 & 1{,}727 & 98 & 1{,}391 & 1{,}196 \\
+论文 & -- & 6 & 475 & 1{,}404 & 1{,}081 & 10 \\
+报告 & -- & -- & 92 & 714 & 1{,}231 & 416 \\
+网页 & 12{,}624 & 201 & 1 & -- & -- & 1 \\
+会议 & 893 & 2{,}128 & 1{,}301 & 124 & -- & -- \\
+访谈 & 105 & 1{,}517 & 2{,}138 & 565 & 30 & -- \\
+对话 & 4{,}717 & -- & -- & -- & -- & -- \\
+叙事 & 92 & 473 & 15 & 38 & 1{,}479 & -- \\
+\bottomrule
+\end{tabular}
+\caption{各体裁在各来源长度档（token）中的目标句数。}
+\label{tab:genre-length}
+\end{table}
+
+
+\section{标签统一}
+\label{app:labels}
+
+表~\ref{tab:labels}~列出每个数据集的原始标签以及转换为句子标签的方式。“部分支持”算作不支持。
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm} L{2.2cm} Y@{}}
+\toprule
+\textbf{数据集} & \textbf{任务} & \textbf{句子标签} \\
+\midrule
+RAGTruth 测试集 \citep{niu-etal-2024-ragtruth} & 摘要；问答 & 句子与标注的幻觉片段重叠 $\rightarrow$ 不支持 \\
+ExpertQA \citep{malaviya-etal-2024-expertqa} & 问答 & Complete $\rightarrow$ 支持；Partial、Incomplete $\rightarrow$ 不支持；Missing、N/A 及缺少引用段落文本的断言删除 \\
+UniSumEval \citep{lee-etal-2024-unisumeval} & 摘要 & 句级事实标签 \\
+MSumBench \citep{min-etal-2025-towards} & 摘要 & 句级事实标签 \\
+TofuEval \citep{tang-etal-2024-tofueval} & 主题摘要 & 句级 是 / 否 \\
+DiverseSumm \citep{huang-etal-2024-embrace,wan-etal-2025-positional} & 多文档摘要 & 句级忠实性 \\
+Circumstantial inference \citep{ramprasad2024analyzing} & 摘要 & 句级错误标签 \\
+DiaSumFact \citep{zhu-etal-2023-annotating} & 摘要；主题摘要 & 除 ``No Error'' 外的任一错误类 $\rightarrow$ 不支持 \\
+StorySumm \citep{subbiah-etal-2024-storysumm} & 摘要 & 句级错误标记 \\
+LongSum faithfulness \citep{koh-etal-2022-far} & 摘要 & 全体一致判为无误的摘要 $\rightarrow$ 支持；被 3 人中 $\ge$2 人标出 $\rightarrow$ 不支持 \\
+ScreenEval \citep{lattimer-etal-2023-fast} & 摘要 & 3 名标注者多数票；只用模型生成的句子 \\
+Zero-shot factuality \citep{ramprasad-etal-2024-evaluating,oh-etal-2025-learning} & 摘要 & 句级错误标签 \\
+\bottomrule
+\end{tabularx}
+\caption{标签统一：每个数据集的任务，以及其标签如何转换为句子标签。}
+\label{tab:labels}
+\end{table}
+
+\section{许可证}
+\label{app:licenses}
+
+表~\ref{tab:licenses}~给出每个数据集发布版本的许可证，以及它所用的原文语料。DiverseSumm 使用 \citet{wan-etal-2025-positional} 的发布版本，Zero-shot factuality 的标签取自 \citet{oh-etal-2025-learning} 的汇总。所有数据集和核验器都只用于研究评测，与其声明的用途一致。五个发布版本没有声明许可证；若干原文语料只允许研究或非商业使用（MediaSum、MeetingBank、DialogSum、SAMSum、MS MARCO），SAMSum 禁止演绎，MeetingBank 和 DialogSum 要求相同方式共享。新闻、论文、电视剧本和网页的版权归其所有者。因此我们不再分发原文和原始标签：计划发布的内容只有新增的标注，以原始标识符关联，并附从官方发布版本重建目标句的脚本；没有许可证的发布版本，其内容只在征得作者同意后共享。核验器只用于推理，并遵守各自的许可证；Bespoke-MiniCheck-7B 只允许非商业使用（CC BY-NC 4.0）。
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} L{2.4cm} Y@{}}
+\toprule
+\textbf{数据集} & \textbf{许可证} & \textbf{原文语料（许可证）} \\
+\midrule
+RAGTruth & MIT & CNN/DailyMail、近期新闻、MS MARCO（非商业研究） \\
+UniSumEval & 未声明 & CNN/DailyMail、PubMed、GovReport（CC BY 4.0）、MediaSum（仅限研究）、MeetingBank（CC BY-NC-SA 4.0）、DialogSum（CC BY-NC-SA 4.0）、MultiWOZ（MIT）、SQuALITY（Project Gutenberg；摘要 CC BY 4.0） \\
+ExpertQA & MIT & 回答所引用的网页 \\
+MSumBench & 未声明 & CNN/DailyMail、PubMed、GovReport、MultiWOZ、MeetingBank、MediaSum \\
+TofuEval & MIT-0 & MediaSum、MeetingBank；发布版本不含原文 \\
+DiverseSumm & Apache-2.0 & 新闻报道 \\
+Circumstantial inference & 未声明 & SAMSum（CC BY-NC-ND 4.0）、DialogSum、FacEval（MIT） \\
+DiaSumFact & MIT & SAMSum、QMSum（MIT） \\
+StorySumm & MIT & 短篇故事 \\
+LongSum faithfulness & 未声明 & arXiv、GovReport \\
+ScreenEval & MIT & SummScreen 电视剧本 \\
+Zero-shot factuality & 未声明；汇总版本 MIT & PubMed \\
+\bottomrule
+\end{tabularx}
+\caption{各数据集发布版本及其原文语料的许可证，以官方发布版本的声明为准。}
+\label{tab:licenses}
+\end{table}
+
+
+\section{RQ1 细节}
+\label{app:rq1}
+
+所有分析都对来源簇重采样 1{,}000 次，重采样在核验器、体裁和统计量之间配对。决策阈值按来源簇划分的五折交叉验证拟合。一个体裁的平移是各核验器"体裁值减全部体裁值"的平均，斜率是跨核验器把体裁值对全部体裁值做最小二乘回归的斜率；二者的置信区间都来自同一组重采样。两个核验器在全部体裁上的顺序在该体裁上只在不超过 2.5\% 的重采样中成立时，计为一次反转；两种排名之间的 Kendall $\tau$ 连同其置信区间一起报告。主要结果中的十个核验器都给出连续分数，按 AUROC 和 BAcc 分别排名。前沿使用主要结果中的九个本地核验器。时延是这组目标句上实测的每条平均值，保持固定；质量重采样，每次重采样都重建前沿，所以差距及其在体裁与全部体裁之间的变化都有置信区间。最快的核验器按构造必在前沿上。Claude Sonnet 5.5 参与质量分析和排名，但不参与前沿，因为它的时延不是在同一硬件上测得的。
+
+\paragraph{来源数据集。} 每个体裁由几个来源数据集组成，它们各有自己的标注规程，因此体裁差别也可能反映的是数据集的标注方式而不是体裁 \citep{gururangan-etal-2018-annotation}。因此，RQ1 的判定和时延也按每个体裁与来源数据集报告；某一类目标句少于 20 个时不报告 AUROC 和 BAcc。有两个数据集用同一套规程标注了多个体裁。在每个数据集内部，把每个核验器在某体裁上的取值与它在整个数据集上的取值比较，配对区间来自同一组重抽样；再跨核验器--体裁组合，计算这些数据集内部差别与完整基准上"该体裁减全部体裁"差别之间的相关（Pearson $r$，区间来自重抽样），并在区间不含零的数据集内部差别中，统计与完整基准上同号的比例。数据集的时延是其目标句每条时延的平均，每条目标句的时延取自它所在的体裁与长度区间。
+
+\paragraph{共同错误。} 在 RQ1 的判定下，九个本地核验器全部判错的目标句计为共同错误。共同错误按体裁、来源数据集和标签计数，并报告其中 Claude Sonnet 5.5 判对的比例；文中示例取自十个核验器全部判错的目标句。
+
+\section{RQ2 细节}
+\label{app:rq2}
+
+\subsection{长度与任务}
+\label{sec:rq2-length}
+
+一个长度档内某体裁至少有 100 条目标句、两类各至少 20 条，且同一长度档内还有其他体裁时，该体裁才计入这个长度档。一个体裁的值是其各长度档的等权平均，参照值是其他体裁在同样长度档上的等权平均。摘要与有依据的问答在最短的长度档（来源不超过 512 个 token）中比较，只有这个长度档两类任务的目标句都足够。相同长度下的差距、排名和反转使用与附录~\ref{app:rq1}~相同的重采样和规则。
+
+\subsection{维度的测量}
+\label{sec:rq2-measure}
+
+除 I2 外，各维度都由程序根据来源标注（第~\ref{sec:tracing}~节）计算；I2 需要对意义做判断，由 LLM 按已发表的提示词完成。token 的计数方式与长度档相同（表~\ref{tab:genre-length}）。
+
+\paragraph{共同集合。}只有至少定位到一个单元的目标句才能计算这些维度。所有维度分析使用同一批目标句，即分析集中每个维度都有定义的目标句：39{,}288 条（不受支持 5{,}333 条）。其余 2{,}853 条中不受支持的比例更高（921 条），因为编造的内容往往在来源中找不到。这部分单独作为一组报告；RQ1 的指标在共同集合上重新计算，以便与维度分析直接比较。之后加入的维度也在同一集合上计算。
+
+\paragraph{L1，证据密度。}\emph{所需信息只占来源的多小一部分？}$\mathrm{L1}(t)$ 是 $\mathrm{Src}(t)$ 的 token 数除以全部来源单元的 token 数。重复出现的单元也计入，因为在多处出现的信息更容易找到。L1 随来源变长而变小，因此只在长度档内比较。
+
+\paragraph{L2，证据跨度。}\emph{所需的各部分在来源中相隔多远？}先为每个事实选一个\emph{位置}：有完整覆盖的单元时取其中一个，否则取它的所有部分覆盖单元；在所有可能的选法中，取位置数最少、其次 token 数最少的一种；同一文档中相邻的单元算作一个位置。单元按阅读顺序排列，多文档时按提供给核验器的文档顺序。$\mathrm{L2}(t)$ 是第一个位置结尾与最后一个位置开头之间的 token 数，除以来源的 token 数；所有事实共用一个位置时为 0。位置只用于确定跨度，不作为维度报告。由于许多目标句只有一个位置，L2 分三层分析：0，以及在多位置目标句中低于或高于中位数。
+
+\paragraph{I1，覆盖度。}\emph{目标句在多大程度上保留了来源的原词？}I1 是 \citet{grusky-etal-2018-newsroom} 的抽取片段覆盖度：把目标句和比较文本都看作小写的词序列，从左到右贪心地找最长的共同片段，I1 是落在片段内的目标词所占的比例。主要的比较文本是来源集合，这样 I1 衡量的是目标句相对于自身证据改写了多少。相对整篇来源的覆盖度（\citet{grusky-etal-2018-newsroom} 的原始做法）作为次要指标报告，因为来源越长，偶然匹配越多，数值会随之升高。不受支持的目标句常含有来源中根本没有的词，因此 I1 与标签相关，需要按类别分开分析，即分别看 TPR 和 TNR。标注漏找的单元会使来源集合版本的数值偏低。
+
+\paragraph{I2，上下文依赖。}\emph{目标句和它的证据能否脱离上下文被理解？}I2 有两侧，都由 Claude Sonnet 5.5 判断。目标句一侧，用 \citet{yin-etal-2026-contextcheck} 的提示词判断目标句离开周围文本能否被理解。目标句回答某个问题或围绕某个主题时，该问题或主题与它一起给出，并算作上下文。来源一侧，$\mathrm{Src}(t)$ 的每个单元用 Claimify \citep{metropolitansky-larson-2025-towards} 的消歧提示词判断，以它所在文档中前五个单元为上下文：若提示词需要用上下文中的信息修改该单元，或认为它无法独立理解，则该单元需要上下文。I2 报告为目标句一侧（是否需要上下文）和来源集合中需要上下文的单元所占比例。先做小规模试跑，并抽取一部分判断人工核对。
+
+\paragraph{I3，数字推理。}\emph{是否需要计算、换算或对齐数字？}I3 由程序计算，分三组。不含数字（阿拉伯数字、数词、日期或百分比）的目标句不需要数字步骤。所有数字在统一格式后都出现在 $\mathrm{Src}(t)$ 中的目标句，只是照抄数字。其余目标句至少有一个数字需要从来源推出，即经过计算、换算或对齐 \citep{chungkham2025think}。数字错误是常见错误，因此最后一组与标签相关，I3 需要按类别分开分析，即分别看 TPR 和 TNR。
+
+\subsection{控制变量实验}
+\label{sec:rq2-controlled}
+
+两个实验从同一批基础条目出发：E2 保留所需信息分布在至少两处、且要移动的段落能改写成独立可理解的目标句；E1 在每个体裁取与 E2 保留数相同的基础条目，优先取两者共有的。每种编辑只添加或移动文本，因此人工标签仍然有效。每个编辑后的条目都由 Claude Sonnet 5.5 按已发表的检查方法，只检查编辑可能破坏的内容，只修正未通过的条目；检查时看不到标签。
+
+\paragraph{E1：证据密度。}沿用长上下文评测把输入填充到固定长度的做法 \citep{liu-etal-2024-lost,modarressi2025nolima}，用同体裁其他文档的真实文本把每个来源填充到 1K、2K、4K 和 8K token，使体裁不变。填充文本来自其他来源，与目标句及其来源没有共同的命名实体或数字；以整篇文档或连续段落的形式加在原来源之后，较长的填充包含较短的填充。在 4K 时，原来源还分别放在开头、中间和结尾。仍然支持、反驳或涉及目标句的填充文本，用 \citet{modarressi2025nolima} 的分块扫描找出并替换。每个填充后的条目都与它自己未填充的版本比较。
+
+\paragraph{E2：证据跨度。}沿用 \citet{tian-etal-2025-distance} 改变相关信息片段之间距离的做法，在来源内移动含所需信息的位置，内容和先后顺序不变。句子离开上下文后可能失去原意，因此要移动的段落先用 \citet{newman-etal-2023-question} 的问答流程改写成能独立理解的形式，该流程沿用 \citet{choi-etal-2021-decontextualization} 的定义。条件包括：改写后按原顺序的来源（基线）、各位置集中（跨度为 0）、各位置分散到来源的大部分范围，以及对照组：把同样数量的其他句子移动同样的距离；各位置的中心保持不变。各位置分布在不同文档中时，移动整篇文档 \citep{wan-etal-2025-positional}。
+
+\subsection{分层、效应与分解}
+\label{sec:rq2-analysis}
+
+\paragraph{分层。} 每个维度切成几个分层，从预期最容易排到预期最难。L1 随来源变长而下降，因此在每个来源长度区间内按三分位切分；L2 分为只有一处（跨度为 0）以及在多于一处的目标句中跨度低于或高于中位数；I1（相对来源集合）在共同集合上按三分位切分；I2 目标一侧分为需要或不需要上下文；来源一侧分为没有单元、部分单元和全部单元需要上下文；I3 分为没有数字、照抄数字和需要推导的数字。维度效应比较最难与最易的分层：L1 最低与最高三分位、跨度高于中位数与只有一处、I1 最低与最高三分位、需要与不需要上下文、全部与没有单元需要上下文，以及推导与照抄的数字，使 I3 比较的两组目标句都含数字。
+
+\paragraph{效应。} 当某维度的每个分层在一个来源长度区间内都至少有 100 个目标句、每类至少 20 个时，该区间进入这一维度的比较。各核验器在每个分层上的值在每个这样的区间内计算，再在区间上平均，所有分层使用相同的权重（该区间在共同集合中的占比），因此各分层在相同长度下比较。判定沿用 RQ1。时延按一个体裁和一个区间的批次测量，因此在相同长度下各分层相同，只报告一次。
+
+\paragraph{分解。} 分解使用共同集合中 I2 和 I3 判断没有失败的目标句。对每个核验器、体裁和类别，分别在该体裁上和混合基准上拟合一个线性模型，因变量是核验器的 RQ1 判定是否正确，自变量是所有维度的分层和长度区间的指示变量。混合基准在每个类别内按该体裁在各长度区间上的分布重新加权，使长度对组成部分没有贡献。TPR（受支持类别）和 TNR（不受支持类别）的差距以混合基准为参照做二分式分解 \citep{oaxaca1973male,blinder1973wage}：组成部分是分层占比之差乘以参照系数，系数部分是该体裁的分层占比乘以系数之差。每个维度的系数在其分层上归一为和为零 \citep{yun2005simple}，使该维度的系数部分不取决于省去哪个分层；常数项和长度区间系数之差构成剩余部分。BAcc 差距的各部分是 TPR 与 TNR 相应部分的平均，各部分之和恰好等于差距。区间来自 RQ1 对来源的重抽样，每次重抽样都重新拟合模型。
+
+\subsection{控制实验的分析}
+\label{sec:rq2-ctrl-analysis}
+
+E1 和 E2 使用两个实验的最终构建，二者共享基础条目。若某个编辑后条目的核验器输入与某配置已经打过分的条目完全相同（例如未编辑条目，或不需要改写的段落），则沿用那次的分数而不重新运行；时延取该条目所在批次的每目标句时间。每个条目用其基础条目在 RQ1 中所在折的阈值判定，因此未编辑条目复现 RQ1 的判定。每个编辑条件与其参照在两边都有分数的基础条目上比较：各填充长度的参照是未编辑来源，4K 时各位置的参照是原文在开头，E2 各条件的参照是按原顺序排列的改写来源，改写本身的参照是未编辑来源。区间来自对基础条目来源的重抽样。核验器失败的条目（例如超过显存上限的输入）记为失败，并按条件计数。
+
+\section{RQ3 细节}
+\label{app:rq3}
+
+\paragraph{迁移度量。} 当体裁 $A$ 和 $B$ 在某个长度区间中都至少有 100 个目标句、每类至少 20 个时，该区间为共有区间。每个核验器在两个体裁上的值都在共有区间上平均，权重为 $B$ 的区间计数，使两个体裁在 $B$ 的长度分布下比较。选择损失在每次重抽样中重新选出在 $A$ 上最好的核验器，因此其区间包含这一选择的不确定性；它在主结果的十个核验器中计算，并单独在九个本地核验器中计算。排序一致性为 18 个本地配置按 BAcc 和按 AUROC 排序的 Kendall $\tau$，区间来自相同的重抽样。阈值损失中，$B$ 自身的阈值来自 $B$ 内部的 RQ1 折，$A$ 的阈值在 $A$ 的全部目标句上拟合；两者在重抽样中保持固定，因此区间反映的是目标句，而不是拟合。
+
+\paragraph{分组。} 把每个体裁对两个方向的选择损失取平均得到对称矩阵，用完全连接法聚类，并在容差处切分，使组内每一对的对称损失都低于容差。稳定性为每组与它在各次重抽样聚类中最佳匹配的平均 Jaccard 相似度；不低于 0.75 的组视为稳定 \citep{hennig2007cluster}。
+
+\paragraph{距离与 Mantel 检验。} 表层类别距离在同一类别时为 0，否则为 1。画像距离为两个体裁标准化维度画像（RQ2 各层的占比和均值）之间的欧氏距离。长度距离为两个体裁来源长度对数分布之间的 Wasserstein 距离。任务距离为两者问答目标句占比之差。每种距离在 28 个体裁对上与对称化的选择损失和 $1-\tau$ 求相关；$p$ 值是精确的，由体裁的全部 $8!$ 种重新标记计算。偏检验对两个矩阵在长度和任务距离上回归后的残差求相关。
+
+\paragraph{画像匹配。} 匹配使用共同集合中 I2 和 I3 判断没有失败的目标句，限于共有区间，并要求每个体裁至少有 200 个这样的目标句。用逻辑回归对目标句属于 $B$ 还是 $A$ 建模，自变量为所有维度的 RQ2 分层和长度区间的指示变量，$A$ 的每个目标句获得权重 $p/(1-p)$ 乘以两组样本量之比 \citep{dinardo1996labor}。把这一加权下的选择损失与只匹配 $B$ 长度分布的加权下的选择损失比较，在每种加权和每次重抽样下都重新选出在 $A$ 上最好的核验器。同时报告权重的有效样本量。
+
+\paragraph{留一体裁。} 对每个被留出的体裁，在其余七个体裁的体裁对上选择画像距离的切分点，使其按平衡准确率最好地区分可以迁移和不能迁移的体裁对。然后用这一切分点预测每个其他体裁能否迁移到被留出的体裁。准确率与总是预测较常见结果的做法比较。
+
+\section{RQ4 细节}
+\label{app:rq4}
+
+\paragraph{判定与时延。} 组合使用主结果中的九个本地核验器。每个目标句在某个核验器上的时延，为该核验器在该目标句所属体裁和长度区间中测得的每个目标句平均时延。组合输出判定而不是分数，因此用 BAcc、FNR、FPR 和时延评价，AUROC 对它们没有定义。
+
+\paragraph{Oracle。} Oracle 使用九个核验器的 RQ1 判定，只要其中至少一个正确，就把目标句记为正确。每个集合除 Oracle 的 BAcc 外，还报告没有核验器和所有核验器都判断正确的目标句占比。
+
+\paragraph{选择与路由。} 单元可以是一个体裁、一个迁移组、一个体裁与长度区间，或一个体裁、长度区间与词汇覆盖三分位。在每个单元中，每个核验器的阈值都在该单元的训练目标句上重新拟合；单元取训练 BAcc 最高的核验器，或在快速变体中，取与该 BAcc 相差不超过 RQ3 容差的最快核验器。训练目标句少于 100 个或某一类少于 20 个的单元，沿用上一级较粗单元的选择（先体裁与长度区间，再体裁）。路由特征为目标句相对整篇来源的抽取片段覆盖率 \citep{grusky-etal-2018-newsroom}，它既不需要标注，也不需要来源标注；其三分位在全部目标句上切分，测得的计算时间加到每个被路由目标句的时延上。全局选择是训练折上 BAcc 最高的核验器，使用其 RQ1 阈值；其快速变体是与该 BAcc 相差不超过容差的最快核验器。
+
+\paragraph{级联。} 任意两个本地核验器组成的有序对，只要第一个在整个基准上更快，就构成一个级联。当第一个核验器的分数远离其阈值时，由它判定；远近按分数与阈值在训练分数中的分位之差衡量。最接近阈值、占训练目标句固定比例的目标句交给第二个核验器，由它按自己的阈值判定；第一个核验器失败的目标句也交给第二个。被延后目标句的时延为两个核验器时延之和。核验器对和延后比例按最差体裁 BAcc 在训练折上选定。
+
+\paragraph{度量。} 当一个组合在某体裁上的 BAcc 不低于该体裁中不比它慢的最好单核验器时，它位于前沿上或之外；与前沿的差距的区间来自重抽样，每次都重建前沿。最差体裁在每次重抽样中分别取。被留出体裁的核验器及其阈值在其 RQ3 迁移组的其他体裁上选择；迁移组没有其他成员时，在其他全部体裁上选择。
+
+\paragraph{容差。} RQ3 和 RQ4 中 2 个 BAcc 点的容差是事先固定的。为检查结论是否依赖于它，在不重新拟合其他任何部分的情况下，用 1、3 和 5 个点的容差重复 RQ3 的迁移规则和 RQ4 中组合高效的体裁计数。
+
+% =====================================================================
+\section{稳健性检查}
+\label{app:robust-method}
+
+\paragraph{来源追溯。} 有三项检查不需要新的标注。（1）对每次追溯运行，统计已知单元和立场的植入对照项的通过情况。（2）在 ScreenEval 和每个体裁 100 个目标句的样本上（分析集，固定随机种子，包含人工检查的目标句）用更强模型重跑同一流程，比较两次运行的目标句状态（Cohen $\kappa$）、来源集合中的单元（以第二次运行为参照，计算主运行每个目标句的精确率和召回率，区间来自对目标句的重抽样），以及用同一代码从两次运行算出的维度（Spearman 相关和类别一致）。另由第三个更强的模型，在不知道单元来自哪次运行的情况下，每个目标句一次请求，判断只被一次运行列出的所有单元和至多五个两次都列出的单元（每个单元附带相邻单元），回答该单元是否陈述了目标句的任何信息；有争议的单元超过四十个时，按固定种子抽样判断。由它的回答估计每个目标句的相关单元数，进而估计各运行在任一运行列出的单元上的精确率和召回率。（3）追溯看不到人工标签，因此用它定位到的事实比例预测标签（AUROC），检查它是否携带了关于支持的信息。人工检查按固定随机种子在每个体裁抽取 10 个已追溯的目标句。标注者先在看不到追溯结果的情况下，标出所有带有目标句部分信息的来源单元，并判断目标句能否独立理解；再逐个判断追溯列出、但自己没有标出的单元。人工来源集合是标出的单元加上确认的单元，据此计算追溯的精确率和召回率、证据占比的相关以及 I2 的一致；另有第二位标注者在每个体裁标注 3 个目标句，用于计算标注者间一致性。
+
+\paragraph{上下文依赖。} 在 I2 的试点样本上，用同一模型和一个更强的模型重做 I2 标注，提示和解析不变；目标句一侧的标签用 Cohen $\kappa$ 比较，来源一侧的比例用 Spearman 相关比较，分别跨目标句和跨体裁均值计算。
+
+\paragraph{去掉 ExpertQA。} 去掉 ExpertQA 后重做 RQ1、RQ3 和 RQ4，每一步都重新拟合，包括每种方法的配置选择和阈值；时延格子保持不变，因为时延是按体裁和长度批次测量的。
+
+\paragraph{多重比较。} 对 RQ1 中"体裁对全部体裁"的检验，用与区间相同的配对重抽样得到双侧自助法 $p$ 值，并在每个指标内用 Benjamini--Hochberg 方法控制 5\% 的错误发现率 \citep{benjamini1995controlling}。
+
+\paragraph{时延与提示。} 从每个体裁与长度区间中最多抽取 50 个目标句组成分层样本，在同一台机器上、没有其他任务运行时，用主要结果中的九个本地核验器重新打分两次；与主运行一样，每个长度区间是一个计时批次。比较两次重复之间以及它们与主运行在各区间上的时延，比较各体裁中核验器按时延的排序（Kendall $\tau$），并用每组时延重建各体裁的前沿。重复运行的分数与主运行在同一目标句上的分数相比较。在同一样本上，Qwen3.5-9B 还用第二种提示运行：直接提问，以回答"是"与"否"的对数概率之差为分数，并将它在各体裁上的 AUROC 与主提示的 AUROC 比较。Claude 评判也在同一样本上用第二种提示（直接评判的措辞，同样要求给出概率）运行，并用主提示由一个更大的模型运行；在相同目标句上与主评判比较各体裁的 AUROC 和 BAcc，AUROC 差值的区间来自按来源簇的配对重抽样。
+
+\end{document}

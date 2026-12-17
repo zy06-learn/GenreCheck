@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source tracing check</title>
+<style>
+ body{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0;color:#222;background:#fafafa}
+ header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:10px 16px;z-index:5}
+ main{max-width:980px;margin:0 auto;padding:12px 16px 80px}
+ .target{font-size:17px;background:#fff8dc;border:1px solid #e6d690;padding:10px;border-radius:6px;margin:8px 0}
+ .q{color:#555;margin:4px 0}
+ .unit{display:flex;gap:8px;padding:4px 6px;border-radius:4px;cursor:pointer;border:1px solid transparent}
+ .unit:hover{background:#f0f4ff}
+ .unit.on{background:#d8f0d8;border-color:#7cbf7c}
+ .unit.ask{background:#ffe9c7;border-color:#e0a64a}
+ .uid{color:#888;font-size:12px;min-width:44px}
+ .doc{color:#aaa;font-size:11px;min-width:24px}
+ .box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px;margin:10px 0}
+ button{padding:6px 12px;margin-right:6px}
+ mark{background:#ffef7a}
+ .small{font-size:13px;color:#555}
+</style>
+</head>
+<body>
+<header>
+ <b>Source tracing check</b> &nbsp; Annotator: <input id="who" size="10" placeholder="your initials">
+ &nbsp; Item <span id="pos"></span> &nbsp;
+ <button onclick="go(-1)">&larr; Prev</button><button onclick="go(1)">Next &rarr;</button>
+ <button onclick="exportJson()">Export answers</button>
+ &nbsp; Search source: <input id="find" size="16" oninput="render()">
+ <span class="small" id="saved"></span>
+</header>
+<main>
+ <details class="box"><summary><b>Instructions (read once)</b></summary>
+ <p>Each item shows a target sentence (a summary sentence or an answer sentence) and its source split into numbered units (sentences). Do <b>not</b> judge whether the target is true.</p>
+ <ol>
+  <li><b>Step 1, context.</b> Answer: can the target sentence be understood on its own, without the text around it (no unresolved "he", "this", "the company", missing time or place that changes what it claims)?</li>
+  <li><b>Step 2, mark units.</b> Click every unit that carries any part of the target's information, whether it states it, paraphrases it, lets it be inferred, or contradicts it. If the same information appears several times, mark every place. Use the search box to find words. Do not mark units that only share topic words.</li>
+  <li><b>Step 3, check.</b> Press "Done marking". Some further units may turn orange: these were listed by the automatic annotation and you did not mark them. For each, say whether it carries part of the target's information.</li>
+ </ol>
+ <p>Your answers are saved in this browser as you go. When finished, press "Export answers" and send the downloaded file.</p>
+ </details>
+ <div id="item"></div>
+</main>
+<script>
+const ITEMS = __ITEMS__;
+const ONLY_DOUBLE = new URLSearchParams(location.search).get("second") === "1";
+const LIST = ITEMS.filter(x => !ONLY_DOUBLE || x.double);
+let i = 0;
+const MEM = {};
+const LS = (() => { try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return localStorage; }
+  catch (e) { window.NO_LS = true; 
+    return {getItem: k => (k in MEM ? MEM[k] : null), setItem: (k, v) => { MEM[k] = v; }}; } })();
+const who = document.getElementById("who");
+who.value = LS.getItem("who") || "";
+who.oninput = () => { LS.setItem("who", who.value); render(); };
+function store() { return JSON.parse(LS.getItem("ans_" + who.value) || "{}"); }
+function save(s) { LS.setItem("ans_" + who.value, JSON.stringify(s)); document.getElementById("saved").textContent = "saved " + new Date().toLocaleTimeString(); }
+function cur() { const s = store(); const it = LIST[i]; s[it.item] = s[it.item] || {marked: [], context: null, done: false, check: {}}; return [s, it, s[it.item]]; }
+function esc(t) { return t.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c])); }
+function hl(t) { const f = document.getElementById("find").value.trim(); let e = esc(t); if (f.length > 1) { const re = new RegExp("(" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi"); e = e.replace(re, "<mark>$1</mark>"); } return e; }
+function render() {
+  if (!who.value) { document.getElementById("item").innerHTML = "<p><b>Enter your initials above to start.</b></p>"; return; }
+  const [s, it, a] = cur();
+  const n = Object.values(store()).filter(x => x.done && x.context !== null).length;
+  document.getElementById("pos").textContent = (i + 1) + " / " + LIST.length + " (" + n + " finished)";
+  const ask = a.done ? it.tracing_units.filter(u => !a.marked.includes(u)) : [];
+  let h = `<div class="small">${it.item} &middot; ${it.genre}</div>`;
+  if (it.query) h += `<div class="q"><b>Question / topic:</b> ${esc(it.query)}</div>`;
+  h += `<div class="target"><b>Target:</b> ${esc(it.target)}</div>`;
+  h += `<div class="box"><b>Step 1.</b> Can the target be understood on its own? &nbsp;
+    <label><input type="radio" name="ctx" ${a.context === "yes" ? "checked" : ""} onclick="setCtx('yes')"> yes</label>
+    <label><input type="radio" name="ctx" ${a.context === "no" ? "checked" : ""} onclick="setCtx('no')"> no, it needs the surrounding text</label></div>`;
+  h += `<div class="box"><b>Step 2.</b> Click every unit carrying part of the target's information (${a.marked.length} marked).
+    ${a.done ? "" : `<button onclick="done()">Done marking</button>`}`;
+  if (a.done) {
+    h += ask.length ? `<div><b>Step 3.</b> For each orange unit: does it carry part of the target's information?</div>` : `<div><b>Step 3.</b> Nothing to check. Go to the next item.</div>`;
+    ask.forEach(u => { h += `<div class="small">${u}: <label><input type="radio" name="c_${u}" ${a.check[u] === "yes" ? "checked" : ""} onclick="setChk('${u}','yes')"> yes</label> <label><input type="radio" name="c_${u}" ${a.check[u] === "no" ? "checked" : ""} onclick="setChk('${u}','no')"> no</label></div>`; });
+  }
+  h += `</div><div class="box">`;
+  it.units.forEach(u => {
+    const cls = a.marked.includes(u.u) ? "on" : (ask.includes(u.u) ? "ask" : "");
+    h += `<div class="unit ${cls}" onclick="tog('${u.u}')"><span class="uid">${u.u}</span><span class="doc">d${u.doc ?? ""}</span><span>${hl(u.text)}</span></div>`;
+  });
+  h += `</div>`;
+  document.getElementById("item").innerHTML = h;
+}
+function tog(u) { const [s, it, a] = cur(); if (a.done) return; const k = a.marked.indexOf(u); if (k >= 0) a.marked.splice(k, 1); else a.marked.push(u); save(s); render(); }
+function setCtx(v) { const [s, it, a] = cur(); a.context = v; save(s); render(); }
+function setChk(u, v) { const [s, it, a] = cur(); a.check[u] = v; save(s); render(); }
+function done() { const [s, it, a] = cur(); a.done = true; save(s); render(); }
+function go(d) { i = Math.max(0, Math.min(LIST.length - 1, i + d)); document.getElementById("find").value = ""; render(); window.scrollTo(0, 0); }
+function exportJson() {
+  const blob = new Blob([JSON.stringify({annotator: who.value, answers: store()}, null, 1)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "tracing_check_" + who.value + ".json"; a.click();
+}
+if (window.NO_LS) document.getElementById("saved").textContent = "WARNING: this browser does not keep answers after closing; export before closing.";
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{times}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{float}
+\usepackage{flafter}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{booktabs,tabularx,multirow,amsmath}
+\setlength{\parskip}{3pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{3}
+\setcounter{totalnumber}{5}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\title{\bfseries Benchmark Construction}
+\author{Anonymous}
+\date{}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\section{Benchmark Construction}
+\label{sec:construction}
+
+The benchmark brings twelve existing faithfulness datasets into one sentence-level verification task, so that verifiers can be compared across source genres. We define the task (Section~\ref{sec:task}), describe the data and labels (Section~\ref{sec:data}), the genres (Section~\ref{sec:genres}) and our source information annotation (Section~\ref{sec:tracing}), list the verifiers (Section~\ref{sec:verifiers}) and define the metrics (Section~\ref{sec:eval}).
+
+% ---------------------------------------------------------------------
+\subsection{Task Definition}
+\label{sec:task}
+
+All datasets are converted into one form: a pair of a source document and a target sentence, with a binary label on the sentence. The target is one sentence of a model-written summary or answer. The source document is the text the target should be grounded in; when a dataset gives several documents, they are joined by a blank line into one. Labels given on spans, claims, sentences or whole outputs are all converted into sentence labels, \emph{supported} or \emph{unsupported} (Appendix~\ref{app:labels}). Every verifier receives the same pair and returns a score that is higher for more supported targets.
+
+% ---------------------------------------------------------------------
+\subsection{Data and Labels}
+\label{sec:data}
+
+The data come from twelve datasets with human faithfulness labels on model-generated summaries or grounded answers (Table~\ref{tab:datasets}); Appendix~\ref{app:licenses} gives their licenses. All results are reported on the analysis set in its natural distribution: 42{,}141 targets, 6{,}254 of them unsupported, after the 1{,}020 targets without checkable content (Section~\ref{sec:tracing}) are removed.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+\textbf{Dataset} & \textbf{Targets} & \textbf{Doc Len} & \textbf{Target Len} & \textbf{\% Unsupp.} \\
+\midrule
+RAGTruth, test \citep{niu-etal-2024-ragtruth} & 9{,}198 & 439 & 20.7 & 6.5\% \\
+UniSumEval \citep{lee-etal-2024-unisumeval} & 7{,}464 & 2{,}485 & 19.7 & 7.5\% \\
+ExpertQA \citep{malaviya-etal-2024-expertqa} & 7{,}450 & 143 & 25.9 & 26.4\% \\
+MSumBench \citep{min-etal-2025-towards} & 5{,}378 & 1{,}598 & 20.0 & 16.2\% \\
+TofuEval \citep{tang-etal-2024-tofueval} & 4{,}925 & 802 & 19.6 & 19.6\% \\
+DiverseSumm \citep{huang-etal-2024-embrace} & 2{,}667 & 6{,}718 & 24.0 & 3.3\% \\
+Circumstantial inference \citep{ramprasad2024analyzing} & 2{,}001 & 117 & 15.1 & 15.4\% \\
+DiaSumFact \citep{zhu-etal-2023-annotating} & 1{,}230 & 214 & 16.1 & 38.8\% \\
+StorySumm \citep{subbiah-etal-2024-storysumm} & 580 & 659 & 20.4 & 15.2\% \\
+LongSum faithfulness \citep{koh-etal-2022-far} & 524 & 5{,}231 & 27.4 & 43.7\% \\
+ScreenEval \citep{lattimer-etal-2023-fast} & 424 & 3{,}693 & 17.7 & 25.0\% \\
+Zero-shot factuality \citep{ramprasad-etal-2024-evaluating} & 300 & 1{,}655 & 24.0 & 0.7\% \\
+\midrule
+Total & 42{,}141 & 1{,}419 & 21.1 & 14.8\% \\
+\bottomrule
+\end{tabular}
+\caption{Statistics of the datasets in the analysis set: the number of targets, the average length of source documents and targets in words, and the proportion of unsupported targets.}
+\label{tab:datasets}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Genres}
+\label{sec:genres}
+
+Each dataset records the corpus its sources come from, such as CNN/DailyMail, PubMed or MeetingBank; we map these corpora to eight genres in three families \citep{biber1988variation}: written informational, spoken interactive and narrative. Table~\ref{tab:genres} gives the corpora of each genre and its statistics in the analysis set.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y r r r r@{}}
+\toprule
+\textbf{Family} & \textbf{Genre} & \textbf{Source corpora} & \textbf{Targets} & \textbf{Doc Len} & \textbf{Target Len} & \textbf{\% Unsupp.} \\
+\midrule
+\multirow{4}{*}{\shortstack[l]{Written\\informational}} & News & CNN/DailyMail, recent news, DiverseSumm news & 9{,}180 & 2{,}385 & 21.7 & 5.4\% \\
+ & Papers & PubMed, arXiv & 2{,}967 & 2{,}938 & 21.4 & 9.4\% \\
+ & Reports & GovReport & 2{,}444 & 4{,}641 & 23.3 & 16.0\% \\
+ & Web & MS MARCO passages, pages cited in ExpertQA & 11{,}956 & 181 & 23.8 & 19.3\% \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{Spoken\\interactive}} & Meetings & MeetingBank, QMSum & 4{,}441 & 722 & 20.6 & 22.6\% \\
+ & Interviews & MediaSum & 4{,}352 & 1{,}025 & 19.4 & 17.1\% \\
+ & Dialogue & DialogSum, SAMSum, MultiWOZ, FacEval & 4{,}714 & 159 & 14.6 & 16.0\% \\
+\midrule
+Narrative & Narrative & SQuALITY science fiction, StorySumm short stories, TV scripts & 2{,}087 & 3{,}480 & 19.3 & 13.7\% \\
+\midrule
+\multicolumn{3}{@{}l}{Total} & 42{,}141 & 1{,}419 & 21.1 & 14.8\% \\
+\bottomrule
+\end{tabularx}
+\caption{The eight genres: source corpora, and in the analysis set the number of targets, the average length of source documents and targets in words, and the proportion of unsupported targets. All grounded-QA targets are in web; every other genre is summarization only. Appendix~\ref{app:genres} breaks the genres down by dataset and by source length.}
+\label{tab:genres}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Source Information Annotation}
+\label{sec:tracing}
+
+For every target we mark which source units its information comes from \citep{suhara-alikaniotis-2024-source,zhu-etal-2025-trove}, which none of the datasets provides. The annotation shows where a target's information lies in the source, for the analyses of later sections, and identifies targets without checkable content. Programs split the source into units and match quotes back to them; an LLM, Claude Haiku 5.5, splits the target into facts and locates their units (Table~\ref{tab:pipeline}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l l Y Y@{}}
+\toprule
+\textbf{Step} & \textbf{By} & \textbf{Input} & \textbf{Output} \\
+\midrule
+1 Source units & program & source documents & sentence-level units with document, position, turn and speaker \\
+2 Atomic facts & LLM & target sentence; question or topic, if any & up to 12 atomic facts; words whose referent is unclear \\
+3 Find all & LLM & target, question or topic, facts, all source units & per fact: every unit carrying its information, with quote, relation and coverage; context units \\
+4 Omission check & LLM & the same input plus the units already listed & further units missed in step 3 \\
+5 Matching and merging & program & model replies & located units, source set $\mathrm{Src}(t)$, target status \\
+\bottomrule
+\end{tabularx}
+\caption{The source annotation pipeline. The model never sees the human label, the dataset name or the other sentences of the same output.}
+\label{tab:pipeline}
+\end{table}
+
+\paragraph{Steps.} (1) Sources are split into paragraphs, or turns with their speaker in transcripts, and then into sentences with the Punkt tokenizer \citep{kiss-strunk-2006-unsupervised}; each sentence is a unit. (2) The model splits the target into at most 12 atomic facts \citep{min-etal-2023-factscore}; a sentence without checkable content yields none. (3) For each fact it lists every unit carrying part of its information, including repeats across documents \citep{ernst-etal-2024-power}, with a verbatim quote, a relation label (quotation, compression, inference or conflict; \citealp{zhu-etal-2025-trove}) and a coverage label (full or part). (4) A second call adds units missed in step 3. (5) Quotes are matched to units by program, and unmatched quotes are discarded. The source set $\mathrm{Src}(t)$ is the union of located units over all facts.
+
+% ---------------------------------------------------------------------
+\subsection{Information Dimensions}
+\label{sec:dimensions}
+
+Checking a target takes two steps: finding its evidence in the source, and judging whether the evidence supports it \citep{thorne-etal-2018-fever}. Accordingly, five dimensions in two groups describe each target (Table~\ref{tab:dimensions}). \emph{Evidence distribution} describes how sparse and how scattered the evidence is in the source: evidence density (L1) and evidence span (L2). \emph{Content reasoning} describes the gaps between the target and its evidence that must be bridged: lexical coverage (I1), context dependence (I2) and numerical reasoning (I3). Evidence distribution concerns only where the evidence lies, so it can be changed without affecting the label; content reasoning is a relation between the target and its evidence, so it is measured only. How each dimension is measured and analyzed is given with RQ2 (Section~\ref{sec:rq2}).
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{4.6cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{What it measures} & \textbf{Basis} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Evidence distribution: how sparse and how scattered is the evidence in the source?}} \\
+L1 Evidence density & how small a part of the source the target's evidence takes up & \citep{lee-etal-2024-unisumeval,cuconasu2024the} \\
+L2 Evidence span & how far apart in the source the pieces of evidence lie & \citep{zhang-etal-2024-fine,lattimer-etal-2023-fast} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Content reasoning: what gap between the target and its evidence must be bridged?}} \\
+I1 Lexical coverage & how much of the target's wording is copied from its evidence; low coverage means paraphrase, abstraction or a shift from speech to narration & \citep{grusky-etal-2018-newsroom,godbole-jia-2025-verify} \\
+I2 Context dependence & whether the target or its evidence needs surrounding text to fix what it refers to & \citep{yin-etal-2026-contextcheck,choi-etal-2021-decontextualization} \\
+I3 Numerical reasoning & whether figures in the target must be computed, converted or aligned from its evidence & \citep{chungkham2025think,kamoi-etal-2023-wice} \\
+\bottomrule
+\end{tabularx}
+\caption{The information dimensions.}
+\label{tab:dimensions}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Verifiers}
+\label{sec:verifiers}
+
+Table~\ref{tab:verifiers} lists every configuration run on the natural distribution: 19 local configurations and one API reference. RQ1 uses one configuration per method, the one with the highest BAcc ($^\dagger$); the others serve later analyses.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Configuration} & \textbf{Backbone, parameters} & \textbf{Reads the source as} \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Fine-tuned checkers}} \\
+SummaC-ZS \citep{laban-etal-2022-summac} & ALBERT-xlarge, 59M & every source sentence \\
+SummaC-Conv$^\dagger$ & ALBERT-xlarge, 59M & first 100 source sentences \\
+InFusE$^\dagger$ \citep{zhang-etal-2024-fine} & ALBERT-xlarge, 59M & source sentences selected step by step \\
+AlignScore-base \citep{zha-etal-2023-alignscore} & RoBERTa-base, 164M & 350-word chunks \\
+AlignScore-large$^\dagger$ & RoBERTa-large, 408M & 350-word chunks \\
+MiniCheck-RoBERTa \citep{tang-etal-2024-minicheck} & RoBERTa-large, 355M & 400-token chunks \\
+MiniCheck-DeBERTa & DeBERTa-v3-large, 435M & 400-token chunks \\
+MiniCheck-Flan-T5 & Flan-T5-large, 783M & 500-token chunks \\
+Bespoke-MiniCheck-7B$^\dagger$ & 7B & 32K-token chunks \\
+FactCG$^\dagger$ \citep{lei-etal-2025-factcg} & DeBERTa-v3-large, 435M & 550-word chunks \\
+FactCC, official \citep{kryscinski-etal-2020-evaluating} & BERT-base, 109M & one 512-token window, truncated \\
+FactCC, chunked$^\dagger$ & BERT-base, 109M & 512-token chunks \\
+HHEM-1.0-Open \citep{vectara2024hhem} & DeBERTa-v3-base, 184M & one 512-token window, truncated \\
+HHEM-2.1-Open$^\dagger$ & Flan-T5-base, 110M & whole source \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Prompted LLM judges}} \\
+Qwen3.5-0.8B \citep{qwen2026qwen35} & 0.8B & whole source \\
+Qwen3.5-2B & 2B & whole source \\
+Qwen3.5-4B & 4B & whole source \\
+Qwen3.5-9B$^\dagger$ & 9B & whole source \\
+Claude Sonnet 5.5 (reference)$^\dagger$ & API & whole source \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Lexical baseline}} \\
+ROUGE-L precision$^\dagger$ \citep{lin-2004-rouge} & -- & whole source \\
+\bottomrule
+\end{tabular}
+\caption{The verifier configurations. $^\dagger$: used in RQ1. Chunked verifiers take the maximum score over chunks. Every score is higher for more supported targets; a target that fails gets no score and counts as a failure, and its input is never changed.}
+\label{tab:verifiers}
+\end{table}
+
+
+% ---------------------------------------------------------------------
+\subsection{Evaluation Setup}
+\label{sec:eval}
+
+The positive class is \emph{supported}. A verifier's score is turned into a decision by one threshold that maximizes BAcc on the whole analysis set, fitted by five-fold cross-validation and applied unchanged in every genre (binary verifiers use their own decisions), and compared with the human label. A \emph{false negative} (FN) is a supported target judged unsupported; a \emph{false positive} (FP) is an unsupported target judged supported. The metrics and what each evaluates:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{AUROC}, a main metric. \emph{Evaluates} how well the scores separate supported from unsupported targets, without any threshold.
+\item \textbf{BAcc} $= \tfrac{1}{2}(\text{TPR} + \text{TNR})$, a main metric. \emph{Evaluates} the decisions made with the shared threshold, weighting both classes equally, so it does not depend on the unsupported share and can be compared across genres. The two main metrics are read together: when both drop, the scores separate the classes worse; when BAcc drops alone, the shared threshold no longer fits the genre.
+\item \textbf{FNR} $= 1-\text{TPR}$ and \textbf{FPR} $= 1-\text{TNR}$, for the direction of errors. \emph{Evaluate} how often supported targets are wrongly rejected (too strict) and unsupported targets let through (too lenient). Since $\text{BAcc} = 1 - \tfrac{1}{2}(\text{FNR} + \text{FPR})$, they show from which side a change in BAcc comes.
+\item \textbf{Latency} $L$, mean milliseconds per target, measured under the same conditions for all local verifiers (model loading not timed; Claude's API latency not compared). \emph{Evaluates} compute cost.
+\item \textbf{Efficiency}, decided without a composite score by the quality--latency Pareto frontier \citep{treviso-etal-2023-efficient,dehghani2022efficiency}. In a given set of targets (all genres, or one genre) each local verifier is a point with its latency and its quality there. The frontier at a latency is the best quality reached by any verifier that is at most that slow. A verifier is \emph{efficient} when it lies on the frontier: no other verifier is at most as slow and more accurate. Its \emph{gap} to the frontier, the frontier at its own latency minus its quality, follows the score of \citet{liu-etal-2022-towards-efficient} with the frontier as the reference curve: it is zero on the frontier and otherwise gives the points of AUROC or BAcc lost against a verifier that is at most as slow. \emph{Evaluates} efficiency: whether a verifier gives the best quality available for its cost, in the units of the quality metric. The frontier is built within each set of targets, so a slowdown shared by all verifiers does not move a verifier on or off it.
+\end{itemize}
+
+\paragraph{Main results.} Each verifier, with one configuration per method (marked in Table~\ref{tab:verifiers}), is evaluated with these metrics on the analysis set in its natural distribution. These are the main results of the benchmark and the reference for the research questions below.
+
+
+% =====================================================================
+\section{RQ1: Does Verifier Efficiency Transfer across Genres?}
+\label{sec:rq1}
+
+RQ1 asks whether the quality and efficiency a verifier shows on the whole benchmark also hold on each genre, as a user who takes the benchmark's results to one genre would find them. Each genre, on all its targets in the natural distribution, is therefore compared with all genres together. Source length and task are not controlled here; RQ2 (Section~\ref{sec:rq2}) tests how much of each gap they explain. Efficiency transfers to a genre when three things hold there:
+\begin{itemize}
+  \item \emph{Quality}: the verifier's AUROC and BAcc do not drop.
+  \item \emph{Efficiency}: the verifier keeps its place relative to the quality--latency frontier (Section~\ref{sec:eval}): a verifier on the frontier of all genres stays on the genre's frontier, and the gap of any other verifier does not grow.
+  \item \emph{Ranking}: the order of the verifiers does not reverse.
+\end{itemize}
+
+\paragraph{Analyses.} Five analyses answer RQ1. \emph{Genre gaps}: for every verifier, its AUROC and BAcc in the genre minus those on all genres. Across verifiers, following \citet{miller2021accuracy}, the genre values are plotted against the all-genre values: the mean shift tells whether all verifiers lose in the genre, and the slope of a line fit through the verifiers whether the stronger verifiers keep their lead there (below 1 the lead shrinks, above 1 it grows). \emph{Error direction}: where BAcc changes, FNR and FPR show whether the shared threshold judges the genre too strictly or too leniently. \emph{Latency}: each verifier's latency per target in the genre against that on all genres. \emph{Rankings}: the verifiers are ranked by AUROC and by BAcc on all genres and in each genre, and we test whether the order holds, in particular whether the first verifier stays first. \emph{Efficiency}: in each genre, the quality--latency frontier of the local verifiers and each verifier's gap to it, compared with those on all genres.
+
+\paragraph{Experiments.} All verifier configurations are run once on the analysis set in its natural distribution; each receives one decision threshold, set on the whole analysis set and used unchanged in every genre. The analyses use these scores in the evaluations of Table~\ref{tab:rq1-exp}; no verifier is run again. Details are in Appendix~\ref{app:rq1}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{3.4cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{What is done} & \textbf{Used for} \\
+\midrule
+Natural-distribution run & every verifier on the whole analysis set & main results; scores for all analyses \\
+Genres against all genres & each verifier's metrics and latency on all targets of each genre, against those on all genres & genre gaps; error direction; latency \\
+Rankings per genre & the verifiers ranked on all genres and in each genre & rankings \\
+Frontier per genre & the quality--latency frontier of the local verifiers on all genres and in each genre & efficiency \\
+\bottomrule
+\end{tabularx}
+\caption{The experiments of RQ1.}
+\label{tab:rq1-exp}
+\end{table}
+
+\paragraph{Answering RQ1.} A gap counts when its 95\% interval, from resampling sources, excludes zero. A verifier's efficiency does not transfer to a genre when its AUROC or BAcc drops significantly there, when it falls significantly below a verifier that it beats on all genres, or when it leaves the frontier or its gap to the frontier grows significantly. A genre's mean shift and slope tell whether a failure is shared by all verifiers or changes what a stronger verifier buys. Since length and task are not controlled, RQ1 states where efficiency fails to transfer, not why; RQ2 tests the causes.
+
+% =====================================================================
+\section{RQ2: Why Does Verifier Efficiency Fail to Transfer?}
+\label{sec:rq2}
+
+RQ2 asks why efficiency fails to transfer to the genres that RQ1 identifies. We view a genre as a mix of the information dimensions of Section~\ref{sec:dimensions}; a dimension explains a genre's failure when the genre differs from the other genres in it and quality depends on it at equal source length. A dimension is kept when (1) prior work shows that it makes verification harder (Table~\ref{tab:dimensions}); (2) it can differ between genres because of how they are written; (3) it is defined for every target, from the source annotation or by a published procedure; and (4) it describes the difficulty of the evidence rather than the error, since a property that exists only for unsupported targets would restate the label. The number of facts a target combines (multi-hop) barely differs between genres and is not kept; neither is support type (quotation, compression or inference), which is a judgment of the annotation model rather than an observable property and overlaps with lexical coverage (I1); attribution to the wrong speaker or source is a kind of error and is left to the error analysis. Source length and task are not dimensions. RQ2 first tests how much of each RQ1 gap they explain, by comparing genres at equal source length and the two tasks at equal length; the dimensions must explain what remains, and length and task are held fixed in every later analysis. The dimensions are studied at two levels:
+\begin{itemize}
+  \item \emph{Measured and controlled} (evidence distribution: L1, L2): adding unrelated text or moving passages changes where the information lies, but not what the target claims or what the source says, so each can be changed alone while the human label stays valid.
+  \item \emph{Measured only} (content reasoning: I1--I3): these describe how the target relates to its evidence. Changing them means rewriting the target or its evidence, which changes what is claimed, would require new labels, and adds the rewriting model's style as a second difference.
+\end{itemize}
+
+\paragraph{Analyses.} Five analyses answer RQ2. \emph{Length and task}: each genre is compared with the mix of the other genres in the same source length bins, and summarization with grounded question answering at equal length, in quality, latency and rankings; the part of an RQ1 gap that disappears is due to length or task. \emph{Genre profiles}: the distribution of each dimension in each genre, compared at equal source length. \emph{Dimension effects}: within each source length bin, targets are split into strata of a dimension, and each verifier's quality and latency are compared across strata; quality is read through TPR and TNR separately, since some dimensions are related to the label. \emph{Decomposition of the genre gaps}: each gap of RQ1 that remains at equal length is split, with all dimensions entered together so that a part shared by correlated dimensions is not counted twice, into a part due to how often hard cases occur in the genre and a part due to how much the same difficulty lowers quality there, and each part is then divided among the dimensions \citep{oaxaca1973male,blinder1973wage}; the remainder is not explained by the dimensions. \emph{Controlled experiments}: dimensions co-vary in natural data, so L1 and L2 are each changed alone, with the same edit in every genre, and quality and latency are compared between each edited item and its unedited version.
+
+\paragraph{Experiments.} The natural-data analyses reuse the verifier scores of RQ1 on the common set of targets for which all dimensions are defined; the two controlled experiments run the verifiers on new, edited items (Table~\ref{tab:rq2-exp}). Details are in Appendix~\ref{app:rq2}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{3.4cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{What is done} & \textbf{Used for} \\
+\midrule
+Genres at equal length & each genre against the other genres in the same source length bins & share of an RQ1 gap due to length \\
+Tasks at equal length & summarization against grounded question answering in the shortest length bin & share of an RQ1 gap due to task \\
+Dimension measurement & each dimension computed for every target of the common set & profiles; effects; decomposition \\
+Natural-distribution run & the verifier scores of RQ1, restricted to the common set & effects; decomposition \\
+E1: padding (L1) & sources padded with unrelated text of the same genre to fixed total lengths & effect of a lower evidence density at fixed content \\
+E2: moving (L2) & passages with the needed information made to stand alone, then gathered or spread apart & effect of a larger evidence span at fixed content \\
+\bottomrule
+\end{tabularx}
+\caption{The experiments of RQ2.}
+\label{tab:rq2-exp}
+\end{table}
+
+\paragraph{Answering RQ2.} A gap of RQ1 is due to length or task when it is no longer significant at equal length or within one task. A genre's failure that remains is explained by a dimension when, at equal source length, the genre differs from the others in it, quality changes with it, and the decomposition assigns a significant part of the gap to it; a difference counts when its 95\% interval, from resampling sources or base items, excludes zero. The strength of the claim follows the level of the dimension. For L1 and L2, the dimension \emph{causes} part of the gap when its controlled experiment changes quality in the same direction; when the two disagree, the natural-data effect is reported as confounded. For I1--I3, the dimension only \emph{accounts for} part of the gap, since an unmeasured property that varies with it could produce the same pattern. A dimension that changes quality, but in which the genre does not differ, matters for verification without explaining that genre's gap. A failure that no dimension explains is reported as unexplained.
+
+% =====================================================================
+\section{RQ3: Between Which Genres Does Verifier Efficiency Transfer?}
+\label{sec:rq3}
+
+RQ3 asks between which pairs of genres efficiency transfers, and what decides it: the surface family of the genres (Table~\ref{tab:genres}), their information profiles (Section~\ref{sec:dimensions}), or differences in source length and task. The practical question behind it is whether results on a labeled genre can be used for a new genre without labels. Unlike RQ1, which compares each genre with the whole benchmark, transfer is measured from genre $A$ to genre $B$ by what is decided on $A$ and then used on $B$:
+\begin{itemize}
+  \item \emph{Selection loss}, the main measure: the BAcc (or AUROC) on $B$ of the best verifier on $B$, minus that of the verifier that is best on $A$.
+  \item \emph{Ranking agreement}: the Kendall $\tau$ \citep{kendall1938new} between the rankings of verifiers on $A$ and on $B$.
+  \item \emph{Threshold loss}: the BAcc on $B$ with $B$'s own threshold, minus the BAcc on $B$ with the threshold set on $A$.
+\end{itemize}
+All three are directed: $A \rightarrow B$ and $B \rightarrow A$ can differ.
+
+\paragraph{Analyses.} Three analyses answer RQ3. \emph{Transfer matrix}: the three measures for every ordered pair of genres, computed within the source length bins the two genres share. The matrix shows which directions transfer, whether transfer is symmetric, and which genres are good sources and which are hard targets. Pairs without a shared length bin, such as dialogue and reports, cannot be compared at equal length and are marked as such. \emph{Transfer groups}: genres are clustered on the symmetrized matrix, and a group is kept only when it is stable under resampling; genres in one group can stand in for each other. \emph{What decides transfer}: the matrix is compared with four distances between genres: same or different surface family, the distance between information profiles, the distance between source length distributions, and same or different task. Pairs of genres share genres and are not independent, so the comparison uses the Mantel test \citep{mantel1967detection}, and the partial Mantel test \citep{smouse1986multiple} tests the profile distance after the length and task distances are controlled. Two further tests go beyond correlation. In \emph{profile matching}, the targets of $A$ are reweighted so that their dimension distribution matches that of $B$ \citep{dinardo1996labor}, and $A \rightarrow B$ is computed again; if the selection loss shrinks, the profile difference causes the failed transfer. In \emph{leave-one-genre-out prediction}, one genre is held out, and its profile alone is used to predict the genres it transfers with; with eight genres this serves as an illustration rather than a test.
+
+\paragraph{Experiments.} RQ3 runs no verifier again. It uses the natural-distribution scores of RQ1 and the dimension measures of RQ2 (Table~\ref{tab:rq3-exp}). The verifier selected on $A$ is chosen among the verifiers of the main results; rankings use the 18 local configurations other than Qwen3.5-0.8B, which often generates without stopping and gives no usable score, because a rank correlation over ten verifiers is unstable. Details are in Appendix~\ref{app:rq3}. Thresholds for the threshold loss are set on each genre separately. Pairs in which only one genre is a question-answering genre (web) differ in task as well, and are marked.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{3.4cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{What is done} & \textbf{Used for} \\
+\midrule
+Pairwise transfer & selection loss, ranking agreement and threshold loss for every ordered pair, in shared length bins & transfer matrix; groups \\
+Pairwise transfer without length control & the same on all targets of both genres & pairs without a shared length bin \\
+Distances between genres & surface family, profile, source length and task distance for every pair & what decides transfer \\
+Profile matching & targets of $A$ reweighted to the dimension distribution of $B$; $A \rightarrow B$ recomputed & whether the profile causes the loss \\
+Leave-one-genre-out & transfer partners of a held-out genre predicted from its profile & use for a new genre \\
+\bottomrule
+\end{tabularx}
+\caption{The experiments of RQ3.}
+\label{tab:rq3-exp}
+\end{table}
+
+\paragraph{Answering RQ3.} Efficiency transfers from $A$ to $B$ when the upper end of the 95\% interval of the selection loss, from resampling sources, is below a tolerance fixed in advance (2 BAcc points), and the ranking agreement is significantly positive. A transfer group is a stable cluster whose genres transfer to each other in both directions. A distance decides transfer when it is significantly related to the transfer matrix after the length and task distances are controlled; the information profile decides transfer when, in addition, profile matching significantly reduces the selection loss.
+
+% =====================================================================
+\section{RQ4: Can Existing Verifiers Be Combined to Be Efficient on Every Genre?}
+\label{sec:rq4}
+
+RQ4 asks whether existing verifiers, combined without training a new one, are efficient on every genre; that is, whether the gaps of RQ1 come from relying on one verifier, or are shared by all verifiers. Three kinds of combination are built from the local verifiers of the main results:
+\begin{itemize}
+  \item \emph{Selection}: one verifier per genre, or per transfer group of RQ3; the genre of a document is known at test time.
+  \item \emph{Routing}: each target is sent to one verifier according to features that need no label, such as genre, source length and the dimensions that can be computed before verification; the cost of computing the features is added to latency.
+  \item \emph{Cascades} \citep{varshney-baral-2022-model}: a fast verifier decides the targets it is confident about and passes the rest to a stronger one, as proposed for claim verification by \citet{rosario2026jevasajudge}.
+\end{itemize}
+Each combination is compared with the \emph{global choice}, the single verifier that is best on the whole benchmark, which is what a user does without genre information, and with the best verifier of each genre chosen with that genre's labels.
+
+\paragraph{Analyses.} Three analyses answer RQ4. \emph{Complementarity}: whether the verifiers fail on different targets. For every genre and dimension stratum, the quality of the best single verifier is compared with that of an oracle that sends each target to a verifier that judges it correctly. The oracle is an upper bound, not a method; a small gap means that the verifiers share their failures, so no combination can help. \emph{Realizable combinations}: quality and latency of each combination on every genre, placed against the quality--latency frontier of the single verifiers in that genre. Because the goal is efficiency on every genre, the main measure is the worst genre, not the average. \emph{Remaining failures}: the genres and dimension strata on which every combination, and even the oracle, stay low. Choosing among existing verifiers does not solve these failures; they call for new verifiers.
+
+\paragraph{Experiments.} RQ4 runs no verifier again; combinations are evaluated from the natural-distribution scores and measured latencies of RQ1 (Table~\ref{tab:rq4-exp}). Every choice a combination makes (the verifier per genre, the router, the confidence thresholds of a cascade) is fit on part of the sources and evaluated on the others, with five-fold cross-validation split by source, so that no combination uses the labels it is evaluated on. A cascade's latency is the sum of the latencies of the verifiers each target passes through. The API reference is shown for comparison but is not part of any combination, since its latency is not measured on the same hardware. Details are in Appendix~\ref{app:rq4}.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} Y L{3.4cm}@{}}
+\toprule
+\textbf{Experiment} & \textbf{What is done} & \textbf{Used for} \\
+\midrule
+Oracle by target & each target sent to a verifier that judges it correctly & complementarity (upper bound) \\
+Selection & one verifier per genre or per transfer group, chosen on the training folds & realizable combinations \\
+Routing & targets routed by label-free features; router fit on the training folds & realizable combinations \\
+Cascades & a fast verifier first, uncertain targets passed to a stronger one; thresholds fit on the training folds & realizable combinations \\
+New genre & a held-out genre gets the verifier chosen for its transfer group, without its labels & use without labels \\
+\bottomrule
+\end{tabularx}
+\caption{The experiments of RQ4.}
+\label{tab:rq4-exp}
+\end{table}
+
+\paragraph{Answering RQ4.} A combination improves on the global choice when its worst-genre BAcc is significantly higher, it lies on or beyond the frontier of the single verifiers in at least as many genres, and no genre becomes significantly worse. It is efficient on every genre when, on every genre, its BAcc is within the tolerance of RQ3 (2 BAcc points, upper end of the 95\% interval) of the best verifier of that genre, at no higher latency. A genre on which even the oracle stays below this level fails for all existing verifiers; this failure is shared, not a matter of choosing the wrong verifier.
+
+\bibliographystyle{acl_natbib}
+\bibliography{references}
+
+\appendix
+\section{Genre Details}
+\label{app:genres}
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabularx}{\linewidth}{@{}Y r r r r r r r r r@{}}
+\toprule
+\textbf{Dataset} & \textbf{News} & \textbf{Papers} & \textbf{Reports} & \textbf{Web} & \textbf{Meetings} & \textbf{Interviews} & \textbf{Dialogue} & \textbf{Narrative} & \textbf{Total} \\
+\midrule
+RAGTruth (test) & 4{,}782 & & & 5{,}326 & & & & & 10{,}108 \\
+ExpertQA & & & & 7{,}501 & & & & & 7{,}501 \\
+UniSumEval & 1{,}004 & 1{,}320 & 1{,}054 & & 755 & 950 & 1{,}316 & 1{,}093 & 7{,}492 \\
+MSumBench & 819 & 1{,}067 & 1{,}158 & & 729 & 870 & 737 & & 5{,}380 \\
+TofuEval & & & & & 2{,}393 & 2{,}535 & & & 4{,}928 \\
+DiverseSumm & 2{,}685 & & & & & & & & 2{,}685 \\
+Circumstantial inference & & & & & & & 2{,}003 & & 2{,}003 \\
+DiaSumFact & & & & & 569 & & 661 & & 1{,}230 \\
+StorySumm & & & & & & & & 580 & 580 \\
+LongSum faithfulness & & 289 & 241 & & & & & & 530 \\
+ScreenEval & & & & & & & & 424 & 424 \\
+Zero-shot factuality & & 300 & & & & & & & 300 \\
+\midrule
+Total & 9{,}290 & 2{,}976 & 2{,}453 & 12{,}827 & 4{,}446 & 4{,}355 & 4{,}717 & 2{,}097 & 43{,}161 \\
+\bottomrule
+\end{tabularx}
+\caption{Targets by dataset and genre.}
+\label{tab:genre-dataset}
+\end{table}
+
+\begin{table}[!tbp]
+\centering
+\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{Genre} & \textbf{$\le$512} & \textbf{0.5--1K} & \textbf{1--2K} & \textbf{2--4K} & \textbf{4--8K} & \textbf{$>$8K} \\
+\midrule
+News & 2{,}270 & 2{,}608 & 1{,}727 & 98 & 1{,}391 & 1{,}196 \\
+Papers & -- & 6 & 475 & 1{,}404 & 1{,}081 & 10 \\
+Reports & -- & -- & 92 & 714 & 1{,}231 & 416 \\
+Web & 12{,}624 & 201 & 1 & -- & -- & 1 \\
+Meetings & 893 & 2{,}128 & 1{,}301 & 124 & -- & -- \\
+Interviews & 105 & 1{,}517 & 2{,}138 & 565 & 30 & -- \\
+Dialogue & 4{,}717 & -- & -- & -- & -- & -- \\
+Narrative & 92 & 473 & 15 & 38 & 1{,}479 & -- \\
+\bottomrule
+\end{tabular}
+\caption{Targets by genre and source length (tokens).}
+\label{tab:genre-length}
+\end{table}
+
+
+\section{Label Unification}
+\label{app:labels}
+
+Table~\ref{tab:labels} gives, for every dataset, the original label and how it is converted into the sentence label. Partially supported labels count as unsupported.
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{4.6cm} L{2.6cm} Y@{}}
+\toprule
+\textbf{Dataset} & \textbf{Task} & \textbf{Sentence label} \\
+\midrule
+RAGTruth, test \citep{niu-etal-2024-ragtruth} & summarization; QA & sentence overlaps an annotated hallucination span $\rightarrow$ unsupported \\
+ExpertQA \citep{malaviya-etal-2024-expertqa} & QA & Complete $\rightarrow$ supported; Partial, Incomplete $\rightarrow$ unsupported; Missing, N/A and claims without cited passage text dropped \\
+UniSumEval \citep{lee-etal-2024-unisumeval} & summarization & sentence-level fact label \\
+MSumBench \citep{min-etal-2025-towards} & summarization & sentence-level fact label \\
+TofuEval \citep{tang-etal-2024-tofueval} & topic-focused summ. & sentence yes / no \\
+DiverseSumm \citep{huang-etal-2024-embrace,wan-etal-2025-positional} & multi-document summ. & sentence-level faithfulness \\
+Circumstantial inference \citep{ramprasad2024analyzing} & summarization & sentence-level error label \\
+DiaSumFact \citep{zhu-etal-2023-annotating} & summ.; topic-focused & any error class other than ``No Error'' $\rightarrow$ unsupported \\
+StorySumm \citep{subbiah-etal-2024-storysumm} & summarization & sentence-level error flag \\
+LongSum faithfulness \citep{koh-etal-2022-far} & summarization & unanimously clean summary $\rightarrow$ supported; flagged by $\ge$2 of 3 annotators $\rightarrow$ unsupported \\
+ScreenEval \citep{lattimer-etal-2023-fast} & summarization & majority of 3 annotators; model-generated sentences only \\
+Zero-shot factuality \citep{ramprasad-etal-2024-evaluating,oh-etal-2025-learning} & summarization & sentence-level error label \\
+\bottomrule
+\end{tabularx}
+\caption{Label unification: the task of each dataset and how its labels become sentence labels.}
+\label{tab:labels}
+\end{table}
+
+\section{Licenses}
+\label{app:licenses}
+
+Table~\ref{tab:licenses} gives the license of each dataset release and the source corpora it draws on. DiverseSumm is used in the release of \citet{wan-etal-2025-positional}, and the zero-shot factuality labels in the collection of \citet{oh-etal-2025-learning}. All datasets and verifiers are used for research evaluation only, which is consistent with their intended use. Five releases state no license; several source corpora allow only research or non-commercial use (MediaSum, MeetingBank, DialogSum, SAMSum, MS MARCO), SAMSum forbids derivatives, and MeetingBank and DialogSum require share-alike. Copyright in news articles, papers, TV transcripts and web pages remains with their owners. We therefore do not redistribute source documents or original labels: the planned release contains only the added annotations, keyed to the original identifiers, with scripts that rebuild the targets from the official releases, and content of a release without a license is shared only with its authors' permission. The verifiers are used for inference only and under their licenses; Bespoke-MiniCheck-7B is licensed for non-commercial use (CC BY-NC 4.0).
+
+\begin{table}[!tbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} L{2.4cm} Y@{}}
+\toprule
+\textbf{Dataset} & \textbf{License} & \textbf{Source corpora (license)} \\
+\midrule
+RAGTruth & MIT & CNN/DailyMail, recent news, MS MARCO (non-commercial research) \\
+UniSumEval & none stated & CNN/DailyMail, PubMed, GovReport (CC BY 4.0), MediaSum (research only), MeetingBank (CC BY-NC-SA 4.0), DialogSum (CC BY-NC-SA 4.0), MultiWOZ (MIT), SQuALITY (Project Gutenberg; summaries CC BY 4.0) \\
+ExpertQA & MIT & web pages cited in the answers \\
+MSumBench & none stated & CNN/DailyMail, PubMed, GovReport, MultiWOZ, MeetingBank, MediaSum \\
+TofuEval & MIT-0 & MediaSum, MeetingBank; documents not included in the release \\
+DiverseSumm & Apache-2.0 & news articles \\
+Circumstantial inference & none stated & SAMSum (CC BY-NC-ND 4.0), DialogSum, FacEval (MIT) \\
+DiaSumFact & MIT & SAMSum, QMSum (MIT) \\
+StorySumm & MIT & short stories \\
+LongSum faithfulness & none stated & arXiv, GovReport \\
+ScreenEval & MIT & SummScreen TV transcripts \\
+Zero-shot factuality & none stated; collection MIT & PubMed \\
+\bottomrule
+\end{tabularx}
+\caption{Licenses of the dataset releases and their source corpora, as stated by the official releases.}
+\label{tab:licenses}
+\end{table}
+
+
+\section{RQ1 Details}
+\label{app:rq1}
+
+All analyses use 1{,}000 resamples of source clusters, paired across verifiers, genres and statistics. Decision thresholds are fit by five-fold cross-validation split by source cluster. A genre's shift is the mean of its genre-minus-all-genre differences over the verifiers, and its slope is the least-squares slope of the genre values on the all-genre values across the verifiers; both take their intervals from the same resamples. A reversal of two verifiers counts when their order on all genres holds in the genre in at most 2.5\% of resamples; Kendall's $\tau$ between the two rankings is reported with its interval. All ten verifiers of the main results give continuous scores and are ranked by both AUROC and BAcc. The frontier uses the nine local verifiers of the main results. Latency is the measured mean per target in the set of targets and is held fixed; quality is resampled and the frontier rebuilt in every resample, so a gap and its change between a genre and all genres both have intervals. The fastest verifier lies on the frontier by construction. Claude Sonnet 5.5 enters the quality analyses and rankings but not the frontier, since its latency is not measured on the same hardware.
+
+\paragraph{Source datasets.} Each genre combines source datasets with their own annotation protocols, so a genre difference may reflect how a dataset was labeled rather than its genre \citep{gururangan-etal-2018-annotation}. The RQ1 decisions and latencies are therefore also reported for every genre and source dataset, with AUROC and BAcc left out where a class has fewer than 20 targets. Two datasets annotate several genres under one protocol. Within each, every verifier's value in a genre is compared with its value on the whole dataset, with paired intervals from the same resamples, and these within-dataset differences are correlated, across verifier--genre pairs, with the differences between the genre and all genres on the full benchmark (Pearson $r$ with resampled intervals); among the within-dataset differences whose intervals exclude zero, the share with the same sign as on the full benchmark is counted. A dataset's latency is the mean of the per-target latencies of its targets, each taken from the target's genre and length bin.
+
+\paragraph{Shared failures.} A target is a shared failure when all nine local verifiers decide it wrongly under the RQ1 decisions. Shared failures are counted by genre, source dataset and label, together with the share that Claude Sonnet 5.5 decides correctly; the examples shown are drawn from targets that all ten verifiers decide wrongly.
+
+\section{RQ2 Details}
+\label{app:rq2}
+
+\subsection{Length and Task}
+\label{sec:rq2-length}
+
+A genre enters a source length bin when the bin holds at least 100 of its targets and 20 of each class, and another genre is also present in the bin. A genre's value averages its bins with equal weight, and its reference is the mean of the other genres in the same bins with equal weight. Summarization and grounded question answering are compared in the shortest bin (sources up to 512 tokens), the only one that holds enough targets of both. Gaps, rankings and reversals at equal length use the same resamples and rules as in Appendix~\ref{app:rq1}.
+
+\subsection{Measuring the Dimensions}
+\label{sec:rq2-measure}
+
+All dimensions except I2 are computed by program from the source annotation (Section~\ref{sec:tracing}); I2 needs a judgment of meaning and is made by an LLM with published prompts. Tokens are counted as for the length bins (Table~\ref{tab:genre-length}).
+
+\paragraph{Common set.} The dimensions are defined only for targets with at least one located unit. All dimension analyses use one set of targets, those of the analysis set for which every dimension is defined: 39{,}288 targets (5{,}333 unsupported). The other 2{,}853 targets are unsupported more often (921), because invented content often has no source. They are reported as a separate group, and the RQ1 metrics are recomputed on the common set so that the dimension analyses can be compared with them. A dimension added later is computed on the same set.
+
+\paragraph{L1, evidence density.} \emph{How small a part of the source holds the needed information?} $\mathrm{L1}(t)$ is the number of tokens in $\mathrm{Src}(t)$ divided by the number of tokens in all source units. Repeats are included, because information stated in several places is easier to find. L1 falls as the source grows, so it is compared within length bins.
+
+\paragraph{L2, evidence span.} \emph{How far apart in the source are the needed pieces?} Each fact is first given one \emph{place}: a unit with full coverage when one exists, otherwise all of its units with partial coverage; among the possible choices, the one with the fewest places, then the fewest tokens, is used, and adjacent units of one document form one place. Units are taken in reading order, with documents in the order given to the verifiers. $\mathrm{L2}(t)$ is the number of tokens strictly between the end of the first place and the start of the last place, divided by the number of source tokens; it is 0 when all facts share one place. The places serve only to find the span and are not reported as a dimension. Because many targets have a single place, L2 is analyzed in three strata: zero, and below or above the median of the targets with more than one place.
+
+\paragraph{I1, lexical coverage.} \emph{How closely does the target keep the words of the source?} I1 is the extractive fragment coverage of \citet{grusky-etal-2018-newsroom}: target and comparison text are taken as lowercased word sequences, the longest shared fragments are found greedily from left to right, and I1 is the share of target words that fall inside a fragment. The main comparison text is the source set, so that I1 measures how far the target departs from the words of its own evidence. Coverage against the whole source, as in \citet{grusky-etal-2018-newsroom}, is reported as a secondary measure, because it rises with source length through chance matches. Unsupported targets often contain words that appear nowhere in the source, so I1 is related to the label; it is therefore analyzed for each class separately, through TPR and TNR. Units missed by the annotation lower the source-set version.
+
+\paragraph{I2, context dependence.} \emph{Can the target and its evidence be understood on their own?} I2 has two sides, both judged by Claude Sonnet 5.5. On the target side, the target is judged with the prompt of \citet{yin-etal-2026-contextcheck} for whether it can be understood without the text around it. When the target answers a question or covers a topic, the question or topic is given with it and counts as context. On the source side, each unit of $\mathrm{Src}(t)$ is judged with the disambiguation prompt of Claimify \citep{metropolitansky-larson-2025-towards}, with the five preceding units of its document as context: a unit needs context when the prompt changes it with information from the context, or finds that it cannot be made to stand alone. I2 is reported as the target side (needs context or not) and as the share of source-set units that need context. A pilot is run first, and a sample of the judgments is checked by hand.
+
+\paragraph{I3, numerical reasoning.} \emph{Must figures be computed, converted or aligned?} I3 is computed by program in three groups. A target without numbers (digits, number words, dates or percentages) needs no numerical step. A target whose numbers all appear in $\mathrm{Src}(t)$, after their format is normalized, only copies them. Otherwise at least one figure must be derived from the source, by computing, converting or aligning it \citep{chungkham2025think}. Wrong figures are a common error, so the last group is related to the label; I3 is therefore analyzed for each class separately, through TPR and TNR.
+
+\subsection{Controlled Experiments}
+\label{sec:rq2-controlled}
+
+Both experiments start from the same base items: E2 keeps the targets whose information lies in at least two places and whose moved passages can be made to stand alone, and E1 takes, per genre, as many base items as E2 keeps, the shared ones first. Each edit only adds text or moves it, so the human label stays valid. Every edited item is checked by Claude Sonnet 5.5 for what the edit could break, following a published check, and only failed items are fixed; the checker never sees the label.
+
+\paragraph{E1: evidence density.} Following long-context evaluations that pad inputs to fixed lengths \citep{liu-etal-2024-lost,modarressi2025nolima}, each source is padded to 1K, 2K, 4K and 8K tokens with real text from other documents of the same genre, so that the genre does not change. The filler comes from other sources and shares no named entity or number with the target or its sources; it is added as whole documents or contiguous paragraphs after the original source, and each longer filler extends the shorter one. At 4K, the original is also placed at the start, middle or end. Filler that still supports, contradicts or concerns the target is found with the chunked scan of \citet{modarressi2025nolima} and replaced. Each padded item is compared with its own unpadded version.
+
+\paragraph{E2: evidence span.} Following \citet{tian-etal-2025-distance}, who vary the distance between relevant pieces, the places that hold the needed information are moved within the source, with their content and order unchanged. A moved sentence can lose its meaning away from its context, so each passage to be moved is first rewritten to stand alone with the question-answering procedure of \citet{newman-etal-2023-question}, which follows the definition of \citet{choi-etal-2021-decontextualization}. The conditions are the rewritten source in its original order (the baseline), the places gathered (span 0), the places spread over most of the source, and a control in which the same number of other sentences is moved the same distances; the centre of the places is kept. When places lie in different documents, whole documents are moved \citep{wan-etal-2025-positional}.
+
+\subsection{Strata, Effects and Decomposition}
+\label{sec:rq2-analysis}
+
+\paragraph{Strata.} Each dimension is cut into a few strata, ordered from the expected easiest to the expected hardest. L1 is cut into thirds within each source length bin, since it falls as the source grows; L2 into one place (span 0) and spans below or above the median of the targets with more than one place; I1 (against the source set) into thirds over the common set; the target side of I2 into needs context or not; the source side into no unit, some units and all units needing context; I3 into no numbers, copied numbers and derived numbers. A dimension effect compares the hardest stratum with the easiest: lowest with highest L1 third, span above the median with one place, lowest with highest I1 third, needs context with not, all with no units needing context, and derived with copied numbers, so that I3 compares targets that both contain numbers.
+
+\paragraph{Effects.} A source length bin enters a dimension's comparison when every stratum of the dimension holds at least 100 targets and 20 of each class in it. Each verifier's value on a stratum is computed in each such bin and averaged over the bins, with the same weights for every stratum (the bin's share of the common set), so the strata are compared at equal length. Decisions are those of RQ1. Latency is measured per batch of one genre and bin, so at equal length it is the same for every stratum and is reported once.
+
+\paragraph{Decomposition.} The decomposition uses the targets of the common set whose I2 and I3 judgments did not fail. For each verifier, genre and class, a linear model of whether the verifier's RQ1 decision is correct is fit on the genre and, separately, on the mixed benchmark, with the strata of all dimensions and the length bins as indicator variables. The mixed benchmark is reweighted, within each class, to the genre's distribution over its length bins, so that length contributes nothing to the composition part. The gap in TPR (supported class) and in TNR (unsupported class) is split in the two-fold form with the mixed benchmark as reference \citep{oaxaca1973male,blinder1973wage}: the composition part is the difference in stratum shares weighted by the reference coefficients, and the coefficient part is the genre's shares weighted by the difference in coefficients. Coefficients of each dimension are normalized to sum to zero over its strata \citep{yun2005simple}, so that the coefficient part of a dimension does not depend on which stratum is left out; the difference in constants and in length-bin coefficients forms the remainder. The parts of the BAcc gap are the means of the TPR and TNR parts, and all parts add up exactly to the gap. Intervals come from the RQ1 resamples of sources, with the model refit in every resample.
+
+\subsection{Analysis of the Controlled Experiments}
+\label{sec:rq2-ctrl-analysis}
+
+E1 and E2 use the final builds of the two experiments, which share their base items. An edited item whose verifier input is identical to an item a configuration has already scored, such as an unedited item or a passage that needed no rewriting, takes that earlier score instead of being run again; latency is the per-target time of the batch in which the item was scored. Each item is decided with the threshold of its base item's RQ1 fold, so the unedited items reproduce the RQ1 decisions. Each edited condition is compared with its reference on the base items scored in both: the unedited source for every padded length, the original at the start for the positions at 4K, the rewritten source in its original order for the E2 conditions, and the unedited source for the rewrite itself. Intervals come from resampling the sources of the base items. Items a verifier fails on, such as inputs beyond its memory limit, are recorded as failures and counted per condition.
+
+\section{RQ3 Details}
+\label{app:rq3}
+
+\paragraph{Transfer measures.} A length bin is shared by $A$ and $B$ when both genres hold at least 100 targets and 20 of each class in it. Each verifier's value on either genre is averaged over the shared bins with $B$'s bin counts as weights, so that both genres are compared at $B$'s length distribution. The selection loss chooses the verifier best on $A$ again in every resample, so its interval includes the uncertainty of that choice; it is computed among the ten verifiers of the main results and, separately, among the nine local ones. The ranking agreement is Kendall's $\tau$ over the 18 local configurations, by BAcc and by AUROC, with intervals from the same resamples. For the threshold loss, $B$'s own threshold is that of the RQ1 folds within $B$, and $A$'s threshold is fit on all of $A$; both are held fixed across resamples, so the interval reflects the targets, not the fitting.
+
+\paragraph{Groups.} The selection loss is made symmetric by averaging the two directions of each pair, and the genres are clustered by complete linkage, cut at the tolerance, so that every pair inside a group has a symmetrized loss below it. Stability is the mean Jaccard similarity between each group and its best match when the clustering is repeated on each resample; a group counts as stable at 0.75 or more \citep{hennig2007cluster}.
+
+\paragraph{Distances and Mantel tests.} The surface family distance is 0 for genres of the same family and 1 otherwise. The profile distance is the Euclidean distance between the genres' standardized dimension profiles (the shares and means of the RQ2 strata). The length distance is the Wasserstein distance between the genres' distributions of log source length. The task distance is the difference in their share of question-answering targets. Each distance is correlated with the symmetrized selection loss and with $1-\tau$ over the 28 pairs of genres; the $p$-value is exact, computed over all $8!$ relabelings of the genres. The partial test correlates the residuals of both matrices after regression on the length and task distances.
+
+\paragraph{Profile matching.} Matching uses the targets of the common set whose I2 and I3 judgments did not fail, in the shared bins, for pairs with at least 200 such targets in each genre. A logistic model of membership in $B$ against $A$, with the RQ2 strata of all dimensions and the length bins as indicators, gives each target of $A$ the weight $p/(1-p)$ times the ratio of the two sample sizes \citep{dinardo1996labor}. The selection loss under these weights is compared with that under weights matching only $B$'s length distribution, and the verifier best on $A$ is chosen again under each weighting and in every resample. The effective sample size of the weights is reported.
+
+\paragraph{Leave-one-genre-out.} For each held-out genre, a cut-off on the profile distance is chosen on the pairs of the other seven genres to best separate pairs that transfer from pairs that do not, by balanced accuracy. The cut-off then predicts, for each other genre, whether it transfers to the held-out genre. Accuracy is compared with always predicting the more frequent outcome.
+
+\section{RQ4 Details}
+\label{app:rq4}
+
+\paragraph{Decisions and latency.} Combinations use the nine local verifiers of the main results. Each target's latency for a verifier is that verifier's measured mean per target in the target's genre and length bin. Combinations output decisions rather than scores, so they are evaluated by BAcc, FNR, FPR and latency; AUROC is not defined for them.
+
+\paragraph{Oracle.} The oracle uses the RQ1 decisions of the nine verifiers and counts a target as correct when at least one of them is correct. For each set, the share of targets that no verifier and that every verifier judges correctly is reported with the oracle's BAcc.
+
+\paragraph{Selection and routing.} A unit is a genre, a transfer group, a genre and length bin, or a genre, length bin and lexical-coverage third. Within each unit, every verifier's threshold is refit on the training targets of the unit, and the unit takes either the verifier with the highest training BAcc or, in the fast variant, the fastest verifier within the tolerance of RQ3 of that BAcc. A unit with fewer than 100 training targets or 20 of a class takes the choice of the next coarser unit (genre and length bin, then genre). The routing feature is the extractive fragment coverage of the target against the whole source \citep{grusky-etal-2018-newsroom}, which needs no label and no source annotation; its thirds are cut on all targets, and its measured computing time is added to the latency of every routed target. The global choice is the verifier with the highest BAcc on the training folds, with its RQ1 threshold; its fast variant is the fastest verifier within the tolerance of that BAcc.
+
+\paragraph{Cascades.} Every ordered pair of local verifiers whose first member is faster on the whole benchmark forms a cascade. The first verifier decides a target when its score lies far from its threshold, measured by the distance between the score's and the threshold's quantiles in the training scores; the targets nearest the threshold, a fixed share of the training targets, are passed to the second verifier, which decides them with its own threshold; targets the first verifier fails on are passed on as well. Each deferred target's latency is the sum of both verifiers' latencies. The pair and the share deferred are chosen on the training folds by worst-genre BAcc.
+
+\paragraph{Measures.} A combination lies on or beyond the frontier in a genre when its BAcc is at least that of the best single verifier no slower than it there; the gap to this frontier takes its interval from the resamples, with the frontier rebuilt in each. The worst genre is taken in every resample. A held-out genre's verifier is chosen, with its threshold, on the other genres of its RQ3 transfer group, and on all other genres when the group has no other member.
+
+\paragraph{Tolerance.} The tolerance of 2 BAcc points in RQ3 and RQ4 is fixed in advance. To check that the conclusions do not rest on it, the transfer rule of RQ3 and the count of genres on which a combination is efficient in RQ4 are repeated with tolerances of 1, 3 and 5 points, with nothing else refit.
+
+% =====================================================================
+\section{Robustness Checks}
+\label{app:robust-method}
+
+\paragraph{Source tracing.} Three checks need no new annotation. The planted control items, whose units and stance are known, are scored for each tracing run. The same pipeline is run a second time with a stronger model on ScreenEval and on a sample of 100 targets per genre (analysis set, fixed seed, including the targets of the check by people), and the two runs are compared on target status (Cohen's $\kappa$), on the units of the source set (precision and recall of the main run against the second, per target, with intervals from resampling targets), and on the dimensions computed from each run by the same code (Spearman correlation and class agreement). A third, stronger model judges, in one request per target and without knowing which run listed them, every unit listed by only one run and up to five units listed by both, each shown with its neighbouring units, and answers whether the unit states any part of the target's information; targets with more than forty disputed units are judged on a seeded sample of them. From its answers, the number of relevant units per target is estimated, and with it the precision and recall of each run over the units either run lists. Since the tracing never sees the human label, the share of a target's facts it locates is compared with the label (AUROC) as a check that it carries information about support. A check by people uses ten traced targets per genre drawn with a fixed seed: the annotator first marks, without seeing the tracing, every source unit carrying part of the target's information and judges whether the target can be understood on its own, and then judges each unit listed by the tracing but not marked. The human source set is the marked units plus the confirmed ones; the tracing's precision and recall, the correlation of the evidence share, and the agreement on I2 are computed against it, and a second annotator labels three targets per genre for inter-annotator agreement.
+
+\paragraph{Context dependence.} The I2 annotation is repeated on its pilot sample with the same model and with a stronger model, with the same prompts and parsing; target-side labels are compared by Cohen's $\kappa$ and source-side shares by Spearman correlation, over targets and over the genre means.
+
+\paragraph{Without ExpertQA.} RQ1, RQ3 and RQ4 are repeated without ExpertQA, refitting every step, including the choice of each method's configuration and the thresholds; latency cells are kept, since latency is measured per genre and length batch.
+
+\paragraph{Multiple comparisons.} For the genre-against-all-genres tests of RQ1, two-sided bootstrap $p$-values are taken from the same paired resamples as the intervals, and the Benjamini--Hochberg procedure at a false discovery rate of 5\% is applied within each metric \citep{benjamini1995controlling}.
+
+\paragraph{Latency and prompts.} A stratified sample of at most 50 targets per genre and length bin is scored again by the nine local verifiers of the main results, twice, on the same machine with nothing else running, each bin one timed batch as in the main runs. The two repeats are compared with each other and with the main runs per bin, the order of verifiers by latency is compared per genre (Kendall $\tau$), and the frontier of each genre is rebuilt with each latency. The scores of the repeats are compared with the main scores on the same targets. On the same sample, Qwen3.5-9B is also run with a second prompt, a direct question with the log-probability of yes against no as score, and its AUROC per genre is compared with that of the main prompt. The Claude judge is run on the same sample with a second prompt (the wording of the direct judge, with the same request for a probability) and, with the main prompt, by a larger model; AUROC and BAcc per genre are compared with the main judge on the same targets, with paired cluster-bootstrap intervals for the difference in AUROC.
+
+\end{document}

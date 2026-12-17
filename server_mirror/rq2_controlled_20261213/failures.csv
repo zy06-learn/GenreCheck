@@ -1,0 +1,109 @@
+E,cond,config,verifier,items,failed
+E1,1024-start,summac-conv-vitc,SummaC-Conv,2184,0
+E1,1024-start,infuse,InFusE,2184,0
+E1,1024-start,alignscore-large,AlignScore-large,2184,0
+E1,1024-start,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2184,0
+E1,1024-start,factcg-official,FactCG,2184,0
+E1,1024-start,factcc-chunked,"FactCC, chunked",2184,0
+E1,1024-start,hhem-2.1-open,HHEM-2.1-Open,2184,0
+E1,1024-start,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2184,0
+E1,1024-start,lex-rougeL-p,ROUGE-L,2184,0
+E1,2048-start,summac-conv-vitc,SummaC-Conv,2231,0
+E1,2048-start,infuse,InFusE,2231,0
+E1,2048-start,alignscore-large,AlignScore-large,2231,0
+E1,2048-start,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2231,0
+E1,2048-start,factcg-official,FactCG,2231,0
+E1,2048-start,factcc-chunked,"FactCC, chunked",2231,0
+E1,2048-start,hhem-2.1-open,HHEM-2.1-Open,2231,0
+E1,2048-start,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2231,0
+E1,2048-start,lex-rougeL-p,ROUGE-L,2231,0
+E1,4096-end,summac-conv-vitc,SummaC-Conv,817,0
+E1,4096-end,infuse,InFusE,817,0
+E1,4096-end,alignscore-large,AlignScore-large,817,0
+E1,4096-end,minicheck-bespoke7b,Bespoke-MiniCheck-7B,817,0
+E1,4096-end,factcg-official,FactCG,817,0
+E1,4096-end,factcc-chunked,"FactCC, chunked",817,0
+E1,4096-end,hhem-2.1-open,HHEM-2.1-Open,817,0
+E1,4096-end,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,817,0
+E1,4096-end,lex-rougeL-p,ROUGE-L,817,0
+E1,4096-middle,summac-conv-vitc,SummaC-Conv,817,0
+E1,4096-middle,infuse,InFusE,817,0
+E1,4096-middle,alignscore-large,AlignScore-large,817,0
+E1,4096-middle,minicheck-bespoke7b,Bespoke-MiniCheck-7B,817,0
+E1,4096-middle,factcg-official,FactCG,817,0
+E1,4096-middle,factcc-chunked,"FactCC, chunked",817,0
+E1,4096-middle,hhem-2.1-open,HHEM-2.1-Open,817,0
+E1,4096-middle,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,817,0
+E1,4096-middle,lex-rougeL-p,ROUGE-L,817,0
+E1,4096-start,summac-conv-vitc,SummaC-Conv,2447,0
+E1,4096-start,infuse,InFusE,2447,0
+E1,4096-start,alignscore-large,AlignScore-large,2447,0
+E1,4096-start,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E1,4096-start,factcg-official,FactCG,2447,0
+E1,4096-start,factcc-chunked,"FactCC, chunked",2447,0
+E1,4096-start,hhem-2.1-open,HHEM-2.1-Open,2447,0
+E1,4096-start,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E1,4096-start,lex-rougeL-p,ROUGE-L,2447,0
+E1,8192-start,summac-conv-vitc,SummaC-Conv,2447,0
+E1,8192-start,infuse,InFusE,2447,0
+E1,8192-start,alignscore-large,AlignScore-large,2447,0
+E1,8192-start,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E1,8192-start,factcg-official,FactCG,2447,0
+E1,8192-start,factcc-chunked,"FactCC, chunked",2447,0
+E1,8192-start,hhem-2.1-open,HHEM-2.1-Open,2447,59
+E1,8192-start,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E1,8192-start,lex-rougeL-p,ROUGE-L,2447,0
+E1,orig-start,summac-conv-vitc,SummaC-Conv,2447,0
+E1,orig-start,infuse,InFusE,2447,0
+E1,orig-start,alignscore-large,AlignScore-large,2447,0
+E1,orig-start,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E1,orig-start,factcg-official,FactCG,2447,0
+E1,orig-start,factcc-chunked,"FactCC, chunked",2447,0
+E1,orig-start,hhem-2.1-open,HHEM-2.1-Open,2447,0
+E1,orig-start,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E1,orig-start,lex-rougeL-p,ROUGE-L,2447,0
+E2,d_control,summac-conv-vitc,SummaC-Conv,850,0
+E2,d_control,infuse,InFusE,850,0
+E2,d_control,alignscore-large,AlignScore-large,850,0
+E2,d_control,minicheck-bespoke7b,Bespoke-MiniCheck-7B,850,0
+E2,d_control,factcg-official,FactCG,850,0
+E2,d_control,factcc-chunked,"FactCC, chunked",850,0
+E2,d_control,hhem-2.1-open,HHEM-2.1-Open,850,78
+E2,d_control,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,850,0
+E2,d_control,lex-rougeL-p,ROUGE-L,850,0
+E2,d_gathered,summac-conv-vitc,SummaC-Conv,2447,0
+E2,d_gathered,infuse,InFusE,2447,0
+E2,d_gathered,alignscore-large,AlignScore-large,2447,0
+E2,d_gathered,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E2,d_gathered,factcg-official,FactCG,2447,0
+E2,d_gathered,factcc-chunked,"FactCC, chunked",2447,0
+E2,d_gathered,hhem-2.1-open,HHEM-2.1-Open,2447,148
+E2,d_gathered,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E2,d_gathered,lex-rougeL-p,ROUGE-L,2447,0
+E2,d_orig,summac-conv-vitc,SummaC-Conv,2447,0
+E2,d_orig,infuse,InFusE,2447,0
+E2,d_orig,alignscore-large,AlignScore-large,2447,0
+E2,d_orig,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E2,d_orig,factcg-official,FactCG,2447,0
+E2,d_orig,factcc-chunked,"FactCC, chunked",2447,0
+E2,d_orig,hhem-2.1-open,HHEM-2.1-Open,2447,87
+E2,d_orig,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E2,d_orig,lex-rougeL-p,ROUGE-L,2447,0
+E2,d_spread,summac-conv-vitc,SummaC-Conv,2447,0
+E2,d_spread,infuse,InFusE,2447,0
+E2,d_spread,alignscore-large,AlignScore-large,2447,0
+E2,d_spread,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E2,d_spread,factcg-official,FactCG,2447,0
+E2,d_spread,factcc-chunked,"FactCC, chunked",2447,0
+E2,d_spread,hhem-2.1-open,HHEM-2.1-Open,2447,144
+E2,d_spread,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E2,d_spread,lex-rougeL-p,ROUGE-L,2447,0
+E2,orig,summac-conv-vitc,SummaC-Conv,2447,0
+E2,orig,infuse,InFusE,2447,0
+E2,orig,alignscore-large,AlignScore-large,2447,0
+E2,orig,minicheck-bespoke7b,Bespoke-MiniCheck-7B,2447,0
+E2,orig,factcg-official,FactCG,2447,0
+E2,orig,factcc-chunked,"FactCC, chunked",2447,0
+E2,orig,hhem-2.1-open,HHEM-2.1-Open,2447,91
+E2,orig,judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,2447,0
+E2,orig,lex-rougeL-p,ROUGE-L,2447,0

@@ -1,0 +1,112 @@
+selected: ['SummaC-ZS', 'InFusE', 'AlignScore-large', 'Bespoke-MiniCheck-7B', 'FactCG', 'FactCC, chunked', 'HHEM-1.0-Open', 'Qwen3.5-9B', 'Claude Sonnet 5.5', 'ROUGE-L']
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+SummaC-ZS BAcc 0.597
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+InFusE BAcc 0.630
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+AlignScore-large BAcc 0.683
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+Bespoke-MiniCheck-7B BAcc 0.726
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+FactCG BAcc 0.697
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+FactCC, chunked BAcc 0.570
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+HHEM-1.0-Open BAcc 0.644
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+Qwen3.5-9B BAcc 0.742
+Claude Sonnet 5.5 BAcc 0.762
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+ROUGE-L BAcc 0.588
+{"transfer": 44, "fail": 36} uniform: []
+done -> results/noexpertqa_20261213/rq1
+E converted to ratio scale
+efficiency split written; identity holds
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:146: RuntimeWarning: invalid value encountered in divide
+  tnr_b = ww[:, (yy == 0) & ~p].sum(1) / ww[:, yy == 0].sum(1)
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:164: RuntimeWarning: invalid value encountered in divide
+  a = (wp * (below + 0.5 * wn)).sum(1) / (wp.sum(1) * wn.sum(1))
+~/projects/summary-verification-benchmark/scripts/analyze_rq1_v17_20261211.py:145: RuntimeWarning: invalid value encountered in divide
+  tpr_b = ww[:, (yy == 1) & p].sum(1) / ww[:, yy == 1].sum(1)
+v12 pool SummaC-ZS
+v12 pool SummaC-Conv
+v12 pool InFusE
+v12 pool AlignScore-base
+v12 pool AlignScore-large
+v12 pool MiniCheck-RoBERTa
+v12 pool MiniCheck-DeBERTa
+v12 pool MiniCheck-FT5
+v12 pool Bespoke-MiniCheck-7B
+v12 pool FactCG
+v12 pool FactCC
+v12 pool FactCC, chunked
+v12 pool HHEM-2.1-Open
+v12 pool HHEM-1.0-Open
+v12 pool Qwen3.5-2B
+v12 pool Qwen3.5-4B
+v12 pool Qwen3.5-9B
+v12 pool ROUGE-L
+v12 pool Claude Sonnet 5.5
+tasks by genre: {('dialogue', 'summary'): 4714, ('interviews', 'summary'): 1819, ('interviews', 'topic_summary'): 2533, ('meetings', 'summary'): 1480, ('meetings', 'topic_summary'): 2961, ('narrative', 'summary'): 2087, ('news', 'summary'): 9180, ('papers', 'summary'): 2967, ('reports', 'summary'): 2444, ('web', 'qa'): 4506}
+v12 additions written
+v13 bins SummaC-ZS
+v13 bins InFusE
+v13 bins AlignScore-large
+v13 bins Bespoke-MiniCheck-7B
+v13 bins FactCG
+v13 bins FactCC, chunked
+v13 bins HHEM-1.0-Open
+v13 bins Qwen3.5-9B
+v13 bins Claude Sonnet 5.5
+v13 bins ROUGE-L
+v13 additions written
+v14 additions written
+v15 additions written
+v16 additions written
+v16 values written
+v17 frontier written

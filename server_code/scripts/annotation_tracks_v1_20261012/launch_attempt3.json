@@ -1,0 +1,16 @@
+{
+  "pid": 3333327,
+  "command": [
+    "~/projects/summary-verification-benchmark/envs/main/bin/python",
+    "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/prepare_annotation_tracks.py",
+    "--raw",
+    "~/projects/summary-verification-benchmark/data/datasets_raw_20261008",
+    "--output",
+    "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011",
+    "--protocol",
+    "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/protocol"
+  ],
+  "log": "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/preparation_attempt3.log",
+  "output": "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011",
+  "superseded": "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011__superseded_case_alias_fix_20261012"
+}

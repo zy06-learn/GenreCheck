@@ -1,0 +1,14 @@
+{
+ "inputs": [
+  "data/benchmark_v2/natural_20261116.jsonl",
+  "results/source_tracing_v51sonnet_20261213_xgenre"
+ ],
+ "tokenizer": "tiktoken cl100k_base units of the tracing",
+ "stats": {
+  "targets": 800,
+  "traced": 758,
+  "places_agree": 758,
+  "places_compared": 758,
+  "missing_annotation": 0
+ }
+}

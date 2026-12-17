@@ -1,0 +1,24 @@
+{
+ "n": 1450,
+ "failed": {
+  "direct": 0,
+  "opus": 1
+ },
+ "usd_per_target": {
+  "direct": 0.010915896623018607,
+  "opus": 0.023633802894555477
+ },
+ "thresholds": {
+  "main": 0.75,
+  "direct": 0.82,
+  "opus": 0.78
+ },
+ "genre_order_spearman_auroc": {
+  "direct": 0.9761904761904763,
+  "opus": 0.9761904761904763
+ },
+ "genre_order_spearman_bacc": {
+  "direct": 0.9047619047619048,
+  "opus": 0.9047619047619048
+ }
+}

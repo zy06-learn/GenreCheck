@@ -1,0 +1,37 @@
+{
+ "torch": "2.11.0+cu130",
+ "cuda": "13.0",
+ "capability": [
+  12,
+  1
+ ],
+ "transformers": "5.7.0",
+ "triton": "3.6.0",
+ "fla": "0.5.2",
+ "causal_conv1d": "1.7.0",
+ "flash_attn": "2.8.3.post1",
+ "sdpa_flash_backend": "ok",
+ "flash_attn_func": {
+  "max_abs_diff_vs_sdpa": 0.015625
+ },
+ "qwen3_5_fast_path": true,
+ "qwen3_5_0.8B_prefill": {
+  "path": "~/projects/summary-verification-benchmark/models/prepared/Qwen__Qwen3.5-0.8B/2fc06364715b967f1860aea9cf38778875588b17",
+  "flash_attention_2": {
+   "class": "Qwen3_5ForCausalLM",
+   "prefill_4096_s": 0.1678,
+   "peak_mem_4096_GB": 1.75,
+   "prefill_16384_s": 0.7867,
+   "peak_mem_16384_GB": 2.67
+  },
+  "sdpa": {
+   "class": "Qwen3_5ForCausalLM",
+   "prefill_4096_s": 0.1726,
+   "peak_mem_4096_GB": 1.75,
+   "prefill_16384_s": 0.7901,
+   "peak_mem_16384_GB": 2.67
+  },
+  "logit_max_abs_diff_4096": 0.125,
+  "logit_max_abs_diff_16384": 0.125
+ }
+}

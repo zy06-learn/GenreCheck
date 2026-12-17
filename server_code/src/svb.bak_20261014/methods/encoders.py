@@ -1,0 +1,373 @@
+"""Encoder-based verifiers wrapped around their official code with local weights:
+SummaC (ZS / Conv), FactCC (HF port), FactCG, AlignScore, HHEM.
+"""
+from svb.common import code_dir, model_dir
+from svb.methods.base import Verifier, use_code
+
+
+def nltk_sentences(text):
+    import nltk
+    return nltk.sent_tokenize(text) or [text]
+
+
+# ---------------------------------------------------------------- SummaC
+SUMMAC_CODE = code_dir("tingofurro__summac")
+SUMMAC_CARDS = {"vitc": "tals/albert-xlarge-vitaminc-mnli", "vitc-base": "tals/albert-base-vitaminc-mnli",
+                "vitc-only": "tals/albert-xlarge-vitaminc", "mnli": "roberta-large-mnli",
+                "mnli-base": "microsoft/deberta-base-mnli",
+                "anli": "ynie/roberta-large-snli_mnli_fever_anli_R1_R2_R3-nli"}
+
+
+def summac_module(backbones):
+    use_code(SUMMAC_CODE)
+    import summac.model_summac as ms
+    for b in backbones:  # official model_map, hub ids replaced by local snapshots
+        ms.model_map[b]["model_card"] = model_dir(SUMMAC_CARDS[b])
+    return ms
+
+
+def batch_encode_plus_shim(tok):
+    """transformers 5 removed batch_encode_plus, which the official SummaC code calls with sentence pairs.
+    Its legacy truncation_strategy kwarg is dropped: with truncation=True, transformers 4.x already ignored it
+    (longest_first), so the behaviour is unchanged."""
+    def f(pairs, **kw):
+        kw.pop("truncation_strategy", None)
+        first, second = zip(*pairs)
+        return tok(list(first), list(second), **kw)
+    return f
+
+
+class _SummaC(Verifier):
+    max_doc_sents, n_rows = 100, None
+
+    def score(self, items):
+        scores = self.m.score([r["source"] for r in items], [r["summary"] for r in items])["scores"]
+        return [{"score": float(s), "aux": {}} for s in scores]
+
+    def coverage(self, r):
+        """Share of source characters inside the first max_doc_sents sentences (official splitter)."""
+        split = self.imager.split_sentences
+        src = split(r["source"])
+        total = sum(map(len, src)) or 1
+        out = {"source_read_frac": sum(map(len, src[:self.max_doc_sents])) / total, "source_sents": len(src)}
+        if self.n_rows:
+            n = len(split(r["summary"]))
+            out["summary_sents_kept_frac"] = min(1.0, self.n_rows / n) if n else 1.0
+        return out
+
+    def modules(self):
+        return {"summac_nli": self.imager.model}
+
+    def assets(self):
+        return [self.imager.model_card]
+
+    def code_paths(self):
+        return [SUMMAC_CODE]
+
+
+class SummaCZSOfficial(_SummaC):
+    def __init__(self, backbone, max_doc_sents=100):
+        self.backbone, self.max_doc_sents = backbone, max_doc_sents
+
+    def load(self):
+        ms = summac_module([self.backbone])
+        self.m = ms.SummaCZS(granularity="sentence", model_name=self.backbone, device="cuda", use_cache=False,
+                             imager_load_cache=False, max_doc_sents=self.max_doc_sents)
+        self.imager = self.m.imager
+        self.imager.load_nli()
+        self.imager.tokenizer.batch_encode_plus = batch_encode_plus_shim(self.imager.tokenizer)
+
+
+class SummaCConvOfficial(_SummaC):
+    def load(self):
+        ms = summac_module(["vitc"])
+        self.m = ms.SummaCConv(models=["vitc"], bins="percentile", granularity="sentence", nli_labels="e",
+                               device="cuda", start_file=f"{SUMMAC_CODE}/summac_conv_vitc_sent_perc_e.bin",
+                               agg="mean", use_cache=False, imager_load_cache=False)
+        self.imager = self.m.imagers[0]
+        self.imager.load_nli()
+        self.imager.tokenizer.batch_encode_plus = batch_encode_plus_shim(self.imager.tokenizer)
+        self.n_rows = self.m.n_rows
+
+    def loaded(self):
+        return [self.imager.model, self.m]
+
+    def assets(self):
+        return [self.imager.model_card, f"{SUMMAC_CODE}/summac_conv_vitc_sent_perc_e.bin"]
+
+
+# ---------------------------------------------------------------- FactCC (HF port)
+class FactCC(Verifier):
+    """manueldeprada/FactCC: BERT-base classifier, label 0 = CORRECT. Official: one 512-token window
+    (source truncated first, padded to 512). Chunked adapter: sentence-aligned source windows that fill the
+    space left by the summary, max P(CORRECT) over windows."""
+
+    MAX = 512
+
+    def __init__(self, mode="official", batch_size=32):
+        assert mode in ("official", "chunked")
+        self.mode, self.batch_size = mode, batch_size
+
+    def load(self):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        self.torch = torch
+        self.path = model_dir("manueldeprada/FactCC")
+        self.tok = AutoTokenizer.from_pretrained(self.path)
+        self.model = AutoModelForSequenceClassification.from_pretrained(self.path).cuda().eval()
+        assert self.model.config.id2label[0].upper() == "CORRECT", self.model.config.id2label
+
+    def _n(self, text):
+        return len(self.tok(text, add_special_tokens=False)["input_ids"])
+
+    def _windows(self, r):
+        if self.mode == "official":
+            return [r["source"]]
+        room = max(128, self.MAX - 3 - self._n(r["summary"]))
+        windows, cur, size = [], [], 0
+        for s in nltk_sentences(r["source"]):
+            k = self._n(s)
+            if cur and size + k > room:
+                windows.append(" ".join(cur))
+                cur, size = [], 0
+            cur.append(s)
+            size += k
+        return windows + [" ".join(cur)] if cur else windows or [""]
+
+    def score(self, items):
+        torch = self.torch
+        pairs = [(k, w, r["summary"]) for k, r in enumerate(items) for w in self._windows(r)]
+        best = [0.0] * len(items)
+        n_win = [0] * len(items)
+        clipped = [False] * len(items)
+        for i in range(0, len(pairs), self.batch_size):
+            batch = pairs[i:i + self.batch_size]
+            # only_first cannot shorten a pair whose summary alone overflows; those pairs fall back to longest_first
+            long_sum = [self._n(s) > self.MAX - 3 - 16 for _, _, s in batch]
+            enc = [self.tok(w, s, max_length=self.MAX, padding="max_length",
+                            truncation="longest_first" if ls else "only_first") for (_, w, s), ls in zip(batch, long_sum)]
+            ids = torch.tensor([e["input_ids"] for e in enc], device="cuda")
+            mask = torch.tensor([e["attention_mask"] for e in enc], device="cuda")
+            tt = torch.tensor([e["token_type_ids"] for e in enc], device="cuda")
+            with torch.no_grad():
+                p = self.model(input_ids=ids, attention_mask=mask, token_type_ids=tt).logits.softmax(-1)[:, 0].tolist()
+            for (k, _, _), pk, ls in zip(batch, p, long_sum):
+                best[k] = max(best[k], pk)
+                n_win[k] += 1
+                clipped[k] |= ls
+        return [{"score": b, "aux": {"n_chunks": n, "summary_truncated": c}} for b, n, c in zip(best, n_win, clipped)]
+
+    def coverage(self, r):
+        if self.mode == "chunked":
+            return {"source_read_frac": 1.0}
+        room = max(0, self.MAX - 3 - self._n(r["summary"]))
+        return {"source_read_frac": min(1.0, room / max(1, self._n(r["source"])))}
+
+    def modules(self):
+        return {"factcc": self.model}
+
+    def assets(self):
+        return [self.path]
+
+    def work_counts(self, outputs):
+        return {"source_chunks": sum(o["aux"]["n_chunks"] for o in outputs),
+                "verification_units": sum(o["aux"]["n_chunks"] for o in outputs)}
+
+
+# ---------------------------------------------------------------- FactCG
+FACTCG_CODE = code_dir("derenlei__FactCG")
+
+
+class FactCG(Verifier):
+    """Official Inferencer.batch_inference (550-word source chunks, max over chunks) with local weights.
+    granularity="sentence" is our adapter: each summary sentence is a hypothesis, min over sentences."""
+
+    def __init__(self, granularity="summary", batch_size=32):
+        assert granularity in ("summary", "sentence")
+        self.granularity, self.batch_size = granularity, batch_size
+
+    def load(self):
+        import torch
+        import torch.nn as nn
+        from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
+        use_code(FACTCG_CODE)
+        from factcg.inference import Inferencer
+        self.path = model_dir("yaxili96/FactCG-DeBERTa-v3-Large")
+        inf = Inferencer.__new__(Inferencer)  # mirrors the official use_hf_ckpt branch of Inferencer.__init__
+        inf.device = torch.device("cuda")
+        config = AutoConfig.from_pretrained(self.path, num_labels=2, finetuning_task="text-classification")
+        config.problem_type = "single_label_classification"
+        inf.tokenizer = AutoTokenizer.from_pretrained(self.path, use_fast=True)
+        inf.model = AutoModelForSequenceClassification.from_pretrained(self.path, config=config).to(inf.device)
+        inf.use_hf_ckpt, inf.model_name = True, "microsoft/deberta-v3-large"
+        inf.model.eval()
+        inf.batch_size, inf.softmax = self.batch_size, nn.Softmax(dim=-1)
+        inf.disable_progress_bar_in_inference, inf.verbose = False, False
+        self.inf = inf
+
+    def score(self, items):
+        if self.granularity == "summary":
+            scores, _ = self.inf.batch_inference([r["source"] for r in items], [r["summary"] for r in items])
+            return [{"score": float(s), "aux": {}} for s in scores]
+        owner, prem, hypo = [], [], []
+        for k, r in enumerate(items):
+            for s in nltk_sentences(r["summary"]):
+                owner.append(k)
+                prem.append(r["source"])
+                hypo.append(s)
+        scores, _ = self.inf.batch_inference(prem, hypo)
+        out = [1.0] * len(items)
+        for k, s in zip(owner, scores):
+            out[k] = min(out[k], float(s))
+        return [{"score": s, "aux": {}} for s in out]
+
+    def coverage(self, r):
+        return {"source_read_frac": 1.0, "n_chunks": len(self.inf.chunking_src(r["source"]))}
+
+    def modules(self):
+        return {"factcg": self.inf.model}
+
+    def assets(self):
+        return [self.path]
+
+    def code_paths(self):
+        return [FACTCG_CODE]
+
+
+# ---------------------------------------------------------------- AlignScore
+ALIGNSCORE_CODE = code_dir("yuh-zha__AlignScore")
+
+
+class AlignScoreOfficial(Verifier):
+    """Official Inferencer.nlg_eval (nli_sp: ~350-word source chunks x summary sentences, max then mean).
+
+    Inferencer.__init__ is mirrored because it calls load_from_checkpoint on an instance, which
+    pytorch-lightning 2.x forbids (1.x ignored the instance); the backbone path overrides the hub id saved in
+    the checkpoint hyper-parameters."""
+
+    def __init__(self, size, batch_size=32, mode="nli_sp"):
+        self.size, self.batch_size, self.mode = size, batch_size, mode
+
+    def load(self):
+        import spacy
+        import torch
+        import torch.nn as nn
+        import transformers
+        if not hasattr(transformers, "AdamW"):  # imported (training only) by alignscore/model.py; gone in transformers 5
+            transformers.AdamW = torch.optim.AdamW
+        from transformers import AutoConfig, AutoTokenizer
+        use_code(f"{ALIGNSCORE_CODE}/src")
+        from alignscore.inference import Inferencer
+        from alignscore.model import BERTAlignModel
+        self.backbone = model_dir(f"FacebookAI/roberta-{self.size}")
+        self.ckpt = f"{model_dir('yzha/AlignScore')}/AlignScore-{self.size}.ckpt"
+        inf = Inferencer.__new__(Inferencer)
+        inf.device = "cuda"
+        inf.model = BERTAlignModel.load_from_checkpoint(checkpoint_path=self.ckpt, strict=False, weights_only=False,
+                                                        model=self.backbone).to(inf.device)
+        inf.model.eval()
+        inf.batch_size = self.batch_size
+        inf.config = AutoConfig.from_pretrained(self.backbone)
+        inf.tokenizer = AutoTokenizer.from_pretrained(self.backbone)
+        inf.spacy = spacy.load("en_core_web_sm")
+        inf.loss_fct, inf.softmax = nn.CrossEntropyLoss(reduction="none"), nn.Softmax(dim=-1)
+        inf.smart_type, inf.smart_n_metric = "smart-n", "f1"
+        inf.disable_progress_bar_in_inference = False
+        inf.nlg_eval_mode, inf.verbose = self.mode, False
+        self.inf = inf
+
+    def score(self, items):
+        scores = self.inf.nlg_eval([r["source"] for r in items], [r["summary"] for r in items])[1].tolist()
+        return [{"score": float(s), "aux": {}} for s in scores]
+
+    def modules(self):
+        return {"alignscore": self.inf.model.base_model}
+
+    def loaded(self):
+        return [self.inf.model]
+
+    def assets(self):
+        return [self.backbone, self.ckpt]
+
+    def code_paths(self):
+        return [ALIGNSCORE_CODE]
+
+
+# ---------------------------------------------------------------- HHEM
+HHEM = "vectara/hallucination_evaluation_model"
+
+
+class HHEM21(Verifier):
+    """HHEM-2.1-Open official predict(premise, hypothesis); its T5 tokenizer path is pointed at the local copy."""
+
+    def __init__(self, batch_size=8):
+        self.batch_size = batch_size
+
+    def load(self):
+        from safetensors.torch import load_file
+        from transformers import AutoConfig
+        from transformers.dynamic_module_utils import get_class_from_dynamic_module
+        self.path = model_dir(HHEM, "8e4a2e6e96c708cc76c2344f7e4757df2515292c")
+        config = AutoConfig.from_pretrained(self.path, trust_remote_code=True)
+        config.foundation = model_dir("google/flan-t5-base")
+        # The remote class never calls post_init(), which transformers 5 from_pretrained requires; build it
+        # directly and load the published weights (strictly, apart from tied-embedding aliases).
+        cls = get_class_from_dynamic_module("modeling_hhem_v2.HHEMv2ForSequenceClassification", self.path)
+        model = cls(config)
+        missing, unexpected = model.load_state_dict(load_file(f"{self.path}/model.safetensors"), strict=False)
+        assert not unexpected and all(k.endswith("embed_tokens.weight") for k in missing), (missing, unexpected)
+        self.model = model.cuda().eval()
+
+    def score(self, items):
+        out = []
+        for i in range(0, len(items), self.batch_size):
+            batch = items[i:i + self.batch_size]
+            out += [{"score": float(s), "aux": {}}
+                    for s in self.model.predict([(r["source"], r["summary"]) for r in batch]).tolist()]
+        return out
+
+    def modules(self):
+        return {"hhem": self.model.t5}
+
+    def assets(self):
+        return [self.path, self.model.config.foundation]
+
+
+class HHEM10(Verifier):
+    """HHEM-1.0-Open: DeBERTa-v3-base cross-encoder (sentence-transformers CrossEncoder semantics:
+    one logit, sigmoid, pair truncated longest_first to 512)."""
+
+    def __init__(self, batch_size=32):
+        self.batch_size = batch_size
+
+    def load(self):
+        import torch
+        from transformers import AutoModelForSequenceClassification, AutoTokenizer
+        self.torch = torch
+        self.path = model_dir(HHEM, "58383384656cbaec2949a75a41f20e891e90a73b")
+        self.tok = AutoTokenizer.from_pretrained(self.path)
+        self.model = AutoModelForSequenceClassification.from_pretrained(self.path).cuda().eval()
+        assert self.model.config.num_labels == 1
+
+    def score(self, items):
+        out = []
+        for i in range(0, len(items), self.batch_size):
+            batch = items[i:i + self.batch_size]
+            enc = self.tok([r["source"] for r in batch], [r["summary"] for r in batch], truncation="longest_first",
+                           max_length=512, padding=True, return_tensors="pt").to("cuda")
+            with self.torch.no_grad():
+                out += [{"score": float(s), "aux": {}} for s in self.model(**enc).logits[:, 0].sigmoid().tolist()]
+        return out
+
+    def coverage(self, r):
+        n_src = len(self.tok(r["source"], add_special_tokens=False)["input_ids"])
+        n_sum = len(self.tok(r["summary"], add_special_tokens=False)["input_ids"])
+        budget = 512 - 3  # longest_first trims the longer side until the pair fits
+        keep_src = min(n_src, budget - min(n_sum, budget // 2))
+        return {"source_read_frac": keep_src / max(1, n_src)}
+
+    def modules(self):
+        return {"hhem": self.model}
+
+    def assets(self):
+        return [self.path]

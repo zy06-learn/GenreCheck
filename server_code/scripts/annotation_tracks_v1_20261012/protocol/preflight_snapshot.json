@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-11",
+  "host": "dgxspark",
+  "raw_root": "~/projects/summary-verification-benchmark/data/datasets_raw_20261008",
+  "status": "read_only_pre_alignment_probe_not_final_experiment_corpus",
+  "active_dimensions": ["annotation_granularity", "error_type", "D_S_length_and_workload", "extractive_vs_abstractive"],
+  "domain_role": "background_only_not_dimension_four",
+  "extractiveness_metrics_status": "planned_not_computed",
+  "aggrefact_verified_alias_label_probe": {
+    "LEAD3": {"subset": "SummEval/cnndm", "supported": 100, "unsupported": 0},
+    "TextRank": {"subset": "Polytope/cnndm", "supported": 150, "unsupported": 0},
+    "interpretation": "These two extractive aliases have no negative examples in the inspected raw view; standalone AUROC is undefined. Other systems and matching source coverage still need verification."
+  },
+  "raw_records_all_ten": 24110,
+  "length_tokenizer": "cl100k_base encode_ordinary",
+  "sentence_probe_nltk_version": "3.10.3",
+  "sentence_probe_resource": "~/nltk_data/tokenizers/punkt_tab/english",
+  "track_a_primary_datasets": ["AggreFact", "RAGTruth-Summary", "UniSumEval", "TofuEval", "DiverseSumm-LongFormFact"],
+  "track_b_primary_datasets": ["RAGTruth-Summary", "UniSumEval", "TofuEval", "DiverseSumm-LongFormFact"],
+  "summary_label_candidates_before_alignment": {
+    "AggreFact": {"raw": 10066, "supported": 5800, "unsupported": 4266},
+    "RAGTruth-Summary": {"raw": 5658, "supported": 3972, "unsupported": 1686},
+    "UniSumEval": {"raw": 2025, "supported": 1387, "unsupported": 441, "failed_empty_summary": 197},
+    "TofuEval": {"raw": 1777, "supported": 1097, "unsupported": 680},
+    "DiverseSumm-LongFormFact": {"raw": 377, "supported": 289, "unsupported": 85, "placeholder_summary": 3},
+    "DiaSumFact": {"raw": 475, "supported": 185, "unsupported": 290},
+    "VeriGray": {"raw": 412, "supported": 136, "unsupported_including_out_dependent": 272, "gray_without_definite_error": 3, "no_fact_only": 1}
+  },
+  "ragtruth_sentence_probe_before_boundary_review": {
+    "sentences": 30747,
+    "without_error_span_overlap": 28707,
+    "with_error_span_overlap": 2040,
+    "error_spans": 2072,
+    "spans_overlapping_multiple_sentences": 36,
+    "unmapped_spans": 0,
+    "type_sentence_memberships": {"Evident Conflict": 720, "Evident Baseless Info": 1080, "Subtle Baseless Info": 201, "Subtle Conflict": 88}
+  },
+  "unisumeval_domain_candidates": {
+    "CNNDM": {"supported": 162, "unsupported": 50, "native_sentence_supported": 955, "native_sentence_unsupported": 67},
+    "wikihow": {"supported": 187, "unsupported": 36, "native_sentence_supported": 435, "native_sentence_unsupported": 52},
+    "SQuALITY": {"supported": 152, "unsupported": 65, "native_sentence_supported": 1009, "native_sentence_unsupported": 93},
+    "Pubmed": {"supported": 154, "unsupported": 39, "native_sentence_supported": 1287, "native_sentence_unsupported": 48},
+    "GovReport": {"supported": 160, "unsupported": 22, "native_sentence_supported": 1062, "native_sentence_unsupported": 28},
+    "mediasum": {"supported": 127, "unsupported": 67, "native_sentence_supported": 894, "native_sentence_unsupported": 88},
+    "MeetingBank": {"supported": 130, "unsupported": 64, "native_sentence_supported": 645, "native_sentence_unsupported": 145},
+    "dialogsum": {"supported": 157, "unsupported": 52, "native_sentence_supported": 497, "native_sentence_unsupported": 68},
+    "MultiWOZ": {"supported": 158, "unsupported": 46, "native_sentence_supported": 704, "native_sentence_unsupported": 56}
+  },
+  "unisumeval_generator_composition_sensitivity": {
+    "status": "historical_probe_only_no_longer_a_planned_domain_experiment",
+    "generators": ["gpt-3.5-turbo", "gpt-4-0125-preview", "bart", "t5"],
+    "records_per_generator_per_native_subset": 25,
+    "native_subsets": 9,
+    "candidate_records": 900
+  },
+  "sparse_source_length_cells_before_alignment": [
+    {"dataset": "DiverseSumm-LongFormFact", "D_bin": ">16K", "supported": 7, "unsupported": 1, "exact_full_source_groups": 2},
+    {"dataset": "UniSumEval", "D_bin": "8-16K", "supported": 44, "unsupported": 7, "exact_full_source_groups": 7},
+    {"dataset": "RAGTruth-Summary", "D_bin": "2-4K", "supported": 28, "unsupported": 14, "exact_full_source_groups": 7}
+  ],
+  "validation_limit": "Counts are descriptive probes before sentence completeness, alignment coverage, and final eligibility review. No cross-dataset deduplication, new split, relabeling or verifier experiment was performed."
+}

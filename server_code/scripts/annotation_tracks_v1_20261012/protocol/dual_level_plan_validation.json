@@ -1,0 +1,35 @@
+{
+  "plan_version": "dimensions_dual_level_v2_20261011",
+  "validated_at_utc": "2026-10-11T15:38:50.514470+00:00",
+  "status": "passed",
+  "scope": "local plan and CSV structure/consistency only",
+  "checks": [
+    "ten candidate datasets and 24110 historical raw records retained",
+    "dimension-1 primary A five / B four allocation retained",
+    "four dimensions each have summary and sentence analysis rows",
+    "level-specific input, gold and score source",
+    "error-type summary extension for DiaSumFact separated from main macro",
+    "generation mode x binary gold x level has eight planned, unmeasured cells",
+    "AggreFact has no invented sentence gold; ExtEval local binary not promised",
+    "full S input distinct from target length; parent types/gold not inherited by targets",
+    "generation mechanism distinct from copying; parent mode inherited only",
+    "35 native mapping rules unchanged; formal 21 errors plus 2 no-error states"
+  ],
+  "artifacts_sha256": {
+    "DIMENSION_PLAN_ZH.md": "655876503377234b6c420949cc7d9166e70dec4dcae112b1aa05fb6e02cb32ee",
+    "dataset_dimension_matrix.csv": "a3e93e1bb3eb530febdd4eb92772d983d41d23e6ea48c321105d95ccab73c737",
+    "dual_level_analysis_matrix.csv": "7fe3e599f7e7982fe00acd961f7ea2b39dfb07e2eaa588c14f853969c0fb7908",
+    "generation_style_combinations.csv": "7e01c0b3e37a9f124ad73678c126b7dfa87590cffdb43f8ae84a10c9cfa479c6",
+    "error_type_mapping.csv": "7283a54ccc04e56bbc1db7d3158adff0ef5cc52a750699d8d55ce70848709bcf"
+  },
+  "not_verified": [
+    "current remote dataset state",
+    "corpus conversion and final eligibility",
+    "per-stratum sample/class coverage",
+    "generator-mode evidence per system",
+    "computed length/copy metrics",
+    "Verifier quality or efficiency"
+  ],
+  "remote_files_modified": false,
+  "verifier_experiments_started": false
+}

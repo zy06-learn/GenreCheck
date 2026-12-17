@@ -1,0 +1,81 @@
+config,verifier,genre,status,bacc_lower,auroc_lower,E_lower,falls_below
+summac-conv-vitc,SummaC-Conv,news,fail,False,True,False,
+summac-conv-vitc,SummaC-Conv,papers,transfer,False,False,False,
+summac-conv-vitc,SummaC-Conv,reports,fail,False,False,False,"FactCC, chunked; InFusE"
+summac-conv-vitc,SummaC-Conv,web,fail,False,False,False,"FactCC, chunked; InFusE"
+summac-conv-vitc,SummaC-Conv,meetings,transfer,False,False,False,
+summac-conv-vitc,SummaC-Conv,interviews,fail,True,True,True,
+summac-conv-vitc,SummaC-Conv,dialogue,fail,True,True,True,
+summac-conv-vitc,SummaC-Conv,narrative,transfer,False,False,False,
+infuse,InFusE,news,fail,False,True,False,
+infuse,InFusE,papers,transfer,False,False,False,
+infuse,InFusE,reports,transfer,False,False,False,
+infuse,InFusE,web,transfer,False,False,False,
+infuse,InFusE,meetings,fail,False,True,False,
+infuse,InFusE,interviews,transfer,False,False,False,
+infuse,InFusE,dialogue,fail,True,True,True,
+infuse,InFusE,narrative,fail,True,True,True,
+alignscore-large,AlignScore-large,news,transfer,False,False,False,
+alignscore-large,AlignScore-large,papers,fail,False,True,False,
+alignscore-large,AlignScore-large,reports,transfer,False,False,False,
+alignscore-large,AlignScore-large,web,fail,True,True,True,HHEM-2.1-Open
+alignscore-large,AlignScore-large,meetings,transfer,False,False,False,
+alignscore-large,AlignScore-large,interviews,transfer,False,False,False,
+alignscore-large,AlignScore-large,dialogue,transfer,False,False,False,
+alignscore-large,AlignScore-large,narrative,fail,True,True,True,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,news,fail,False,True,False,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,papers,fail,True,True,True,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,reports,transfer,False,False,False,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,web,fail,True,True,True,FactCG; HHEM-2.1-Open
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,meetings,transfer,False,False,False,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,interviews,transfer,False,False,False,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,dialogue,transfer,False,False,False,
+minicheck-bespoke7b,Bespoke-MiniCheck-7B,narrative,transfer,False,False,False,
+factcg-official,FactCG,news,fail,True,True,True,AlignScore-large
+factcg-official,FactCG,papers,fail,True,True,True,AlignScore-large; InFusE
+factcg-official,FactCG,reports,transfer,False,False,False,
+factcg-official,FactCG,web,fail,True,True,True,HHEM-2.1-Open
+factcg-official,FactCG,meetings,transfer,False,False,False,
+factcg-official,FactCG,interviews,transfer,False,False,False,
+factcg-official,FactCG,dialogue,transfer,False,False,False,
+factcg-official,FactCG,narrative,transfer,False,False,False,
+factcc-chunked,"FactCC, chunked",news,fail,True,True,True,
+factcc-chunked,"FactCC, chunked",papers,transfer,False,False,False,
+factcc-chunked,"FactCC, chunked",reports,transfer,False,False,False,
+factcc-chunked,"FactCC, chunked",web,fail,False,False,False,HHEM-2.1-Open
+factcc-chunked,"FactCC, chunked",meetings,transfer,False,False,False,
+factcc-chunked,"FactCC, chunked",interviews,fail,True,True,True,HHEM-2.1-Open
+factcc-chunked,"FactCC, chunked",dialogue,transfer,False,False,False,
+factcc-chunked,"FactCC, chunked",narrative,fail,True,True,True,
+hhem-2.1-open,HHEM-2.1-Open,news,transfer,False,False,False,
+hhem-2.1-open,HHEM-2.1-Open,papers,fail,True,True,True,InFusE; ROUGE-L
+hhem-2.1-open,HHEM-2.1-Open,reports,fail,False,False,False,InFusE
+hhem-2.1-open,HHEM-2.1-Open,web,transfer,False,False,False,
+hhem-2.1-open,HHEM-2.1-Open,meetings,transfer,False,False,False,
+hhem-2.1-open,HHEM-2.1-Open,interviews,transfer,False,False,False,
+hhem-2.1-open,HHEM-2.1-Open,dialogue,fail,True,True,True,InFusE
+hhem-2.1-open,HHEM-2.1-Open,narrative,transfer,False,False,False,
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,news,transfer,False,False,False,
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,papers,fail,True,True,True,
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,reports,transfer,False,False,False,
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,web,fail,True,True,True,"AlignScore-large; Bespoke-MiniCheck-7B; FactCC, chunked; FactCG; HHEM-2.1-Open"
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,meetings,transfer,False,False,False,
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,interviews,fail,False,False,False,Bespoke-MiniCheck-7B
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,dialogue,fail,False,False,False,FactCG
+judge-qwen3.5-9b-aggrefact,Qwen3.5-9B,narrative,transfer,False,False,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,news,fail,True,True,False,Qwen3.5-9B
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,papers,fail,True,True,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,reports,transfer,False,False,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,web,fail,True,True,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,meetings,transfer,False,False,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,interviews,fail,True,True,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,dialogue,transfer,False,False,False,
+judge-claude-sonnet-5.5-conf,Claude Sonnet 5.5,narrative,transfer,False,False,False,
+lex-rougeL-p,ROUGE-L,news,fail,False,True,False,Qwen3.5-9B
+lex-rougeL-p,ROUGE-L,papers,transfer,False,False,False,
+lex-rougeL-p,ROUGE-L,reports,fail,False,False,False,"AlignScore-large; Bespoke-MiniCheck-7B; FactCC, chunked; FactCG; Qwen3.5-9B"
+lex-rougeL-p,ROUGE-L,web,transfer,False,False,False,
+lex-rougeL-p,ROUGE-L,meetings,fail,False,True,False,Bespoke-MiniCheck-7B; Qwen3.5-9B; SummaC-Conv
+lex-rougeL-p,ROUGE-L,interviews,transfer,False,False,False,
+lex-rougeL-p,ROUGE-L,dialogue,fail,True,True,True,FactCG
+lex-rougeL-p,ROUGE-L,narrative,fail,False,True,False,

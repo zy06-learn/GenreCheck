@@ -1,0 +1,87 @@
+RUN ["~/projects/summary-verification-benchmark/envs/main/bin/python", "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/prepare_annotation_tracks.py", "--raw", "~/projects/summary-verification-benchmark/data/datasets_raw_20261008", "--output", "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011", "--protocol", "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/protocol"]
+processing AggreFact
+processing RAGTruth-Summary
+processing UniSumEval
+processing TofuEval
+processing DiaSumFact
+processing DiverseSumm-LongFormFact
+processing VeriGray
+processing SummEval
+processing ExtEval
+processing LongEval
+{"output": "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011", "elapsed_seconds": 19.6, "datasets": [{"dataset": "AggreFact", "raw_N": 10066, "summary_Supported": 5800, "summary_Unsupported": 4266, "summary_pending": 0, "summary_excluded": 0, "specialized": 0, "sentence_candidates": 0, "sentence_Supported": 0, "sentence_Unsupported": 0, "sentence_pending": 0, "sentence_non_factual": 0, "paired_parents": 0, "A_main": true, "B_main": false, "error_type_main": false, "domains": {"news": 10066}}, {"dataset": "RAGTruth-Summary", "raw_N": 5658, "summary_Supported": 3971, "summary_Unsupported": 1686, "summary_pending": 0, "summary_excluded": 1, "specialized": 0, "sentence_candidates": 30747, "sentence_Supported": 28177, "sentence_Unsupported": 1949, "sentence_pending": 621, "sentence_non_factual": 0, "paired_parents": 5107, "A_main": true, "B_main": true, "error_type_main": true, "domains": {"news": 5658}}, {"dataset": "UniSumEval", "raw_N": 2025, "summary_Supported": 1387, "summary_Unsupported": 441, "summary_pending": 0, "summary_excluded": 197, "specialized": 0, "sentence_candidates": 8133, "sentence_Supported": 7456, "sentence_Unsupported": 642, "sentence_pending": 35, "sentence_non_factual": 0, "paired_parents": 1794, "A_main": true, "B_main": true, "error_type_main": true, "domains": {"news": 225, "lifestyle": 225, "sci-fiction": 225, "medical_literature": 225, "report": 225, "interview": 225, "meeting": 225, "dailylife": 225, "booking": 225}}, {"dataset": "TofuEval", "raw_N": 1777, "summary_Supported": 1097, "summary_Unsupported": 680, "summary_pending": 0, "summary_excluded": 0, "specialized": 0, "sentence_candidates": 4947, "sentence_Supported": 3968, "sentence_Unsupported": 963, "sentence_pending": 16, "sentence_non_factual": 0, "paired_parents": 1761, "A_main": true, "B_main": true, "error_type_main": true, "domains": {"interview": 893, "meeting": 884}}, {"dataset": "DiaSumFact", "raw_N": 475, "summary_Supported": 185, "summary_Unsupported": 290, "summary_pending": 0, "summary_excluded": 0, "specialized": 0, "sentence_candidates": 1340, "sentence_Supported": 844, "sentence_Unsupported": 481, "sentence_pending": 15, "sentence_non_factual": 0, "paired_parents": 0, "A_main": false, "B_main": false, "error_type_main": true, "domains": {"dialogue_or_released_meeting_snippet": 475}}, {"dataset": "DiverseSumm-LongFormFact", "raw_N": 377, "summary_Supported": 289, "summary_Unsupported": 84, "summary_pending": 0, "summary_excluded": 4, "specialized": 0, "sentence_candidates": 2852, "sentence_Supported": 2700, "sentence_Unsupported": 69, "sentence_pending": 83, "sentence_non_factual": 0, "paired_parents": 300, "A_main": true, "B_main": true, "error_type_main": false, "domains": {"news": 377}}, {"dataset": "VeriGray", "raw_N": 412, "summary_Supported": 136, "summary_Unsupported": 272, "summary_pending": 3, "summary_excluded": 1, "specialized": 0, "sentence_candidates": 2044, "sentence_Supported": 1462, "sentence_Unsupported": 473, "sentence_pending": 83, "sentence_non_factual": 26, "paired_parents": 0, "A_main": false, "B_main": false, "error_type_main": false, "domains": {"unknown": 412}}, {"dataset": "SummEval", "raw_N": 1600, "summary_Supported": 0, "summary_Unsupported": 0, "summary_pending": 0, "summary_excluded": 0, "specialized": 1600, "sentence_candidates": 0, "sentence_Supported": 0, "sentence_Unsupported": 0, "sentence_pending": 0, "sentence_non_factual": 0, "paired_parents": 0, "A_main": false, "B_main": false, "error_type_main": false, "domains": {"news": 1600}}, {"dataset": "ExtEval", "raw_N": 1600, "summary_Supported": 0, "summary_Unsupported": 0, "summary_pending": 0, "summary_excluded": 0, "specialized": 1600, "sentence_candidates": 0, "sentence_Supported": 0, "sentence_Unsupported": 0, "sentence_pending": 0, "sentence_non_factual": 0, "paired_parents": 0, "A_main": false, "B_main": false, "error_type_main": false, "domains": {"news": 1600}}, {"dataset": "LongEval", "raw_N": 120, "summary_Supported": 0, "summary_Unsupported": 0, "summary_pending": 0, "summary_excluded": 0, "specialized": 120, "sentence_candidates": 0, "sentence_Supported": 0, "sentence_Unsupported": 0, "sentence_pending": 0, "sentence_non_factual": 0, "paired_parents": 0, "A_main": false, "B_main": false, "error_type_main": false, "domains": {"scientific": 60, "narrative": 60}}]}
+RUN ["~/projects/summary-verification-benchmark/envs/main/bin/python", "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/validate_annotation_tracks.py", "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011"]
+{
+  "status": "PASS",
+  "checks": {
+    "artifact_hash_matches_manifest": 45,
+    "raw_file_hash_unchanged": 10,
+    "raw_unique_parent_id": 24110,
+    "registry_unique_parent_id": 24110,
+    "raw_D_S_and_annotation_exactly_preserved": 24110,
+    "parsed_raw_record_hash_matches": 24110,
+    "source_count_correct": 24110,
+    "all_raw_records_have_registry_disposition": 1,
+    "all_records_have_exactly_one_disposition": 1,
+    "all_197_generation_failures_excluded": 1,
+    "unique_target_id": 50063,
+    "target_D_and_full_S_preserved": 50063,
+    "target_character_range_valid": 50061,
+    "target_range_slices_exact_text": 50061,
+    "target_and_native_text_whitespace_equivalent": 50061,
+    "binary_target_has_no_unresolved_reasons": 49184,
+    "binary_target_is_located": 49184,
+    "Uni_native_unit_exact": 8133,
+    "sentence_gold_native_direction_correct": 19058,
+    "Tofu_native_unit_exact": 4947,
+    "Dia_native_unit_exact": 1340,
+    "Diverse_native_unit_exact": 2852,
+    "Veri_native_annotation_and_old_range_exact": 2044,
+    "Veri_state_alias_preserves_raw_spelling": 2044,
+    "all_2072_RAG_spans_preserved": 1,
+    "RAG_span_text_and_range_exact": 2072,
+    "RAG_span_native_payload_preserved": 2072,
+    "RAG_overlap_recomputed": 2072,
+    "implicit_true_strict_D_boundary": 175,
+    "RAG_cross_sentence_not_mechanically_labelled": 36,
+    "Agg_native_summary_label_direction": 10066,
+    "RAG_native_annotation_units_count_spans_not_sentences": 5658,
+    "RAG_error_implies_summary_Unsupported": 1686,
+    "no_binary_gold_in_specialized_resources": 3320,
+    "paired_target_IDs_complete": 8962,
+    "paired_sentence_units_reconstruct_complete_summary": 8962,
+    "paired_all_targets_labelled_or_native_no_fact": 8962,
+    "paired_A_equals_aggregation_of_native_B": 8962,
+    "verifier_inputs_have_only_whitelisted_fields": 69786,
+    "verifier_inputs_preserve_D_full_S": 69786,
+    "model_inputs_no_redundant_IDs": 2,
+    "model_inputs_cover_eligible_and_required_NoFact_targets": 2,
+    "target_markers_use_exact_offsets": 49202,
+    "every_error_type_registered": 4735,
+    "grounding_mapping_exact_frozen_dictionary": 4735,
+    "semantic_mapping_exact_frozen_dictionary": 4735,
+    "Dia_intrinsic_extrinsic_not_used_to_invent_grounding": 553,
+    "error_membership_unique_within_group": 371674,
+    "error_membership_uses_own_level_gold": 371674,
+    "error_controls_are_Supported_at_same_level": 354880,
+    "type_negative_has_reliable_own_type": 16794,
+    "all_17_LongEval_multi_matches_preserved_as_ambiguous": 1,
+    "LongEval_no_guessed_binary_gold": 1
+  },
+  "raw_records": 24110,
+  "sentence_candidates": 50063,
+  "paired_parents": 8962,
+  "RAG_spans": 2072,
+  "LongEval_units": 2756,
+  "no_verifier_executed": true,
+  "limitations": [
+    "Automatic text boundary screening does not prove grammatical or semantic completeness. Flagged cases remain excluded pending review.",
+    "Assistant case review is not new expert factual annotation.",
+    "No model scores, quality rankings, latency, or measured cost produced."
+  ]
+}
+RUN ["~/projects/summary-verification-benchmark/envs/main/bin/python", "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/finalize_annotation_tracks.py", "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011"]
+{"status": "prepared_and_integrity_validated", "Track_A_main": 19701, "Track_B_main": 45924, "paired_parents": 8962, "case_bundle_parents": 70, "real_error_examples": 24, "no_verifier_executed": true, "assistant_case_review_status": "pending_separate_reading_notes", "limitations": ["Sentence boundary audit is conservative automatic screening, not exhaustive linguistic certification.", "Sparse or absent mechanism groups remain sparse or absent."]}
+RUN ["~/projects/summary-verification-benchmark/envs/main/bin/python", "~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/audit_annotation_delivery.py", "~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011"]
+{"status": "PASS", "dimension_index_rows": 283412, "primary_memberships": {"dimension1|summary": 19701, "dimension4|summary": 19701, "dimension2|summary": 9726, "dimension3|summary": 9635, "dimension1|sentence": 45924, "dimension2|sentence": 44464, "dimension3|sentence": 45924, "dimension4|sentence": 45924}, "formal_native_error_examples": 21, "case_bundle_parents": 70, "case_bundle_datasets": 10, "specialized_native_counts_preserved": true, "ExtEval_copy_statistics_included": true, "no_verifier_executed": true, "limitations": ["Native problem fields and votes are descriptive, not new strict binary ground truth."]}
+ALL_STAGES_PASS

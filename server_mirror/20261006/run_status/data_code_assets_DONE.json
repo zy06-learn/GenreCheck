@@ -1,0 +1,1189 @@
+{
+  "status": "complete",
+  "started_unix": 1791282846.0200634,
+  "manifest_sha256": "1acf3b91fcbe33c05f9de476412e94c815ebe8b0ef008072bf0239fbd63c0347",
+  "scope": "download and hash verification only; no install, no inference",
+  "repos": [
+    {
+      "id": "UniSumEval",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/DISL-Lab__UniSumEval-v1.0",
+      "head": "baed9de4c2bcc6db7cc49cfd9e9c2369c77d7b00",
+      "worktree_clean": true,
+      "tracked_files": 15,
+      "tracked_bytes": 64044484,
+      "verified_files": [
+        {
+          "path": "data/unisumeval_faithfulness.jsonl",
+          "bytes": 27970212,
+          "sha256": "ddf191d1c284c4a5c8d0b203622f2191719f001ce72bb7e023826894b356397b"
+        }
+      ]
+    },
+    {
+      "id": "RAGTruth",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/ParticleMedia__RAGTruth",
+      "head": "c103204b9ce28d6bbad859304bf30de72b8ed8fe",
+      "worktree_clean": true,
+      "tracked_files": 12,
+      "tracked_bytes": 36899928,
+      "verified_files": [
+        {
+          "path": "dataset/response.jsonl",
+          "bytes": 21458735,
+          "sha256": "e4c2e4ac24fff676d8984cc61c35d791612fadc58015335d97dd632375e18073"
+        },
+        {
+          "path": "dataset/source_info.jsonl",
+          "bytes": 15117971,
+          "sha256": "0dffc26ea9f3c1c3d7c7e8336b56ef1646e3cec876edffcca3c9c624d12d578b"
+        }
+      ]
+    },
+    {
+      "id": "LongEval",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/martiansideofthemoon__longeval-summarization",
+      "head": "b52bbb1c921dbec42ecd9fa0b752685568fcfee4",
+      "worktree_clean": true,
+      "tracked_files": 60,
+      "tracked_bytes": 3336265,
+      "verified_files": [
+        {
+          "path": "data/pubmed_summaries/beam_3.jsonl",
+          "bytes": 990147,
+          "sha256": "1802122e13337fa3e48b7ef332f8bf0bbbd66eb4131e3e76160b55eb856ba178"
+        },
+        {
+          "path": "data/pubmed_summaries/beam_3_block_6_gram.jsonl",
+          "bytes": 958078,
+          "sha256": "883f310ebd407c45577f0924e5f9393847e4042f3130c1a089911d8da885fac2"
+        },
+        {
+          "path": "longeval/results_utils.py",
+          "bytes": 12974,
+          "sha256": "be184e7201d867bb889e4ee229d3e8d0fc34f198547fe28ec9e23f30fe7af60a"
+        }
+      ]
+    },
+    {
+      "id": "DiverseSumm-LongFormFact",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/meetdavidwan__longformfact",
+      "head": "0525fb638db4b212b52250274e043323d172b6cd",
+      "worktree_clean": true,
+      "tracked_files": 67,
+      "tracked_bytes": 63161425,
+      "verified_files": [
+        {
+          "path": "data/metric_benchmark/diversesumm.jsonl",
+          "bytes": 35027686,
+          "sha256": "7a637da2bd8959d59273ca39d3f96ead9caf3a2e9d99f947ce6f3a47d5ac9a74"
+        }
+      ]
+    },
+    {
+      "id": "DiverseSumm-original",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/salesforce__DiverseSumm",
+      "head": "42f22e34f3ad4a99072820eb0a3b0eb0697822ce",
+      "worktree_clean": true,
+      "tracked_files": 16,
+      "tracked_bytes": 12998568,
+      "verified_files": []
+    },
+    {
+      "id": "BUMP",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/dataminr-ai__BUMP",
+      "head": "86327f14b9e0c16a364a3793b8a622dc703d22fd",
+      "worktree_clean": true,
+      "tracked_files": 9,
+      "tracked_bytes": 6531130,
+      "verified_files": [
+        {
+          "path": "data/task1_dataset.json",
+          "bytes": 3852954,
+          "sha256": "419c37fde3408755fa6b639ec35bde0261fba6e3840cad70a74b4af5603c0af3"
+        },
+        {
+          "path": "data/task2_dataset.json",
+          "bytes": 1060175,
+          "sha256": "b4b03a80a17a5d61f729589f5933f2d90158393b61b1927547b398f63012b47e"
+        }
+      ]
+    },
+    {
+      "id": "SummEval",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/Yale-LILY__SummEval",
+      "head": "81b59ad53d63cb6009764240853c91235a44e238",
+      "worktree_clean": true,
+      "tracked_files": 206,
+      "tracked_bytes": 63456917,
+      "verified_files": [
+        {
+          "path": "README.md",
+          "bytes": 15134,
+          "sha256": "5de6b266c252b00c722d33d6745c45647bf6512f993f2137637547e60c7df474"
+        }
+      ]
+    },
+    {
+      "id": "SummaC",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/tingofurro__summac",
+      "head": "c1f3da93cd074c24d8033eb27a88b5a7cc5c08fa",
+      "worktree_clean": true,
+      "tracked_files": 20,
+      "tracked_bytes": 213227,
+      "verified_files": []
+    },
+    {
+      "id": "MiniCheck",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/Liyan06__MiniCheck",
+      "head": "b58b9fa69acbd1015ec970fa65dd752413a053d2",
+      "worktree_clean": true,
+      "tracked_files": 19,
+      "tracked_bytes": 1758992,
+      "verified_files": []
+    },
+    {
+      "id": "FactCG",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/derenlei__FactCG",
+      "head": "41f185413312ed9b3904ec03963fe899693498e0",
+      "worktree_clean": true,
+      "tracked_files": 32,
+      "tracked_bytes": 50244506,
+      "verified_files": []
+    },
+    {
+      "id": "AlignScore",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/yuh-zha__AlignScore",
+      "head": "a0936d5afee642a46b22f6c02a163478447aa493",
+      "worktree_clean": true,
+      "tracked_files": 16,
+      "tracked_bytes": 709029,
+      "verified_files": []
+    },
+    {
+      "id": "QAFactEval",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/salesforce__QAFactEval",
+      "head": "01177f11cc05f8b3e75511a0cfa54bac19324d09",
+      "worktree_clean": true,
+      "tracked_files": 12,
+      "tracked_bytes": 32738,
+      "verified_files": []
+    },
+    {
+      "id": "FENICE",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/Babelscape__FENICE",
+      "head": "9741ec41996f1bf75825d7cdf29e931a066ce4f0",
+      "worktree_clean": true,
+      "tracked_files": 28,
+      "tracked_bytes": 93180001,
+      "verified_files": []
+    },
+    {
+      "id": "FineSurE",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/DISL-Lab__FineSurE-ACL24",
+      "head": "a914583e3fa3941820a3b60531e178b5b6599903",
+      "worktree_clean": true,
+      "tracked_files": 20,
+      "tracked_bytes": 47807102,
+      "verified_files": []
+    },
+    {
+      "id": "RefChecker",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/amazon-science__RefChecker",
+      "head": "1df1b25cee792ba2b171302e31ca4f768bd67703",
+      "worktree_clean": true,
+      "tracked_files": 95,
+      "tracked_bytes": 6370146,
+      "verified_files": []
+    },
+    {
+      "id": "Newsroom-coverage-density",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/code/methods/lil-lab__newsroom",
+      "head": "545391bb1f164c115e2df4c2977adda70db1b463",
+      "worktree_clean": true,
+      "tracked_files": 80,
+      "tracked_bytes": 6819855,
+      "verified_files": []
+    },
+    {
+      "id": "DiverSumm",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/repos/HJZnlp__Infuse",
+      "head": "fa176ba801fca785a9c1ae1b157cbd7a19696fba",
+      "worktree_clean": true,
+      "tracked_files": 6,
+      "tracked_bytes": 16837209,
+      "verified_files": [
+        {
+          "path": "DiverSumm.csv",
+          "bytes": 10415669,
+          "sha256": "a286aedb92e741ba8abb3bc06bc66fd5cc24667f84fa51b7668db023052646d7"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_coarse/project-2-at-2022-10-05-17-06-a485f322.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_coarse/project-2-at-2022-10-05-17-06-a485f322.json",
+      "origin": "already_verified",
+      "bytes": 738997,
+      "sha256": "508f53a32d460d4ebde16b7457ed6b888e115169852139a143fba5bbb1990f8a",
+      "expected_sha256": "508f53a32d460d4ebde16b7457ed6b888e115169852139a143fba5bbb1990f8a"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_coarse/project-2-at-2022-10-07-11-23-ad046f4d.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_coarse/project-2-at-2022-10-07-11-23-ad046f4d.json",
+      "origin": "already_verified",
+      "bytes": 736074,
+      "sha256": "bdda1213bdf1635d861ea4b58f67909490f9f667d8d22a8a7a9ac663c6acfade",
+      "expected_sha256": "bdda1213bdf1635d861ea4b58f67909490f9f667d8d22a8a7a9ac663c6acfade"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_coarse/project-9-at-2022-10-05-17-06-391b36b8.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_coarse/project-9-at-2022-10-05-17-06-391b36b8.json",
+      "origin": "already_verified",
+      "bytes": 739294,
+      "sha256": "4744ce2b1caf292381af084617d020eb435952ecbdbe94fc2d18418e4698e845",
+      "expected_sha256": "4744ce2b1caf292381af084617d020eb435952ecbdbe94fc2d18418e4698e845"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365657_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365657_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 21877416,
+      "sha256": "6b5e315582a37ba4cd22425f833e5618365a0462c1259f7daeb6999c29d7d084",
+      "expected_sha256": "6b5e315582a37ba4cd22425f833e5618365a0462c1259f7daeb6999c29d7d084"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365660_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365660_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 5319561,
+      "sha256": "1bfc22916090670025eb9602c45c7c23ac367b06fbda8e027c39ef7e8db70eda",
+      "expected_sha256": "1bfc22916090670025eb9602c45c7c23ac367b06fbda8e027c39ef7e8db70eda"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365661_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365661_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 7922784,
+      "sha256": "7ca013e91d6ab24474e5f58109ed35b0123b4839403ab63e69e4bf2393d7dff7",
+      "expected_sha256": "7ca013e91d6ab24474e5f58109ed35b0123b4839403ab63e69e4bf2393d7dff7"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365662_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365662_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 6802700,
+      "sha256": "a8c16aa963ad2b2adb14dcad62843aa61c3f78f36ce44f98bf746cf49bfb4fcc",
+      "expected_sha256": "a8c16aa963ad2b2adb14dcad62843aa61c3f78f36ce44f98bf746cf49bfb4fcc"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365663_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365663_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 1262582,
+      "sha256": "dbbeccb68fd4532631d661d3d925ef76e48734cf8357d9cb76860da22e939f13",
+      "expected_sha256": "dbbeccb68fd4532631d661d3d925ef76e48734cf8357d9cb76860da22e939f13"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365664_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365664_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 5534146,
+      "sha256": "b004b07d20e19e794aba02dcb8f90a367008bf121dd5a8b464eaf2391e214052",
+      "expected_sha256": "b004b07d20e19e794aba02dcb8f90a367008bf121dd5a8b464eaf2391e214052"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365665_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365665_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 2763045,
+      "sha256": "489ebb6ddebe06db96db07747fa9fe91a347618d6dd7df204cd2e1dd15437a50",
+      "expected_sha256": "489ebb6ddebe06db96db07747fa9fe91a347618d6dd7df204cd2e1dd15437a50"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365666_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365666_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 6341377,
+      "sha256": "ed89200b66bd6339a2e8f2947648c67f4fa3c80f2c3e4188b78085b3ce0404e6",
+      "expected_sha256": "ed89200b66bd6339a2e8f2947648c67f4fa3c80f2c3e4188b78085b3ce0404e6"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365667_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365667_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 15568234,
+      "sha256": "556dec8686e1a71b3dbbb6599ba39d7e394fd3f17629e16c7c42cf078303ae5a",
+      "expected_sha256": "556dec8686e1a71b3dbbb6599ba39d7e394fd3f17629e16c7c42cf078303ae5a"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_block_fine/Batch_365668_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_block_fine/Batch_365668_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 845394,
+      "sha256": "439d7367f21c2f53dec928ef25b67baf9b8c0b24e9ac9adca8254f8f6aaaed6c",
+      "expected_sha256": "439d7367f21c2f53dec928ef25b67baf9b8c0b24e9ac9adca8254f8f6aaaed6c"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_coarse/project-1-at-2022-09-30-01-19-adf3a4ad.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_coarse/project-1-at-2022-09-30-01-19-adf3a4ad.json",
+      "origin": "already_verified",
+      "bytes": 571820,
+      "sha256": "79db9efa4171138d87740fd039e65c86366535f75541f8eb048bb1b4d9acc6e0",
+      "expected_sha256": "79db9efa4171138d87740fd039e65c86366535f75541f8eb048bb1b4d9acc6e0"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_coarse/project-1-at-2022-09-30-01-20-2db59964.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_coarse/project-1-at-2022-09-30-01-20-2db59964.json",
+      "origin": "already_verified",
+      "bytes": 569408,
+      "sha256": "3654df9eb13694642d5e664a9fc19bd5f036a3b0bc6317dfa34a41f42f558599",
+      "expected_sha256": "3654df9eb13694642d5e664a9fc19bd5f036a3b0bc6317dfa34a41f42f558599"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_coarse/project-7-at-2022-09-30-01-19-8910e624.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_coarse/project-7-at-2022-09-30-01-19-8910e624.json",
+      "origin": "already_verified",
+      "bytes": 571197,
+      "sha256": "deffe3720c4ceb99e949de1d78b9593eae2b26a96db8f303b8340baaf017ebce",
+      "expected_sha256": "deffe3720c4ceb99e949de1d78b9593eae2b26a96db8f303b8340baaf017ebce"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365177_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365177_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 5817605,
+      "sha256": "344a378040f7daab4b7eb38c05501ac82eb7182043691f6bdb32e7bb51f4eaa9",
+      "expected_sha256": "344a378040f7daab4b7eb38c05501ac82eb7182043691f6bdb32e7bb51f4eaa9"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365178_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365178_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 8376304,
+      "sha256": "17fb327810f9c1db88033c2f130843c70348e2d9bc8d3552dae82a7355ee7ef6",
+      "expected_sha256": "17fb327810f9c1db88033c2f130843c70348e2d9bc8d3552dae82a7355ee7ef6"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365179_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365179_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 4433720,
+      "sha256": "c53f15019e306a30cd1345dbc80f5b3be835bddf8a32e8b1ba99a777f5998faf",
+      "expected_sha256": "c53f15019e306a30cd1345dbc80f5b3be835bddf8a32e8b1ba99a777f5998faf"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365180_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365180_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 6153405,
+      "sha256": "b3ceba69a703be82687fd0fa813491544490e6b177f6d39965767d71e9995c05",
+      "expected_sha256": "b3ceba69a703be82687fd0fa813491544490e6b177f6d39965767d71e9995c05"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365181_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365181_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 936660,
+      "sha256": "52e6d05ee41ce56944b3988d8ec766f59218313fc9c4bb502780c6e8317de4e4",
+      "expected_sha256": "52e6d05ee41ce56944b3988d8ec766f59218313fc9c4bb502780c6e8317de4e4"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365182_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365182_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 4634253,
+      "sha256": "7e42e99b8734848da61a807ba481633f92894219a7a1b6b6c4df6cd1441bb35e",
+      "expected_sha256": "7e42e99b8734848da61a807ba481633f92894219a7a1b6b6c4df6cd1441bb35e"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365183_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365183_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 14425637,
+      "sha256": "1a3f4e736b6535fb8fb883b491ed090dda6b006318bbe948fcf2e90ce8a1a06e",
+      "expected_sha256": "1a3f4e736b6535fb8fb883b491ed090dda6b006318bbe948fcf2e90ce8a1a06e"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365184_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365184_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 10410063,
+      "sha256": "6fb926ce7ba938fffc5663a2b6ee9c906db0d2bbfb6ad503a9602f13dc9e004f",
+      "expected_sha256": "6fb926ce7ba938fffc5663a2b6ee9c906db0d2bbfb6ad503a9602f13dc9e004f"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365185_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365185_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 8031617,
+      "sha256": "88b605ccee59d91d0d06d6531e8e73fa930ff74b156d145f915691e9c2bb7d22",
+      "expected_sha256": "88b605ccee59d91d0d06d6531e8e73fa930ff74b156d145f915691e9c2bb7d22"
+    },
+    {
+      "id": "LongEval-drive/pubmed_annotations/pubmed_fine/Batch_365186_batch_results.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/pubmed_annotations/pubmed_fine/Batch_365186_batch_results.csv",
+      "origin": "already_verified",
+      "bytes": 13871219,
+      "sha256": "af1bfc7aa8bd16114312fd71eb5ea8e186cf2c338bc4b694834a768d44877297",
+      "expected_sha256": "af1bfc7aa8bd16114312fd71eb5ea8e186cf2c338bc4b694834a768d44877297"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_coarse/all-human-responses.jsonl",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_coarse/all-human-responses.jsonl",
+      "origin": "already_verified",
+      "bytes": 1145030,
+      "sha256": "fdefc51dae186097b35d09af1e9e355c19e422d4291a9899d2e7adcc87024f02",
+      "expected_sha256": "fdefc51dae186097b35d09af1e9e355c19e422d4291a9899d2e7adcc87024f02"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_coarse/test.jsonl",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_coarse/test.jsonl",
+      "origin": "already_verified",
+      "bytes": 3073030,
+      "sha256": "5e758cb21fdc9dc0933d8fe1ece0de06b96dfd7b79f03c55e821dd050482dcc8",
+      "expected_sha256": "5e758cb21fdc9dc0933d8fe1ece0de06b96dfd7b79f03c55e821dd050482dcc8"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_30004_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_30004_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 3641062,
+      "sha256": "43428194bc13048e9ef4d6a0212fbee39f31ab5629aefe02af5c66900096275a",
+      "expected_sha256": "43428194bc13048e9ef4d6a0212fbee39f31ab5629aefe02af5c66900096275a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_30004_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_30004_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 3635334,
+      "sha256": "89e9d272e2045ba22066e2bbb4afa814ce1293a1dbea65f0a64f3352a98ef602",
+      "expected_sha256": "89e9d272e2045ba22066e2bbb4afa814ce1293a1dbea65f0a64f3352a98ef602"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_30004_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_30004_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 3706789,
+      "sha256": "c4cfb528b319edeaf3670b1c7acae0edd202047255f41ee27ce5151cba8ca464",
+      "expected_sha256": "c4cfb528b319edeaf3670b1c7acae0edd202047255f41ee27ce5151cba8ca464"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32667_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32667_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 4181132,
+      "sha256": "17e5dfb519a22a4742cecbf9ed7d53db6cece534c98924247efd983f51dfff1e",
+      "expected_sha256": "17e5dfb519a22a4742cecbf9ed7d53db6cece534c98924247efd983f51dfff1e"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32667_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32667_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 4111000,
+      "sha256": "f2b2216908f5402f4b4fe9ac4434fdb107191342a2fa70aa9b2e144a5db6c3a4",
+      "expected_sha256": "f2b2216908f5402f4b4fe9ac4434fdb107191342a2fa70aa9b2e144a5db6c3a4"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32667_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32667_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 4182599,
+      "sha256": "4e35f0d0a43aa9e29a1592c7d995f4a73662c74f0bc2ff527b4b7597de358927",
+      "expected_sha256": "4e35f0d0a43aa9e29a1592c7d995f4a73662c74f0bc2ff527b4b7597de358927"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32744_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32744_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 6673178,
+      "sha256": "1b6ad5bfd0ca93b253e21fefd248dbb8ed38452580484b2c940dd7613f1ac8e9",
+      "expected_sha256": "1b6ad5bfd0ca93b253e21fefd248dbb8ed38452580484b2c940dd7613f1ac8e9"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32744_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32744_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 6660498,
+      "sha256": "da8c356d562a1f16d5620d83fcee1d4a8bccf129bc589756c077c99ffb4f6df3",
+      "expected_sha256": "da8c356d562a1f16d5620d83fcee1d4a8bccf129bc589756c077c99ffb4f6df3"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_32744_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_32744_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 6666091,
+      "sha256": "02eac71a7f88b998f3bd242d8ba72d2174debb9e735fbb4e8b5060edd34f3097",
+      "expected_sha256": "02eac71a7f88b998f3bd242d8ba72d2174debb9e735fbb4e8b5060edd34f3097"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_48513_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_48513_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5329180,
+      "sha256": "cd640f7ed9c1c3e784a364d2308a567b9d901039c8bc15995f39a692837b547f",
+      "expected_sha256": "cd640f7ed9c1c3e784a364d2308a567b9d901039c8bc15995f39a692837b547f"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_48513_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_48513_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5230454,
+      "sha256": "a669b4a401f23828b28af5e958d9fd029986092b8f9eeb3997050f8f29621c49",
+      "expected_sha256": "a669b4a401f23828b28af5e958d9fd029986092b8f9eeb3997050f8f29621c49"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_48513_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_48513_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5324928,
+      "sha256": "50024803cc41ffb24854a83477550b87bd641c6c637a36b4c9932cca4aa0d95b",
+      "expected_sha256": "50024803cc41ffb24854a83477550b87bd641c6c637a36b4c9932cca4aa0d95b"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49838_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49838_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5263610,
+      "sha256": "3b344275fad53a87500ce3f022059255b0f49c3a2a0ece3277f85744453d5246",
+      "expected_sha256": "3b344275fad53a87500ce3f022059255b0f49c3a2a0ece3277f85744453d5246"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49838_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49838_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5168640,
+      "sha256": "8a89fe35126b1da1514fa5b0b4c8215e74b85984c9ce867bbdc68810a989ed3d",
+      "expected_sha256": "8a89fe35126b1da1514fa5b0b4c8215e74b85984c9ce867bbdc68810a989ed3d"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49838_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49838_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5266030,
+      "sha256": "151ba402e776e087970fc24ebf46e32d96bb4ead4d56f307f827c446e5d1b07f",
+      "expected_sha256": "151ba402e776e087970fc24ebf46e32d96bb4ead4d56f307f827c446e5d1b07f"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49901_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49901_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 4551425,
+      "sha256": "da08c0fcde65fbface6f66bbf4dd74cbdffec8ca7a3e2833750774bcc14620c2",
+      "expected_sha256": "da08c0fcde65fbface6f66bbf4dd74cbdffec8ca7a3e2833750774bcc14620c2"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49901_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49901_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 4546356,
+      "sha256": "556b21c7212fef5997aa128d32ca06e68ca2682175443256f5c187b096f05f04",
+      "expected_sha256": "556b21c7212fef5997aa128d32ca06e68ca2682175443256f5c187b096f05f04"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_49901_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_49901_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 4551367,
+      "sha256": "a5da9fd51bd957933716eedb55cfe0d11014b287a41d6344d81b8dfa71c51220",
+      "expected_sha256": "a5da9fd51bd957933716eedb55cfe0d11014b287a41d6344d81b8dfa71c51220"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50802_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50802_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5988785,
+      "sha256": "4138f25a9e9a9d482c17da508cc2e252c59fb9b0f29e2bf4b1741706275aa0fd",
+      "expected_sha256": "4138f25a9e9a9d482c17da508cc2e252c59fb9b0f29e2bf4b1741706275aa0fd"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50802_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50802_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5983126,
+      "sha256": "9636b85ea569a472aa68d37c6c9a193dd430320fce9f20970d6763b6350f4bb4",
+      "expected_sha256": "9636b85ea569a472aa68d37c6c9a193dd430320fce9f20970d6763b6350f4bb4"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50802_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50802_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5886148,
+      "sha256": "8b1499cfade9cb001e8fb48be750f5150fcaef2a3688823e6549c49b63c06c96",
+      "expected_sha256": "8b1499cfade9cb001e8fb48be750f5150fcaef2a3688823e6549c49b63c06c96"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50827_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50827_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 6337148,
+      "sha256": "b971b3b91796f95e39cad89b77ee8519efd8e09750778995a76208301ce1592b",
+      "expected_sha256": "b971b3b91796f95e39cad89b77ee8519efd8e09750778995a76208301ce1592b"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50827_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50827_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 6326461,
+      "sha256": "7c61557f400a825cb742124fa668087c6f8472e0dc4d0ebffde6726759a6a93e",
+      "expected_sha256": "7c61557f400a825cb742124fa668087c6f8472e0dc4d0ebffde6726759a6a93e"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50827_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50827_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 6324196,
+      "sha256": "0b6f9c73adfd9e22a93105837a176b2d4b7f9b62d108647f3d67383ad903ba3b",
+      "expected_sha256": "0b6f9c73adfd9e22a93105837a176b2d4b7f9b62d108647f3d67383ad903ba3b"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50998.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50998.csv",
+      "origin": "already_verified",
+      "bytes": 30695144,
+      "sha256": "978aed5098f1fb53247520d1eb88ce20492edb84d4af02055d77d75a4339315d",
+      "expected_sha256": "978aed5098f1fb53247520d1eb88ce20492edb84d4af02055d77d75a4339315d"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50998_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50998_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 2104594,
+      "sha256": "e37247445249c80b0e9eef91c8e3ea349d86791e5d976af50ed0d1dfc32b4e7d",
+      "expected_sha256": "e37247445249c80b0e9eef91c8e3ea349d86791e5d976af50ed0d1dfc32b4e7d"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50998_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50998_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 2098652,
+      "sha256": "09ccac5c2648297ac7bbd4be4a57ea6456503863e8499b91e1260d7a31321c54",
+      "expected_sha256": "09ccac5c2648297ac7bbd4be4a57ea6456503863e8499b91e1260d7a31321c54"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_50998_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_50998_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 2099085,
+      "sha256": "de873b6865ae06cc0b795e84515ad53bee9c35e8a7a53333e68c314447a2f816",
+      "expected_sha256": "de873b6865ae06cc0b795e84515ad53bee9c35e8a7a53333e68c314447a2f816"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51152.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51152.csv",
+      "origin": "already_verified",
+      "bytes": 22941825,
+      "sha256": "e8ebaeaff6806869a399ba2dfa84b22fb53ed3418cb4fd500c733c9e26034ebc",
+      "expected_sha256": "e8ebaeaff6806869a399ba2dfa84b22fb53ed3418cb4fd500c733c9e26034ebc"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51152_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51152_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 2124874,
+      "sha256": "2192f7843450d698b3788ae84b3af94c8fa9320cce123130917ca0fb41c238b5",
+      "expected_sha256": "2192f7843450d698b3788ae84b3af94c8fa9320cce123130917ca0fb41c238b5"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51152_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51152_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 2125277,
+      "sha256": "c64e47fda42d74727153e1bb9fd28f6bd99451e354466e19e68b7f80ffc4901a",
+      "expected_sha256": "c64e47fda42d74727153e1bb9fd28f6bd99451e354466e19e68b7f80ffc4901a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51152_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51152_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 2126228,
+      "sha256": "aebdd74c75296e0854e571d17b7bea2c89c259d2f6120c4b80ef09692171023a",
+      "expected_sha256": "aebdd74c75296e0854e571d17b7bea2c89c259d2f6120c4b80ef09692171023a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51167_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51167_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5933513,
+      "sha256": "1cdb8cfca74876c1ca77c2ba1868ce07bcb61583e8374cc4f875311356657c2c",
+      "expected_sha256": "1cdb8cfca74876c1ca77c2ba1868ce07bcb61583e8374cc4f875311356657c2c"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51167_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51167_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5929747,
+      "sha256": "3438d34408478629fab3c6409bf5874c8ced47a9ec7af7876e17239c601b9a52",
+      "expected_sha256": "3438d34408478629fab3c6409bf5874c8ced47a9ec7af7876e17239c601b9a52"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_51167_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_51167_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5925032,
+      "sha256": "6d660e812585cd316435d9bd47e7a973d032327150939f6de3365f97e74906a4",
+      "expected_sha256": "6d660e812585cd316435d9bd47e7a973d032327150939f6de3365f97e74906a4"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_61198_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_61198_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5122525,
+      "sha256": "15bb5822a6ee2f983284bd6703905b781d6a413eb0470a4fd2048e9d97debc08",
+      "expected_sha256": "15bb5822a6ee2f983284bd6703905b781d6a413eb0470a4fd2048e9d97debc08"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_61198_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_61198_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5113167,
+      "sha256": "d57ee7169fd206120e1a54b229f0ba7197e4ef5e47a037d6ee1127bfc2cfa7db",
+      "expected_sha256": "d57ee7169fd206120e1a54b229f0ba7197e4ef5e47a037d6ee1127bfc2cfa7db"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_61198_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_61198_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5115395,
+      "sha256": "209234958b0811a72a9589ca5945f01608a31a9d4d3be1d923dfe3d5ed944661",
+      "expected_sha256": "209234958b0811a72a9589ca5945f01608a31a9d4d3be1d923dfe3d5ed944661"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62212.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62212.csv",
+      "origin": "already_verified",
+      "bytes": 18461321,
+      "sha256": "3642cda0dd43b4e447eb205db34bb77b261b6d44f404ddeb9e6c0daa5220c565",
+      "expected_sha256": "3642cda0dd43b4e447eb205db34bb77b261b6d44f404ddeb9e6c0daa5220c565"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62212_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62212_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 1970151,
+      "sha256": "12d4cd52f0e6e2dd5e85f8ab6768be9e4ba561bb3bcbafa2d8407dca4dabf37a",
+      "expected_sha256": "12d4cd52f0e6e2dd5e85f8ab6768be9e4ba561bb3bcbafa2d8407dca4dabf37a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62212_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62212_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 1968252,
+      "sha256": "9344b5291474bb66518fd7c1d2e0be8b9e51a741c1883f8816d1e981dc82b833",
+      "expected_sha256": "9344b5291474bb66518fd7c1d2e0be8b9e51a741c1883f8816d1e981dc82b833"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62212_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62212_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 2061388,
+      "sha256": "d0445031c46e3d8f06d9fadb1a5110371d1a33b94b8b496ff734b2e045999b8e",
+      "expected_sha256": "d0445031c46e3d8f06d9fadb1a5110371d1a33b94b8b496ff734b2e045999b8e"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62260.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62260.csv",
+      "origin": "already_verified",
+      "bytes": 31408071,
+      "sha256": "df276efa84f48bc7d88bd023a7a1c7e1381dea820b47b184d186e0271ab3f9d7",
+      "expected_sha256": "df276efa84f48bc7d88bd023a7a1c7e1381dea820b47b184d186e0271ab3f9d7"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62260_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62260_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 2275472,
+      "sha256": "9f095c97c7ec4354713a1d5dc76c8e107f1d3bda09b7dcb10bc01815af7df044",
+      "expected_sha256": "9f095c97c7ec4354713a1d5dc76c8e107f1d3bda09b7dcb10bc01815af7df044"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62260_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62260_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 2075592,
+      "sha256": "0bbd4c2653686206ec4213359fecb44c481946e45f06f0225cb7076df568a452",
+      "expected_sha256": "0bbd4c2653686206ec4213359fecb44c481946e45f06f0225cb7076df568a452"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62260_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62260_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 2073343,
+      "sha256": "ba98497e26f25463f7b67a9c7e23d6fff13b1077f5b6aa187a3c3c39841ff533",
+      "expected_sha256": "ba98497e26f25463f7b67a9c7e23d6fff13b1077f5b6aa187a3c3c39841ff533"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62997.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62997.csv",
+      "origin": "already_verified",
+      "bytes": 14372408,
+      "sha256": "5c5f61aa84a35ee31416aafd045ca13993af6eea9998a37552de3974ca16b18a",
+      "expected_sha256": "5c5f61aa84a35ee31416aafd045ca13993af6eea9998a37552de3974ca16b18a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62997_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62997_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 2022022,
+      "sha256": "ac88598a6483f972c681b292065a6fbaf447649e0cc349a68167b0712cb52fe7",
+      "expected_sha256": "ac88598a6483f972c681b292065a6fbaf447649e0cc349a68167b0712cb52fe7"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62997_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62997_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 2019036,
+      "sha256": "04ca805f05dbcc7c3b0142c2b90ae596d4465d32e2367739047ca0140645236e",
+      "expected_sha256": "04ca805f05dbcc7c3b0142c2b90ae596d4465d32e2367739047ca0140645236e"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_62997_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_62997_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 2023379,
+      "sha256": "53e746d71af9e6db4a4b324f282afbe974ef39fd1fcbce74f96e04b3e211f7c1",
+      "expected_sha256": "53e746d71af9e6db4a4b324f282afbe974ef39fd1fcbce74f96e04b3e211f7c1"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63048_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63048_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 6083998,
+      "sha256": "a48c68562afc79a7968c8c0479ea76373a786a91dfe0d8eca98c95c757eb2f2a",
+      "expected_sha256": "a48c68562afc79a7968c8c0479ea76373a786a91dfe0d8eca98c95c757eb2f2a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63048_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63048_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 6172714,
+      "sha256": "6ef11351bdfa55dce90030da8f21b9e87692b0e763a31cf1b2dc83679d0aec09",
+      "expected_sha256": "6ef11351bdfa55dce90030da8f21b9e87692b0e763a31cf1b2dc83679d0aec09"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63048_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63048_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 6174238,
+      "sha256": "44e33426789350d7eb31d5ed8cec51c303118627127f5e3eb46948f6e5766ffd",
+      "expected_sha256": "44e33426789350d7eb31d5ed8cec51c303118627127f5e3eb46948f6e5766ffd"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63419_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63419_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 4420494,
+      "sha256": "a635277f29df7da563586ede041c85a4bd3e2a061c39a88daef6b98beeba1dda",
+      "expected_sha256": "a635277f29df7da563586ede041c85a4bd3e2a061c39a88daef6b98beeba1dda"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63419_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63419_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 4418353,
+      "sha256": "ea270c435078b8c4bb208321639737abcce67b4900c166d9b7670f9cad6dbd5d",
+      "expected_sha256": "ea270c435078b8c4bb208321639737abcce67b4900c166d9b7670f9cad6dbd5d"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63419_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63419_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 4415234,
+      "sha256": "e6eda3894da4e8f1b567a97d54e2942363603996f158ba6ae48bb279064f0b92",
+      "expected_sha256": "e6eda3894da4e8f1b567a97d54e2942363603996f158ba6ae48bb279064f0b92"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63521_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63521_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 5565537,
+      "sha256": "ec907a1a6d20539f109615862f8eea841c4ea97aa63f2adb4dee6b4c8831231f",
+      "expected_sha256": "ec907a1a6d20539f109615862f8eea841c4ea97aa63f2adb4dee6b4c8831231f"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63521_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63521_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 5560278,
+      "sha256": "582cc6ef04d7b3bb1cb2eff207d80ffb61c0c3d36797086ef66a50a38e32a74a",
+      "expected_sha256": "582cc6ef04d7b3bb1cb2eff207d80ffb61c0c3d36797086ef66a50a38e32a74a"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63521_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63521_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 5560932,
+      "sha256": "ff29c3ae8c4e88dd4c04167e13f381d82d6b69310ceecffb12f31c0517e69eef",
+      "expected_sha256": "ff29c3ae8c4e88dd4c04167e13f381d82d6b69310ceecffb12f31c0517e69eef"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63605_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63605_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 3751284,
+      "sha256": "70142a38d1cc3137cdea882c912c29adc476b2e9ee392e973d5c53f87548355f",
+      "expected_sha256": "70142a38d1cc3137cdea882c912c29adc476b2e9ee392e973d5c53f87548355f"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63605_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63605_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 3596665,
+      "sha256": "820a1fc38d370eb67543e11c4b90d8fa4b73204051d50ecce933378da24ecf04",
+      "expected_sha256": "820a1fc38d370eb67543e11c4b90d8fa4b73204051d50ecce933378da24ecf04"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63605_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63605_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 3751774,
+      "sha256": "a7af2484d3fe88fa463a327a9ffce06480bd8cd5227523bbba038f64ecb44200",
+      "expected_sha256": "a7af2484d3fe88fa463a327a9ffce06480bd8cd5227523bbba038f64ecb44200"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63860_split_0.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63860_split_0.csv",
+      "origin": "already_verified",
+      "bytes": 4399474,
+      "sha256": "a7a02f7203390653e5849ee1ef70dee775f53a32ce03a2415ae388fabe548d0d",
+      "expected_sha256": "a7a02f7203390653e5849ee1ef70dee775f53a32ce03a2415ae388fabe548d0d"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63860_split_1.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63860_split_1.csv",
+      "origin": "already_verified",
+      "bytes": 4330274,
+      "sha256": "3225d4413555485720b5e2eb3c93080a5927a70aa2065374ca294edadad35ff4",
+      "expected_sha256": "3225d4413555485720b5e2eb3c93080a5927a70aa2065374ca294edadad35ff4"
+    },
+    {
+      "id": "LongEval-drive/squality_annotations/squality_fine/pred_hints_63860_split_2.csv",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/longeval/drive/squality_annotations/squality_fine/pred_hints_63860_split_2.csv",
+      "origin": "already_verified",
+      "bytes": 4400024,
+      "sha256": "3e3dec4570b2e7d1ade25d2b2059f83e560bcf6ffedc0e7357064d08469bca2d",
+      "expected_sha256": "3e3dec4570b2e7d1ade25d2b2059f83e560bcf6ffedc0e7357064d08469bca2d"
+    },
+    {
+      "id": "SummEval-annotations",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/summeval/model_annotations.aligned.jsonl",
+      "origin": "already_verified",
+      "bytes": 5839062,
+      "sha256": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab",
+      "expected_sha256": "f0d4166e0cdeb439b387c4449634b067b7e9f721b9ef4c2b722f6b7550d3d6ab"
+    },
+    {
+      "id": "CNNDM-3.0.0/test-00000-of-00001.parquet",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/cnn_dailymail/3.0.0/test-00000-of-00001.parquet",
+      "origin": "already_verified",
+      "bytes": 30000471,
+      "sha256": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e",
+      "expected_sha256": "04e322d2634a96dba76bf9a6294fbbe48e0b36abeae43f13d86ba2c3bebffe4e"
+    },
+    {
+      "id": "CNNDM-README.md",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/cnn_dailymail/README.md",
+      "origin": "already_verified",
+      "bytes": 15586,
+      "sha256": "86a299e42434c4b85d3198b2f0f6700d7def084ea5aab01503ade96cc3f121a1",
+      "expected_sha256": "86a299e42434c4b85d3198b2f0f6700d7def084ea5aab01503ade96cc3f121a1"
+    },
+    {
+      "id": "QAFactEval-1vVhRgLtsQDAOmxYhY5PMPnxxHUyCOdQU",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/generation/model.tar.gz",
+      "origin": "already_verified",
+      "bytes": 1506416621,
+      "sha256": "74ca84ece4c2f2b87b786133f37398c1b7e82fb291f409ef94093ba540e5ba97",
+      "expected_sha256": null
+    },
+    {
+      "id": "QAFactEval-1q2Z3FPP9AYNz0RJKHMlaweNhmLQoyPA8",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/answering/model.zip",
+      "origin": "already_verified",
+      "bytes": 1239618177,
+      "sha256": "f1e16b10cc7416fd6ed19efc1ca10806f5466acbaa14cb204d5d379831ed92e2",
+      "expected_sha256": null
+    },
+    {
+      "id": "QAFactEval-193K7v6pjOtuXdlMenQW-RzF6ft-xY2qd",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/lerc/model.tar.gz",
+      "origin": "already_verified",
+      "bytes": 405596265,
+      "sha256": "b3ea12732502ccf75a769efa2d9999be05d49aeb160198248b3632749112973a",
+      "expected_sha256": null
+    },
+    {
+      "id": "QAFactEval-1fWBahDT-O1mpsbND300cuZuF73mfObzH",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/lerc/pretraining.tar.gz",
+      "origin": "already_verified",
+      "bytes": 405600430,
+      "sha256": "543e5366397c4e99e2c8b044aec7646277ac8d0b34718290374745ba1a78b123",
+      "expected_sha256": null
+    },
+    {
+      "id": "QAFactEval-quip-512-mocha",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/models/external/qafacteval/archives/quip-512-mocha.tar.gz",
+      "origin": "already_verified",
+      "bytes": 1287983170,
+      "sha256": "1187badc324a3416711d780c3cc47dfa5536800f2c52fccbb6bed42a9473b744",
+      "expected_sha256": null
+    },
+    {
+      "id": "ScreenEval-screen_eval.json",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/screeneval/screen_eval.json",
+      "origin": "downloaded",
+      "bytes": 42378225,
+      "sha256": "973335e6a14096d5c3dfee7198632603717027e1947774f90c6ed1a64e8dfec8",
+      "expected_sha256": "973335e6a14096d5c3dfee7198632603717027e1947774f90c6ed1a64e8dfec8",
+      "hash_status": "matched_audit"
+    },
+    {
+      "id": "ScreenEval-README.md",
+      "status": "verified",
+      "path": "~/projects/summary-verification-benchmark/data/files/screeneval/README.md",
+      "origin": "downloaded",
+      "bytes": 2388,
+      "sha256": "3da28d2ec745ce553cb91509687082db649f63bc972e14f02d1b1bc2b761b9bc",
+      "expected_sha256": "3da28d2ec745ce553cb91509687082db649f63bc972e14f02d1b1bc2b761b9bc",
+      "hash_status": "matched_audit"
+    }
+  ],
+  "extract": [
+    {
+      "id": "models/external/qafacteval/models/answering/model.zip",
+      "status": "verified",
+      "archive": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/answering/model.zip",
+      "dest": "~/projects/summary-verification-benchmark/models/external/qafacteval/models/answering",
+      "origin": "already_extracted"
+    },
+    {
+      "id": "models/external/qafacteval/archives/quip-512-mocha.tar.gz",
+      "status": "verified",
+      "archive": "~/projects/summary-verification-benchmark/models/external/qafacteval/archives/quip-512-mocha.tar.gz",
+      "dest": "~/projects/summary-verification-benchmark/models/external/qafacteval/models",
+      "origin": "already_extracted"
+    }
+  ],
+  "failures": 0,
+  "finished_unix": 1791282859.842732
+}
