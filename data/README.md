@@ -53,5 +53,5 @@ Rebuilding the edited items gives those of the tables with two exceptions. Promp
 twice in the original run and are now asked once, which changes 47 of 2,447 base items of the moving edit; and the third
 of the padding items with the source in the middle or at the end is drawn again.
 
-`numbers` in `dimensions.csv.gz` is empty for 524 targets (1.2%), mostly long ones, because the parser stopped after 10
-seconds. The code now waits for 60 seconds, so a new run fills these in.
+`numbers` in `dimensions.csv.gz` is empty for targets without source sentences and for 10 targets that the parser could
+not finish within 60 seconds.
