@@ -1,0 +1,25 @@
+-r requirements-analysis.txt
+
+# Construction, annotation, dimensions and edits
+nltk==3.10.3
+tiktoken==0.12.0
+spacy==3.7.5            # python -m spacy download en_core_web_sm
+anthropic==1.17.0       # ANTHROPIC_API_KEY
+pyarrow                 # scripts/download_data.py
+pycorenlp               # genrecheck.dimensions.numbers, with a Stanford CoreNLP 4.6.0 server
+
+# Verifiers (GPU)
+torch==2.11.0
+transformers==5.7.0
+accelerate==1.15.0
+tokenizers==0.22.2
+safetensors==0.8.0
+sentencepiece==0.2.2
+protobuf==7.36.2
+huggingface-hub==1.33.0
+pytorch-lightning==2.6.6
+rouge-score==0.1.2
+einops==0.8.2
+psutil==7.2.2
+# Attention kernels of the LLM judges, built against the installed torch:
+#   pip install --no-build-isolation flash-attn==2.8.3.post1 flash-linear-attention==0.5.2 causal-conv1d==1.7.0

@@ -1,0 +1,4 @@
+variant,spearman_genres_auroc,spearman_genres_bacc
+llm-qwen3.5-9b-direct,0.7380952380952381,0.6428571428571429
+judge-claude-sonnet-5.5-direct-conf,0.9761904761904763,0.9047619047619048
+judge-claude-opus-5.5-conf,0.9761904761904763,0.9047619047619048

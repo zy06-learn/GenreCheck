@@ -1,7 +1,0 @@
-import subprocess,sys,json
-commands=[['~/projects/summary-verification-benchmark/envs/main/bin/python', '~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/prepare_annotation_tracks.py', '--raw', '~/projects/summary-verification-benchmark/data/datasets_raw_20261008', '--output', '~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011', '--protocol', '~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/protocol'], ['~/projects/summary-verification-benchmark/envs/main/bin/python', '~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/validate_annotation_tracks.py', '~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011'], ['~/projects/summary-verification-benchmark/envs/main/bin/python', '~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/finalize_annotation_tracks.py', '~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011'], ['~/projects/summary-verification-benchmark/envs/main/bin/python', '~/projects/summary-verification-benchmark/scripts/annotation_tracks_v1_20261012/audit_annotation_delivery.py', '~/projects/summary-verification-benchmark/data/annotation_tracks_v1_20261011']]
-for c in commands:
- print("RUN",json.dumps(c),flush=True)
- p=subprocess.run(c)
- if p.returncode:sys.exit(p.returncode)
-print("ALL_STAGES_PASS",flush=True)

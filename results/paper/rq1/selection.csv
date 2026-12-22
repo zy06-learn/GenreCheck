@@ -1,0 +1,21 @@
+method,config,bacc,selected
+SummaC,summac-zs-vitc-fullread,57.31139549719584,False
+SummaC,summac-conv-vitc,59.02932965268545,True
+InFusE,infuse,62.924807399882354,True
+AlignScore,alignscore-base,66.32092875222548,False
+AlignScore,alignscore-large,68.25586761430358,True
+MiniCheck,minicheck-rbta,67.24499797711876,False
+MiniCheck,minicheck-dbta,66.70045412861813,False
+MiniCheck,minicheck-ft5,67.96070299331441,False
+MiniCheck,minicheck-bespoke7b,71.87385405076476,True
+FactCG,factcg-official,69.813254925213,True
+FactCC,factcc-official,56.1849296546067,False
+FactCC,factcc-chunked,58.691687020755346,True
+HHEM,hhem-2.1-open,64.60665746566741,True
+HHEM,hhem-1.0-open,63.48194563454421,False
+Qwen judge,judge-qwen3.5-0.8b-aggrefact,64.99135838034854,False
+Qwen judge,judge-qwen3.5-2b-aggrefact,68.24889994239814,False
+Qwen judge,judge-qwen3.5-4b-aggrefact,72.0536980444311,False
+Qwen judge,judge-qwen3.5-9b-aggrefact,73.11949473139754,True
+ROUGE-L,lex-rougeL-p,61.938370867394774,True
+Claude,judge-claude-sonnet-5.5-conf,74.3399354683017,True

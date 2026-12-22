@@ -1,9 +1,0 @@
-﻿generation_mode,level,gold_label,count_unit,mechanism_source,gold_source,N,status
-extractive,summary,Supported,parent_summary,verified parent generation pipeline,summary gold,,planned_coverage_cell_not_measured
-extractive,summary,Unsupported,parent_summary,verified parent generation pipeline,summary gold,,planned_coverage_cell_not_measured
-extractive,sentence,Supported,target_sentence,verified parent generation pipeline,"target gold, not parent gold",,planned_coverage_cell_not_measured
-extractive,sentence,Unsupported,target_sentence,verified parent generation pipeline,"target gold, not parent gold",,planned_coverage_cell_not_measured
-abstractive,summary,Supported,parent_summary,verified parent generation pipeline,summary gold,,planned_coverage_cell_not_measured
-abstractive,summary,Unsupported,parent_summary,verified parent generation pipeline,summary gold,,planned_coverage_cell_not_measured
-abstractive,sentence,Supported,target_sentence,verified parent generation pipeline,"target gold, not parent gold",,planned_coverage_cell_not_measured
-abstractive,sentence,Unsupported,target_sentence,verified parent generation pipeline,"target gold, not parent gold",,planned_coverage_cell_not_measured

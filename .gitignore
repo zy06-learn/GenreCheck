@@ -1,6 +1,13 @@
 __pycache__/
 *.pyc
+.venv/
+.env
 .DS_Store
-*.aux
-*.out
-*.synctex.gz
+# downloaded or rebuilt
+/data/raw/
+/data/benchmark/
+/models/
+/third_party/
+/results/*
+!/results/tables/
+!/results/paper/

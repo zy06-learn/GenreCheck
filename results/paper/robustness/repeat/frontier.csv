@@ -1,0 +1,10 @@
+setting,kendall_repeat1,kendall_repeat2,same_frontier_repeat1,same_frontier_repeat2
+all,1.0,1.0,True,True
+news,0.8888888888888888,0.8888888888888888,True,True
+papers,0.9444444444444445,0.9444444444444445,True,True
+reports,0.8333333333333334,0.8333333333333334,False,False
+web,0.9444444444444445,0.9444444444444445,True,True
+meetings,1.0,1.0,True,True
+interviews,1.0,1.0,True,True
+dialogue,1.0,1.0,True,True
+narrative,1.0,1.0,True,True
