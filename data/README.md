@@ -34,7 +34,8 @@ MeetingBank and DialogSum: CC BY-NC-SA 4.0; SAMSum: CC BY-NC-ND 4.0).
 | `natural.jsonl` | one target per line: `id`, `dataset`, `genre`, `task`, `generator`, `sources` (list of documents), `summary` (the target sentence), `target_span`, `faithful` (human label), `source_id`, `source_cluster_id`, `ref_tokens`, `level` (genre and length bin) |
 | `outputs.jsonl` | the generated outputs that the targets come from |
 | `units.jsonl` | the sentences of every source, with document, turn, speaker and position |
-| `annotation.jsonl` | the facts of every target and the source sentences that state them; `source_set` is their union; `status` is `no_facts` for the 1,020 targets without checkable content, which no analysis uses |
+| `annotation.jsonl` | the facts of every target and the source sentences that state them; `source_set` is their union; `status` tells whether they were found |
+| `annotation_v1.jsonl` | the first version of the annotation; `status` is `no_facts` for the 1,020 targets without checkable content, which no analysis uses |
 | `padding.jsonl`, `moving.jsonl` | edited items in the format of `natural.jsonl`, with `edit.base_id` and `edit.condition` |
 
 ## Released tables, `results/tables/`
@@ -46,6 +47,13 @@ MeetingBank and DialogSum: CC BY-NC-SA 4.0; SAMSum: CC BY-NC-ND 4.0).
 | `dimensions.csv.gz` | target | `density`, `places`, `dispersion`, `overlap` (with the source sentences), `overlap_source` (with the whole source), `context_target`, `context_source`, `numbers` |
 | `edited.csv.gz` | edited item (24,028) | base target, experiment, condition, source length, and the score and latency (ms) of the nine local verifiers |
 | `annotation.jsonl.gz` | target | the source annotation with sentence ids and without text |
+| `annotation_v1.jsonl.gz` | target | its first version, in the same format |
+
+The first version of the annotation missed facts in many targets, and all targets were annotated again. The dimensions
+come from the new version. Two things still rest on the first version. It sets the list of excluded targets
+(`noncheckable`); the new version finds no facts in 125 further targets, which stay in the benchmark without dimensions.
+It also gives the source sentences of the edited items, which cover about half of those of the new version.
+`adjudication.csv` in `results/paper/robustness/annotation` describes the first version, `agreement.csv` the new one.
 
 The ids are hashes of the position of a target in its release, so the tables join with the rebuilt files.
 
@@ -53,5 +61,5 @@ Rebuilding the edited items gives those of the tables with two exceptions. Promp
 twice in the original run and are now asked once, which changes 47 of 2,447 base items of the moving edit; and the third
 of the padding items with the source in the middle or at the end is drawn again.
 
-`numbers` in `dimensions.csv.gz` is empty for targets without source sentences and for 10 targets that the parser could
+`numbers` in `dimensions.csv.gz` is empty for targets without source sentences and for 3 targets that the parser could
 not finish within 60 seconds.

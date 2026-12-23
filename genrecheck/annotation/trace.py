@@ -28,8 +28,8 @@ from genrecheck.common import load_units, read_jsonl
 # model -> USD per million input and output tokens in a batch, and the setting that turns thinking off
 MODELS = {"claude-haiku-5-5": ((0.05, 0.25), {"type": "disabled"}),
           "claude-sonnet-5-5": ((1.00, 5.00), {"type": "between_tools"})}
-MAX_TOKENS = {"split": 800, "find": 4000, "omission": 2000}
-MAX_FACTS, MAX_UNITS_PER_FACT = 12, 40
+MAX_TOKENS = {"split": 2000, "find": 8000, "omission": 4000}
+MAX_FACTS, MAX_UNITS_PER_FACT = 40, 40
 WINDOW_BYTES = 120_000  # longer sources are read in windows that share two sentences
 CHUNK = 4000  # targets that go through the three steps together
 SHARD_REQUESTS, SHARD_BYTES, MAX_INFLIGHT, POLL_SECONDS = 2000, 35 * 1024 * 1024, 16, 45

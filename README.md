@@ -94,12 +94,12 @@ python -m genrecheck.construction.build         # one format, one genre and one 
 ### 3. Annotate the source and compute the dimensions
 
 Steps that call Claude take a spending limit in USD, cache every reply and continue where they stopped. The costs in
-the comments are those of the original run.
+the comments are approximate.
 
 ```bash
-python -m genrecheck.annotation.trace --max-usd 60               # source sentences of every target, about $40
+python -m genrecheck.annotation.trace --max-usd 60               # source sentences of every target, about $42
 python -m genrecheck.dimensions.distribution --out results/dimensions/distribution.csv
-python -m genrecheck.dimensions.context --max-usd 450 --out results/dimensions/context.csv      # about $375
+python -m genrecheck.dimensions.context --max-usd 550 --out results/dimensions/context.csv      # about $450
 python -m genrecheck.dimensions.numbers --out results/dimensions/numbers.csv      # Stanford CoreNLP on localhost:9000
 ```
 
@@ -111,9 +111,16 @@ gunzip -c results/tables/annotation.jsonl.gz > data/benchmark/annotation.jsonl
 
 ### 4. Edit the source
 
+The released edits and the list of excluded targets come from the first version of the annotation, which missed facts in
+many targets. It is released as well, so that both can be rebuilt; the dimensions and all other analyses use the
+annotation of step 3.
+
 ```bash
-python -m genrecheck.edits.moving --max-usd 250     # source sentences gathered or spread, about $200
-python -m genrecheck.edits.padding --max-usd 500    # sources padded to 1K, 2K, 4K and 8K tokens, about $420
+gunzip -c results/tables/annotation_v1.jsonl.gz > data/benchmark/annotation_v1.jsonl
+# source sentences gathered or spread, about $200
+python -m genrecheck.edits.moving --annotation data/benchmark/annotation_v1.jsonl --max-usd 250
+# sources padded to 1K, 2K, 4K and 8K tokens, about $420
+python -m genrecheck.edits.padding --annotation data/benchmark/annotation_v1.jsonl --max-usd 500
 ```
 
 ### 5. Run the verifiers
@@ -135,6 +142,7 @@ SummaC and InFusE also need the tokenizer file written by `scripts/export_albert
 
 ```bash
 python -m genrecheck.analysis.tables --runs results/runs --out results/my_tables \
+    --annotation data/benchmark/annotation_v1.jsonl \
     --edited data/benchmark/padding.jsonl data/benchmark/moving.jsonl
 python -m genrecheck.dimensions.merge --distribution results/dimensions/distribution.csv \
     --context results/dimensions/context.csv --numbers results/dimensions/numbers.csv \
@@ -145,7 +153,8 @@ bash scripts/run_analysis.sh results/my_tables results/my_results
 ### 7. Robustness
 
 ```bash
-python -m genrecheck.robustness.sample --out data/benchmark/sample.jsonl     # up to 50 targets per genre and length
+python -m genrecheck.robustness.sample --annotation data/benchmark/annotation_v1.jsonl \
+    --out data/benchmark/sample.jsonl                                        # up to 50 targets per genre and length
 python -m genrecheck.robustness.repeat --help                                # latency and scores of repeated runs
 python -m genrecheck.robustness.judges --help                                # second prompt, stronger judge
 python -m genrecheck.robustness.annotation --help                            # second annotator, third reader
